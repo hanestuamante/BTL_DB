@@ -42,6 +42,7 @@ BEGIN
     IF @GiaNiemYet IS NULL
     BEGIN
         SET @Loi = CONCAT(N'Sản phẩm có mã ', @MaSanPham, N' không tồn tại.');
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50002, @Loi, 1;
     END;
 
@@ -60,6 +61,7 @@ BEGIN
     IF @TonKhoRieng < 0
     BEGIN
         SET @Loi = CONCAT(N'Tồn kho phải là số nguyên không âm (giá trị nhập: ', @TonKhoRieng, N').');
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50009, @Loi, 1;
     END;
     IF @TonKhoRieng > 1000000
@@ -70,6 +72,7 @@ BEGIN
     IF @GiaBanRieng <= 0
     BEGIN
         SET @Loi = CONCAT(N'Giá bán phải lớn hơn 0 (giá trị nhập: ', FORMAT(@GiaBanRieng, 'N0'), N'đ).');
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50010, @Loi, 1;
     END;
 
@@ -79,6 +82,7 @@ BEGIN
         SET @Loi = CONCAT(N'Giá bán biến thể ', FORMAT(@GiaBanRieng, 'N0'), N'đ phải nằm trong khoảng ',
                           FORMAT(@GiaNiemYet * 0.5, 'N0'), N'đ – ', FORMAT(@GiaNiemYet * 2, 'N0'),
                           N'đ (50%–200% giá niêm yết ', FORMAT(@GiaNiemYet, 'N0'), N'đ của sản phẩm ', @MaSanPham, N').');
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50011, @Loi, 1;
     END;
 END;
@@ -113,6 +117,7 @@ BEGIN
     BEGIN
         SET @Loi = CONCAT(N'Mã biến thể "', @MaBienTheNoiBo,
                           N'" không hợp lệ: chỉ gồm chữ in hoa không dấu, chữ số và dấu "-", tối đa 20 ký tự (ví dụ: DEN-M).');
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50004, @Loi, 1;
     END;
 
@@ -122,6 +127,7 @@ BEGIN
                WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @MaBienTheNoiBo)
     BEGIN
         SET @Loi = CONCAT(N'Sản phẩm ', @MaSanPham, N' đã có biến thể mã "', @MaBienTheNoiBo, N'".');
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50012, @Loi, 1;
     END;
 
@@ -132,6 +138,7 @@ BEGIN
                              N'" (mã ', MaBienTheNoiBo, N').')
         FROM dbo.BIEN_THE_SAN_PHAM
         WHERE MaSanPham = @MaSanPham AND MauSac = @MauSac AND KichCo = @KichCo;
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50013, @Loi, 1;
     END;
 
@@ -176,6 +183,7 @@ BEGIN
     IF @MauCu IS NULL
     BEGIN
         SET @Loi = CONCAT(N'Không tìm thấy biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo, N') để sửa.');
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50021, @Loi, 1;
     END;
 
@@ -189,6 +197,7 @@ BEGIN
                              N'": phân loại này đã thuộc biến thể ', MaBienTheNoiBo, N' của sản phẩm ', @MaSanPham, N'.')
         FROM dbo.BIEN_THE_SAN_PHAM
         WHERE MaSanPham = @MaSanPham AND MauSac = @MauSac AND KichCo = @KichCo AND MaBienTheNoiBo <> @MaBienTheNoiBo;
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50013, @Loi, 1;
     END;
 
@@ -201,6 +210,7 @@ BEGIN
         BEGIN
             SET @Loi = CONCAT(N'Biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo, N') đã xuất hiện trong ', @SoDon,
                               N' đơn hàng nên không được đổi màu/kích cỡ (để bảo toàn lịch sử). Hãy tạo biến thể mới.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50022, @Loi, 1;
         END;
     END;
@@ -248,6 +258,7 @@ BEGIN
         IF @TonTai IS NULL
         BEGIN
             SET @Loi = CONCAT(N'Không tìm thấy biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo, N') để xóa.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50030, @Loi, 1;
         END;
 
@@ -258,6 +269,7 @@ BEGIN
         BEGIN
             SET @Loi = CONCAT(N'Không thể xóa biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo, N'): đã xuất hiện trong ',
                               @SoDon, N' đơn hàng, cần giữ để bảo toàn lịch sử đơn và đánh giá. Muốn ngừng bán, hãy sửa tồn kho về 0.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50031, @Loi, 1;
         END;
 
@@ -268,6 +280,7 @@ BEGIN
         BEGIN
             SET @Loi = CONCAT(N'Không thể xóa biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo, N'): đang nằm trong giỏ hàng của ',
                               @SoGio, N' khách hàng.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50032, @Loi, 1;
         END;
 
@@ -278,6 +291,7 @@ BEGIN
         BEGIN
             SET @Loi = CONCAT(N'Không thể xóa biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo,
                               N'): đây là biến thể cuối cùng, mỗi sản phẩm phải có ít nhất một biến thể.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50033, @Loi, 1;
         END;
 

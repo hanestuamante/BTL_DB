@@ -16,6 +16,12 @@ SET NOCOUNT ON;
 GO
 IF OBJECT_ID('tempdb..#KQ') IS NOT NULL DROP TABLE #KQ;
 CREATE TABLE #KQ (STT INT IDENTITY(1,1), Ma VARCHAR(10), Dat BIT, MoTa NVARCHAR(200), ChiTiet NVARCHAR(2000));
+/* Chụp số dòng lúc bắt đầu file để ca K9 so lại (không viết cứng số dòng của dữ liệu mẫu) */
+IF OBJECT_ID('tempdb..#SoDongBanDau') IS NOT NULL DROP TABLE #SoDongBanDau;
+SELECT (SELECT COUNT(*) FROM dbo.NGUOI_DUNG)        AS NguoiDung,
+       (SELECT COUNT(*) FROM dbo.DIA_CHI)           AS DiaChi,
+       (SELECT COUNT(*) FROM dbo.BIEN_THE_SAN_PHAM) AS BienThe
+INTO #SoDongBanDau;
 GO
 IF OBJECT_ID('tempdb..#Ghi') IS NOT NULL DROP PROCEDURE #Ghi;
 GO
@@ -348,10 +354,13 @@ GO
 DECLARE @nd INT = (SELECT COUNT(*) FROM dbo.NGUOI_DUNG),
         @dc INT = (SELECT COUNT(*) FROM dbo.DIA_CHI),
         @bt INT = (SELECT COUNT(*) FROM dbo.BIEN_THE_SAN_PHAM),
-        @dm INT = (SELECT COUNT(*) FROM dbo.DANH_MUC WHERE MaDanhMuc = MaDanhMucCha);
-DECLARE @d BIT = CASE WHEN @nd = 9 AND @dc = 6 AND @bt = 10 AND @dm = 0 THEN 1 ELSE 0 END,
-        @ct NVARCHAR(2000) = CONCAT(N'NGUOI_DUNG=', @nd, N', DIA_CHI=', @dc, N', BIEN_THE=', @bt, N', danh mục tự trỏ=', @dm);
-EXEC #Ghi 'K9', N'Số dòng sau kiểm thử: 9 người dùng, 6 địa chỉ, 10 biến thể; không danh mục nào tự trỏ', @d, @ct;
+        @dm INT = (SELECT COUNT(*) FROM dbo.DANH_MUC WHERE MaDanhMuc = MaDanhMucCha),
+        @nd0 INT, @dc0 INT, @bt0 INT;
+SELECT @nd0 = NguoiDung, @dc0 = DiaChi, @bt0 = BienThe FROM #SoDongBanDau;
+DECLARE @d BIT = CASE WHEN @nd = @nd0 AND @dc = @dc0 AND @bt = @bt0 AND @dm = 0 THEN 1 ELSE 0 END,
+        @ct NVARCHAR(2000) = CONCAT(N'NGUOI_DUNG=', @nd, N' (đầu file ', @nd0, N'), DIA_CHI=', @dc, N' (', @dc0,
+                                    N'), BIEN_THE=', @bt, N' (', @bt0, N'), danh mục tự trỏ=', @dm);
+EXEC #Ghi 'K9', N'Số dòng người dùng, địa chỉ, biến thể sau kiểm thử bằng lúc bắt đầu file; không danh mục nào tự trỏ', @d, @ct;
 GO
 
 /* ---------- TỔNG HỢP ---------- */

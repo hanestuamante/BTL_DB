@@ -46,7 +46,11 @@ BEGIN
     FROM inserted i
     JOIN dbo.DON_HANG d ON d.MaDonHang = i.MaDonHang
     WHERE d.TrangThaiDon <> 'DA_GIAO';
-    IF @Loi IS NOT NULL THROW 50160, @Loi, 1;
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50160, @Loi, 1;
+    END;
 
     -- (2) Thời gian đánh giá phải sau mốc giao hàng trong nhật ký
     SELECT TOP (1) @Loi =
@@ -62,14 +66,22 @@ BEGIN
                  FROM dbo.NHAT_KY_XU_LY_DON nk
                  WHERE nk.MaDonHang = i.MaDonHang AND nk.TrangThaiSau = 'DA_GIAO') g
     WHERE g.ThoiDiemGiao IS NULL OR i.ThoiGianDanhGia <= g.ThoiDiemGiao;
-    IF @Loi IS NOT NULL THROW 50161, @Loi, 1;
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50161, @Loi, 1;
+    END;
 
     -- (3) Không ghi thời gian đánh giá ở tương lai (cho phép lệch đồng hồ 5 phút)
     SELECT TOP (1) @Loi = CONCAT(N'Thời gian đánh giá của đơn ', i.MaDonHang, N' (',
                                  CONVERT(VARCHAR(19), i.ThoiGianDanhGia, 120), N') nằm ở tương lai.')
     FROM inserted i
     WHERE i.ThoiGianDanhGia > DATEADD(MINUTE, 5, dbo.fn_ThoiDiemVN());
-    IF @Loi IS NOT NULL THROW 50162, @Loi, 1;
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50162, @Loi, 1;
+    END;
 END;
 GO
 
@@ -99,7 +111,11 @@ BEGIN
                  FROM dbo.CHI_TIET_DON_HANG c WHERE c.MaDonHang = i.MaDonHang) h
     CROSS APPLY (SELECT dbo.fn_KiemTraVoucher(i.MaVoucher, h.TongTienHang, d.NgayDatHang) AS Loi) k
     WHERE k.Loi IS NOT NULL;
-    IF @Loi IS NOT NULL THROW 50150, @Loi, 1;
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50150, @Loi, 1;
+    END;
 
     -- RB6a: tiền giảm từng voucher không vượt giá trị voucher
     SELECT TOP (1) @Loi = CONCAT(N'Đơn ', i.MaDonHang, N': tiền giảm ', FORMAT(i.TienGiamChot, 'N0'),
@@ -108,7 +124,11 @@ BEGIN
     FROM inserted i
     JOIN dbo.KHUYEN_MAI km ON km.MaVoucher = i.MaVoucher
     WHERE i.TienGiamChot > km.GiaTriGiamGia;
-    IF @Loi IS NOT NULL THROW 50151, @Loi, 1;
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50151, @Loi, 1;
+    END;
 
     -- RB6b: tổng tiền giảm của đơn không vượt tổng tiền hàng
     SELECT TOP (1) @Loi = CONCAT(N'Đơn ', x.MaDonHang, N': tổng tiền giảm voucher ', FORMAT(v.TongGiam, 'N0'),
@@ -119,7 +139,11 @@ BEGIN
     CROSS APPLY (SELECT ISNULL(SUM(c.SoLuongMua * c.DonGiaLucDat), 0) AS TongTienHang
                  FROM dbo.CHI_TIET_DON_HANG c WHERE c.MaDonHang = x.MaDonHang) h
     WHERE v.TongGiam > h.TongTienHang;
-    IF @Loi IS NOT NULL THROW 50152, @Loi, 1;
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50152, @Loi, 1;
+    END;
 END;
 GO
 
@@ -149,7 +173,11 @@ BEGIN
         JOIN dbo.CHINH_SACH_DIEM cs ON cs.MaChinhSach = i.MaChinhSachDiemChot
         WHERE i.NgayDatHang < cs.HieuLucTu
            OR (cs.HieuLucDen IS NOT NULL AND i.NgayDatHang >= cs.HieuLucDen);
-        IF @Loi IS NOT NULL THROW 50190, @Loi, 1;
+        IF @Loi IS NOT NULL
+        BEGIN
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+            THROW 50190, @Loi, 1;
+        END;
     END;
 
     IF UPDATE(TrangThaiDon)
@@ -160,7 +188,11 @@ BEGIN
         JOIN deleted d ON d.MaDonHang = i.MaDonHang
         WHERE d.TrangThaiDon IN ('DA_GIAO', 'DA_HUY')
           AND i.TrangThaiDon <> d.TrangThaiDon;
-        IF @Loi IS NOT NULL THROW 50191, @Loi, 1;
+        IF @Loi IS NOT NULL
+        BEGIN
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+            THROW 50191, @Loi, 1;
+        END;
     END;
 END;
 GO
@@ -196,7 +228,11 @@ BEGIN
     JOIN dbo.NHAN_VIEN nv ON nv.MaNhanVien = i.MaNhanVien
     JOIN dbo.DON_HANG d   ON d.MaDonHang = i.MaDonHang
     WHERE nv.MaNguoiDung = d.MaKhachHang;
-    IF @Loi IS NOT NULL THROW 50193, @Loi, 1;
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50193, @Loi, 1;
+    END;
 END;
 GO
 
@@ -224,7 +260,11 @@ BEGIN
     JOIN dbo.CHINH_SACH_DIEM c ON c.MaChinhSach <> i.MaChinhSach
     WHERE i.HieuLucTu < ISNULL(c.HieuLucDen, '9999-12-31')
       AND c.HieuLucTu < ISNULL(i.HieuLucDen, '9999-12-31');
-    IF @Loi IS NOT NULL THROW 50170, @Loi, 1;
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50170, @Loi, 1;
+    END;
 
     -- (b) không sửa tham số của phiên bản đã chốt
     IF UPDATE(TyLeTichDiem) OR UPDATE(GiaTriMotDiem) OR UPDATE(TyLeGiamToiDa) OR UPDATE(DiemThuongDangNhap)
@@ -237,7 +277,11 @@ BEGIN
                OR i.TyLeGiamToiDa <> d.TyLeGiamToiDa OR i.DiemThuongDangNhap <> d.DiemThuongDangNhap)
           AND (EXISTS (SELECT 1 FROM dbo.DON_HANG dh WHERE dh.MaChinhSachDiemChot = i.MaChinhSach)
                OR EXISTS (SELECT 1 FROM dbo.DIEM_DANH_DANG_NHAP dd WHERE dd.MaChinhSachDiemChot = i.MaChinhSach));
-        IF @Loi IS NOT NULL THROW 50171, @Loi, 1;
+        IF @Loi IS NOT NULL
+        BEGIN
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+            THROW 50171, @Loi, 1;
+        END;
     END;
 
     -- (c) dữ liệu đã chốt phải còn nằm trong khoảng hiệu lực mới
@@ -252,7 +296,11 @@ BEGIN
            OR EXISTS (SELECT 1 FROM dbo.DIEM_DANH_DANG_NHAP dd
                       WHERE dd.MaChinhSachDiemChot = i.MaChinhSach
                         AND (dd.ThoiDiemDangNhap < i.HieuLucTu OR (i.HieuLucDen IS NOT NULL AND dd.ThoiDiemDangNhap >= i.HieuLucDen)));
-        IF @Loi IS NOT NULL THROW 50172, @Loi, 1;
+        IF @Loi IS NOT NULL
+        BEGIN
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+            THROW 50172, @Loi, 1;
+        END;
     END;
 END;
 GO
@@ -274,7 +322,11 @@ BEGIN
     JOIN dbo.CHINH_SACH_DIEM cs ON cs.MaChinhSach = i.MaChinhSachDiemChot
     WHERE i.ThoiDiemDangNhap < cs.HieuLucTu
        OR (cs.HieuLucDen IS NOT NULL AND i.ThoiDiemDangNhap >= cs.HieuLucDen);
-    IF @Loi IS NOT NULL THROW 50173, @Loi, 1;
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50173, @Loi, 1;
+    END;
 END;
 GO
 PRINT N'21: Đã tạo 7 trigger của Đại.';

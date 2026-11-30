@@ -29,21 +29,30 @@ END;
 GO
 IF OBJECT_ID('tempdb..#KyVongLoi') IS NOT NULL DROP PROCEDURE #KyVongLoi;
 GO
-/* Chạy @Sql, kỳ vọng bị từ chối với mã lỗi @MaLoi */
-CREATE PROCEDURE #KyVongLoi @Ma VARCHAR(10), @MoTa NVARCHAR(200), @MaLoi INT, @Sql NVARCHAR(MAX)
+/* Chạy @Sql, kỳ vọng bị từ chối với mã lỗi @MaLoi và thông báo KHÔNG rỗng.
+   @PhaiChua (tùy chọn): thông báo phải chứa nguyên văn chuỗi này (so bằng CHARINDEX, % là ký tự thường). */
+CREATE PROCEDURE #KyVongLoi @Ma VARCHAR(10), @MoTa NVARCHAR(200), @MaLoi INT, @Sql NVARCHAR(MAX),
+                            @PhaiChua NVARCHAR(200) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
-    DECLARE @So INT = 0, @Msg NVARCHAR(2048) = N'Không bị từ chối (lẽ ra phải lỗi)', @Dat BIT;
+    DECLARE @So INT = 0, @Msg NVARCHAR(2048) = N'Không bị từ chối (lẽ ra phải lỗi)', @Goc NVARCHAR(2048), @Dat BIT;
     BEGIN TRY
         EXEC sys.sp_executesql @Sql;
     END TRY
     BEGIN CATCH
         IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
-        SELECT @So = ERROR_NUMBER(), @Msg = CONCAT(ERROR_NUMBER(), N': ', ERROR_MESSAGE());
+        SELECT @So = ERROR_NUMBER(), @Goc = ERROR_MESSAGE(), @Msg = CONCAT(ERROR_NUMBER(), N': ', ERROR_MESSAGE());
     END CATCH;
-    SET @Dat = CASE WHEN @So = @MaLoi THEN 1 ELSE 0 END;
-    IF @Dat = 0 SET @Msg = CONCAT(N'(kỳ vọng ', @MaLoi, N') ', @Msg);
+    SET @Dat = CASE WHEN @So = @MaLoi
+                     AND LEN(ISNULL(@Goc, N'')) > 0
+                     AND (@PhaiChua IS NULL OR CHARINDEX(@PhaiChua, @Goc) > 0) THEN 1 ELSE 0 END;
+    IF @Dat = 0 AND @So = @MaLoi AND LEN(ISNULL(@Goc, N'')) = 0
+        SET @Msg = CONCAT(N'(đúng mã ', @MaLoi, N' nhưng thông báo lỗi RỖNG) ', @Msg);
+    ELSE IF @Dat = 0 AND @So = @MaLoi
+        SET @Msg = CONCAT(N'(đúng mã ', @MaLoi, N' nhưng thông báo không chứa "', @PhaiChua, N'") ', @Msg);
+    ELSE IF @Dat = 0
+        SET @Msg = CONCAT(N'(kỳ vọng ', @MaLoi, N') ', @Msg);
     EXEC #Ghi @Ma, @MoTa, @Dat, @Msg;
 END;
 GO
@@ -119,7 +128,8 @@ GO
    C. TẠO ĐƠN (T21, T23)
    ===================================================================== */
 EXEC #KyVongLoi 'C1', N'Dùng điểm vượt trần c=30% (H=120.000 ⇒ tối đa 360 điểm)', 50120,
-     N'EXEC dbo.sp_TaoDonHang 1, 1, 2, 1, N''[{"MaSanPham":5,"MaBienTheNoiBo":"DEN-1M","SoLuong":1}]'', NULL, 500;';
+     N'EXEC dbo.sp_TaoDonHang 1, 1, 2, 1, N''[{"MaSanPham":5,"MaBienTheNoiBo":"DEN-1M","SoLuong":1}]'', NULL, 500;',
+     N'30.00%';                                    -- thông báo có ký tự % phải hiện đủ
 EXEC #KyVongLoi 'C2', N'Dùng nhiều điểm hơn điểm khả dụng (KH6 có 5 điểm)', 50119,
      N'EXEC dbo.sp_TaoDonHang 6, 5, 2, 1, N''[{"MaSanPham":5,"MaBienTheNoiBo":"DEN-1M","SoLuong":1}]'', NULL, 10;';
 EXEC #KyVongLoi 'C3', N'Voucher chưa đạt giá trị đơn tối thiểu (GIAM50K cần 300.000)', 50117,
@@ -296,7 +306,7 @@ EXEC #KyVongLoi  'G2',  N'Trùng khóa ghép (1, XANH-XL)', 50012, N'EXEC dbo.sp
 EXEC #KyVongLoi  'G3',  N'Trùng phân loại Đen/M trong sản phẩm 1', 50013, N'EXEC dbo.sp_ThemBienThe 1, ''DEN-M2'', N''Đen'', N''M'', 5, 199000;';
 EXEC #KyVongLoi  'G4',  N'Mã biến thể sai định dạng', 50004, N'EXEC dbo.sp_ThemBienThe 1, ''den m@'', N''Nâu'', N''M'', 5, 199000;';
 EXEC #KyVongLoi  'G5',  N'Giá bán bằng 0', 50010, N'EXEC dbo.sp_ThemBienThe 1, ''NAU-M'', N''Nâu'', N''M'', 5, 0;';
-EXEC #KyVongLoi  'G6',  N'Giá bán vượt 200% giá niêm yết', 50011, N'EXEC dbo.sp_ThemBienThe 1, ''NAU-M'', N''Nâu'', N''M'', 5, 1000000;';
+EXEC #KyVongLoi  'G6',  N'Giá bán vượt 200% giá niêm yết (thông báo có % phải hiện đủ)', 50011, N'EXEC dbo.sp_ThemBienThe 1, ''NAU-M'', N''Nâu'', N''M'', 5, 1000000;', N'50%–200%';
 EXEC #KyVongLoi  'G7',  N'Sản phẩm không tồn tại', 50002, N'EXEC dbo.sp_ThemBienThe 999, ''NAU-M'', N''Nâu'', N''M'', 5, 199000;';
 EXEC #KyVongLoi  'G8',  N'Tồn kho âm', 50009, N'EXEC dbo.sp_ThemBienThe 1, ''NAU-M'', N''Nâu'', N''M'', -1, 199000;';
 EXEC #KyVongLoi  'G9',  N'Kích cỡ để trống', 50007, N'EXEC dbo.sp_ThemBienThe 1, ''NAU-M'', N''Nâu'', N''  '', 5, 199000;';
@@ -312,6 +322,7 @@ DELETE dbo.GIO_HANG WHERE MaKhachHang = 6 AND MaSanPham = 1 AND MaBienTheNoiBo =
 EXEC #KyVongOK   'G17', N'Xóa biến thể tạo nhầm, chưa giao dịch (XANH-XL)', N'EXEC dbo.sp_XoaBienThe 1, ''XANH-XL'';';
 EXEC #KyVongLoi  'G18', N'Không xóa biến thể cuối cùng của sản phẩm 6', 50033, N'EXEC dbo.sp_XoaBienThe 6, ''TRONG-IP15'';';
 EXEC #KyVongLoi  'G19', N'Xóa biến thể không tồn tại', 50030, N'EXEC dbo.sp_XoaBienThe 1, ''XANH-XL'';';
+EXEC #KyVongLoi  'G20', N'Mã biến thể người dùng nhập có ký tự % vẫn ra thông báo đầy đủ', 50004, N'EXEC dbo.sp_ThemBienThe 1, ''den%m'', N''Nâu'', N''M'', 5, 199000;', N'"DEN%M"';
 GO
 
 /* =====================================================================

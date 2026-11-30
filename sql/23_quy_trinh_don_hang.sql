@@ -33,6 +33,7 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM dbo.KHACH_HANG WHERE MaNguoiDung = @MaKhachHang)
     BEGIN
         SET @Loi = CONCAT(N'Người dùng ', @MaKhachHang, N' không phải là khách hàng nên không được tích điểm đăng nhập.');
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50181, @Loi, 1;
     END;
 
@@ -150,7 +151,11 @@ BEGIN
     SELECT TOP (1) @Loi = CONCAT(N'Số lượng mua của biến thể (', MaSanPham, N', ', MaBienTheNoiBo,
                                  N') phải là số nguyên dương.')
     FROM @Raw WHERE SoLuong IS NULL OR SoLuong <= 0;
-    IF @Loi IS NOT NULL THROW 50108, @Loi, 1;
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50108, @Loi, 1;
+    END;
 
     DECLARE @VoucherNhap TABLE (MaVoucher VARCHAR(400) NOT NULL);
     IF @DanhSachVoucher IS NOT NULL
@@ -172,6 +177,7 @@ BEGIN
         IF @KhoaKH IS NULL
         BEGIN
             SET @Loi = CONCAT(N'Người dùng ', @MaKhachHang, N' không phải là khách hàng nên không thể đặt hàng.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50110, @Loi, 1;
         END;
 
@@ -184,6 +190,7 @@ BEGIN
         IF @TenNguoiNhan IS NULL
         BEGIN
             SET @Loi = CONCAT(N'Địa chỉ ', @MaDiaChi, N' không tồn tại hoặc không thuộc khách hàng ', @MaKhachHang, N'.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50111, @Loi, 1;
         END;
 
@@ -193,6 +200,7 @@ BEGIN
         IF @PhiVC IS NULL
         BEGIN
             SET @Loi = CONCAT(N'Phương thức vận chuyển ', @MaPhuongThucVC, N' không tồn tại.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50112, @Loi, 1;
         END;
 
@@ -201,6 +209,7 @@ BEGIN
         IF @LaCOD IS NULL
         BEGIN
             SET @Loi = CONCAT(N'Phương thức thanh toán ', @MaPhuongThucTT, N' không tồn tại.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50113, @Loi, 1;
         END;
 
@@ -227,12 +236,20 @@ BEGIN
 
         SELECT TOP (1) @Loi = CONCAT(N'Biến thể (', MaSanPham, N', ', MaBienTheNoiBo, N') không tồn tại.')
         FROM @ChiTiet WHERE DonGia IS NULL;
-        IF @Loi IS NOT NULL THROW 50115, @Loi, 1;
+        IF @Loi IS NOT NULL
+        BEGIN
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+            THROW 50115, @Loi, 1;
+        END;
 
         SELECT TOP (1) @Loi = CONCAT(N'Biến thể (', MaSanPham, N', ', MaBienTheNoiBo, N') chỉ còn ', TonKho,
                                      N' sản phẩm, không đủ số lượng đặt ', SoLuong, N'.')
         FROM @ChiTiet WHERE SoLuong > TonKho;
-        IF @Loi IS NOT NULL THROW 50116, @Loi, 1;
+        IF @Loi IS NOT NULL
+        BEGIN
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+            THROW 50116, @Loi, 1;
+        END;
 
         DECLARE @H DECIMAL(18,2) = (SELECT SUM(SoLuong * DonGia) FROM @ChiTiet);
 
@@ -241,7 +258,11 @@ BEGIN
         FROM @VoucherNhap vn
         CROSS APPLY (SELECT dbo.fn_KiemTraVoucher(vn.MaVoucher, @H, @ThoiDiemDat) AS Loi) k
         WHERE k.Loi IS NOT NULL;
-        IF @Loi IS NOT NULL THROW 50117, @Loi, 1;
+        IF @Loi IS NOT NULL
+        BEGIN
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+            THROW 50117, @Loi, 1;
+        END;
 
         DECLARE @ApDung TABLE (MaVoucher VARCHAR(20) NOT NULL PRIMARY KEY, TienGiam DECIMAL(14,2) NOT NULL);
         INSERT @ApDung (MaVoucher, TienGiam)
@@ -258,7 +279,11 @@ BEGIN
         SELECT TOP (1) @Loi = CONCAT(N'Voucher "', MaVoucher,
                                      N'" không còn tác dụng vì các voucher khác đã giảm hết tiền hàng; hãy bỏ voucher này.')
         FROM @ApDung WHERE TienGiam <= 0;
-        IF @Loi IS NOT NULL THROW 50118, @Loi, 1;
+        IF @Loi IS NOT NULL
+        BEGIN
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+            THROW 50118, @Loi, 1;
+        END;
 
         DECLARE @V DECIMAL(18,2) = ISNULL((SELECT SUM(TienGiam) FROM @ApDung), 0);
 
@@ -269,6 +294,7 @@ BEGIN
         IF @DiemSuDung > @DiemKhaDung
         BEGIN
             SET @Loi = CONCAT(N'Khách hàng chỉ có ', @DiemKhaDung, N' điểm khả dụng, không đủ để dùng ', @DiemSuDung, N' điểm.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50119, @Loi, 1;
         END;
         IF @DiemSuDung > @TranDiem
@@ -276,6 +302,7 @@ BEGIN
             SET @Loi = CONCAT(N'Đơn này chỉ được dùng tối đa ', @TranDiem, N' điểm (',
                               CAST(@TyLeGiamMax * 100 AS DECIMAL(5,2)), N'% của ', FORMAT(@H - @V, 'N0'),
                               N'đ tiền hàng sau voucher, ', FORMAT(@GiaTriDiem, 'N0'), N'đ/điểm); đã nhập ', @DiemSuDung, N' điểm.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50120, @Loi, 1;
         END;
 
@@ -371,6 +398,7 @@ BEGIN
     BEGIN
         SET @Loi = CONCAT(N'Trạng thái mới "', @TrangThaiMoi,
                           N'" không hợp lệ. Giá trị cho phép: CHO_XAC_NHAN, CHO_LAY_HANG, DANG_GIAO, DA_GIAO, DA_HUY.');
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50131, @Loi, 1;
     END;
     IF @NguonThaoTac IS NULL OR @NguonThaoTac NOT IN ('NhanVien','KhachHang','HeThong')
@@ -382,6 +410,7 @@ BEGIN
     IF @NguonThaoTac = 'NhanVien' AND NOT EXISTS (SELECT 1 FROM dbo.NHAN_VIEN WHERE MaNhanVien = @MaNhanVien)
     BEGIN
         SET @Loi = CONCAT(N'Mã nhân viên ', @MaNhanVien, N' không tồn tại.');
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50132, @Loi, 1;
     END;
 
@@ -395,17 +424,20 @@ BEGIN
         IF @TrangThaiCu IS NULL
         BEGIN
             SET @Loi = CONCAT(N'Đơn hàng ', @MaDonHang, N' không tồn tại.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50133, @Loi, 1;
         END;
         IF @TrangThaiCu IN ('DA_GIAO','DA_HUY')
         BEGIN
             SET @Loi = CONCAT(N'Đơn hàng ', @MaDonHang, N' đã ở trạng thái kết thúc ', @TrangThaiCu,
                               N', không thể chuyển tiếp hoặc hủy lại.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50134, @Loi, 1;
         END;
         IF @TrangThaiMoi = @TrangThaiCu
         BEGIN
             SET @Loi = CONCAT(N'Đơn hàng ', @MaDonHang, N' đang ở trạng thái ', @TrangThaiCu, N' rồi.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50135, @Loi, 1;
         END;
 
@@ -421,6 +453,7 @@ BEGIN
             IF @TrangThaiCu = 'DANG_GIAO'
             BEGIN
                 SET @Loi = CONCAT(N'Đơn hàng ', @MaDonHang, N' đang giao, chỉ được hủy khi đơn ở trạng thái trước DANG_GIAO.');
+                SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
                 THROW 50136, @Loi, 1;
             END;
         END
@@ -431,6 +464,7 @@ BEGIN
                 SET @Loi = CONCAT(N'Không thể chuyển đơn ', @MaDonHang, N' từ ', @TrangThaiCu, N' sang ', @TrangThaiMoi,
                                   N'; bước hợp lệ tiếp theo là ', @BuocTiep,
                                   CASE WHEN @TrangThaiCu = 'DANG_GIAO' THEN N'' ELSE N' hoặc DA_HUY' END, N'.');
+                SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
                 THROW 50137, @Loi, 1;
             END;
             IF @NguonThaoTac = 'KhachHang'
@@ -440,6 +474,7 @@ BEGIN
             IF @TrangThaiCu <> 'CHO_THANH_TOAN' AND @NguonThaoTac <> 'NhanVien'
             BEGIN
                 SET @Loi = CONCAT(N'Bước ', @TrangThaiCu, N' → ', @TrangThaiMoi, N' phải do nhân viên thực hiện.');
+                SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
                 THROW 50140, @Loi, 1;
             END;
         END;
@@ -450,6 +485,7 @@ BEGIN
         BEGIN
             SET @Loi = CONCAT(N'Nhân viên ', @MaNhanVien, N' không được xử lý đơn ', @MaDonHang,
                               N' vì đơn này do chính nhân viên đó đặt với tư cách khách hàng.');
+            SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50141, @Loi, 1;
         END;
 

@@ -114,6 +114,10 @@ Công cụ giao diện: SSMS (Windows) hoặc VS Code + extension MSSQL / DBeave
   | 50400 – 50599 | Bằng |
   | 50600 – 50799 | Khanh |
 
+  `THROW` coi `%` trong thông báo là ký tự định dạng: có `%` mà không thoát thì thông báo hiện ra **rỗng**. Mọi thông báo dạng biến phải thoát ngay trước khi ném, kể cả khi chuỗi gốc không có `%` (giá trị người dùng nhập có thể có):
+  `SET @Loi = REPLACE(@Loi, N'%', N'%%'); THROW 50xxx, @Loi, 1;`
+  Thông báo viết thẳng trong `THROW` thì ghi `%%` thay cho `%`.
+
 - **Làm việc với Git:** mỗi người làm trên nhánh riêng (ví dụ `hung/ddl-nguoi-dung`), mở Pull Request vào `main`, người kiểm tra chéo theo bảng phân công duyệt trước khi gộp.
 
 ## Tài liệu
