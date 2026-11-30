@@ -48,7 +48,7 @@
 | T24 | Trigger quyền đánh giá | 🟡 | `sql/21_trigger_don_hang.sql` |
 | T26 | View điểm khả dụng | 🟡 | `sql/20_function_view_diem.sql` |
 | T27 | `fn_TinhDiemKhaDung` | 🟡 | `sql/20_function_view_diem.sql` |
-| T38 | Kiểm thử điểm, đăng nhập lặp, chính sách mới, hủy đơn, hai phiên đồng thời | 🟡 65 ca (64 ca đã PASS ngày 23/11; 01/12 thêm G20 và kiểm tra thông báo lỗi không rỗng — chờ chạy lại) | `sql/90_…`, `sql/91_…`, `sql/92_…` |
+| T38 | Kiểm thử điểm, đăng nhập lặp, chính sách mới, hủy đơn, hai phiên đồng thời | ✅ 65/65 ca PASS và kiểm thử hai phiên đồng thời 91 + 92 đạt (01/12, SQL Server 2022 Docker trên Mac) | `sql/90_…`, `sql/91_…`, `sql/92_…` |
 
 🟡 ở đây nghĩa là script đã viết xong nhưng **chưa chạy trên SQL Server**.
 
