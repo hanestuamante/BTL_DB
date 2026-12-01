@@ -44,13 +44,13 @@ Hai file kiểm thử của Hưng giờ đạt 50/50 và 18/18, file của Đạ
 
 | Bước | Việc | Kết quả để nhóm dùng | Trạng thái |
 |---|---|---|---|
-| 1 | T10: chốt hệ quản trị, thứ tự file, lệnh chạy; chạy thử code hiện có | README mới, mốc 64/64 | ✅ (chờ PR) |
+| 1 | T10: chốt hệ quản trị, thứ tự file, lệnh chạy; chạy thử code hiện có | README mới, mốc 64/64 | ✅ (đã lên `main`) |
 | 2 | T04, T05, T07, T08: thiết kế 10 bảng, data dictionary (mốc M1) | `docs/csdl-nguoi-dung-san-pham.md` | ✅ (chờ Đại, Khanh rà) |
-| 3 | T11, T12, T14: DDL thật, dữ liệu `38`, `39` tạm, **xóa file `00`** | `sql/11_…`, `12_…`, `38_…`, `39_…`, kiểm thử `90_kiem_thu_cau_truc_rang_buoc.sql` | ✅ (chờ PR) |
-| 4 | T15, T35: ràng buộc liên bảng, `sp_TaoNguoiDung` | `sql/15_rang_buoc_lien_bang.sql`; file `38` đổi sang gọi `sp_TaoNguoiDung` | ✅ (chờ PR) |
-| 5 | T25, T37: trigger `TongSoLuongDaBan`, kiểm thử trigger | `sql/25_trigger_dan_xuat.sql`, kiểm thử `90_kiem_thu_dan_xuat_nghiep_vu.sql` | ✅ (chờ PR) |
+| 3 | T11, T12, T14: DDL thật, dữ liệu `38`, `39` tạm, **xóa file `00`** | `sql/11_…`, `12_…`, `38_…`, `39_…`, kiểm thử `90_kiem_thu_cau_truc_rang_buoc.sql` | ✅ (đã lên `main`) |
+| 4 | T15, T35: ràng buộc liên bảng, `sp_TaoNguoiDung` | `sql/15_rang_buoc_lien_bang.sql`; file `38` đổi sang gọi `sp_TaoNguoiDung` | ✅ (đã lên `main`) |
+| 5 | T25, T37: trigger `TongSoLuongDaBan`, kiểm thử trigger | `sql/25_trigger_dan_xuat.sql`, kiểm thử `90_kiem_thu_dan_xuat_nghiep_vu.sql` | ✅ (đã lên `main`) |
 | 6 | T06, T07: EERD và hình lược đồ 22 bảng | T06: [nguồn draw.io](hinh/eerd-btl2.drawio), [SVG](hinh/eerd-btl2.svg) (17 thực thể); T07: [nguồn draw.io](hinh/luoc-do-quan-he-btl2.drawio), [SVG](hinh/luoc-do-quan-he-btl2.svg) (22 bảng, 124 cột, 26 FK khớp DDL); kiểm tra bằng `python scripts/kiem_tra_hinh_btl2.py` | 🟡 chưa duyệt (01/12/2026) |
-| 7 | Chạy toàn bộ từ DB rỗng (M2), review T21, mở PR | PR vào `main`, issue review cho Đại | ⬜ |
+| 7 | Chạy toàn bộ từ DB rỗng (M2), review T21, đưa lên `main` | Đẩy thẳng `main` (commit `3d828ed`, không mở PR); review T21 là issue #1 cho Đại | ✅ |
 
 ## 4. Mỗi người cần làm hoặc chờ gì
 
