@@ -42,7 +42,7 @@
 | T18 | `sp_SuaBienThe` | ✅ | `sql/22_crud_bien_the.sql` |
 | T19 | `sp_XoaBienThe` | ✅ | `sql/22_crud_bien_the.sql` |
 | T20 | Điểm danh đăng nhập | ✅ | `sql/23_quy_trinh_don_hang.sql` |
-| T21 | Giao dịch tạo đơn | 🟡 chờ Hưng review | `sql/23_quy_trinh_don_hang.sql` |
+| T21 | Giao dịch tạo đơn | 🟡 đã xác minh SQL Server 01/12: 2 lỗi cần Đại xử lý; bộ cũ 175/175 PASS, xem [review T21](review-t21.md) | `sql/23_quy_trinh_don_hang.sql` |
 | T22 | Chuyển trạng thái / hủy đơn | ✅ (01/12: khách được xác nhận đã nhận hàng DANG_GIAO → DA_GIAO) | `sql/23_quy_trinh_don_hang.sql` |
 | T23 | Kiểm tra voucher, ngưỡng, hiệu lực, tổng giảm | ✅ | `sql/20_…`, `sql/21_…` |
 | T24 | Trigger quyền đánh giá | ✅ | `sql/21_trigger_don_hang.sql` |

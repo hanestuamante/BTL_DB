@@ -1,0 +1,12 @@
+PASS [B] Bị chờ 17 giây rồi bị từ chối: 50119 — Khách hàng chỉ có 73 điểm khả dụng, không đủ để dùng 1000 điểm.
+ Điểm KH1 cuối cùng: 73 (kỳ vọng 73, không âm)
+
+ Điểm KH1 trước khi đặt: 1073
+ Đã tạo đơn 13 (chưa commit). Hãy chạy phiên B ngay bây giờ...
+ Đã commit. Điểm KH1 sau phiên A: 73 (kỳ vọng 73)
+MaDonHang   TrangThaiDon         H                                        V                                        U           G                           F                T                                        E_KhiGi
+aoThanhCong TyLeGiamBangDiemPhanTram
+----------- -------------------- ---------------------------------------- ---------------------------------------- ----------- --------------------------- ---------------- ---------------------------------------- -------
+----------- ------------------------
+         13 CHO_THANH_TOAN                                      500000.00                                 50000.00        1000                   100000.00         20000.00                                370000.00
+         35                    22.22
