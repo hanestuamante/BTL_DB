@@ -11,7 +11,7 @@
         <mxCell id="credit" value="L04 · Nhóm 07 · Khưu Huỳnh Gia Hưng (hungkhuu404) · 01/12/2026 · chưa duyệt" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=23;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="80" y="90" width="4600" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="key" value="Quy ước BTL1 Hình 3.1: PK gạch chân · FK in nghiêng · mũi tên FK → khóa được tham chiếu · một mũi tên cho một FK ghép." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=21;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
+        <mxCell id="key" value="Quy ước: PK gạch chân · FK in nghiêng · mũi tên từ FK tới khóa được tham chiếu · một mũi tên cho một FK ghép." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=21;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="80" y="136" width="4600" height="40" as="geometry" />
         </mxCell>
         <mxCell id="SDT_LIEN_LAC" value="SDT_LIEN_LAC" style="group;html=0;container=1;collapsible=0;recursiveResize=0;noLabel=1;fillColor=none;strokeColor=none;" vertex="1" parent="1" kind="table">
@@ -894,7 +894,7 @@
         <mxCell id="F26-tag" value="F26" style="html=0;whiteSpace=wrap;shape=rect;rounded=0;fillColor=#ffffff;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=16;fontColor=#111827;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="2867" y="2575.0" width="50" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="register-title" value="ĐỐI CHIẾU 26 FK — MỖI DÒNG TƯƠNG ỨNG MỘT MŨI TÊN TRÊN HÌNH" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=28;fontColor=#111827;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
+        <mxCell id="register-title" value="DANH SÁCH KHÓA NGOẠI" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=28;fontColor=#111827;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="80" y="3450" width="4600" height="55" as="geometry" />
         </mxCell>
         <mxCell id="F01-reg" value="F01  FK_SDT_LIEN_LAC_NGUOI_DUNG" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
@@ -1055,9 +1055,6 @@
         </mxCell>
         <mxCell id="footnote" value="FK ghép: F13, F15, F20, F23. F13 và F20 cùng trỏ (MaSanPham, MaBienTheNoiBo). F26 trỏ NHAN_VIEN.MaNhanVien (UNIQUE)." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=21;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="80" y="4280" width="4600" height="40" as="geometry" />
-        </mxCell>
-        <mxCell id="sources" value="Nguồn: sql/11_ddl_nguoi_dung.sql, sql/12_ddl_san_pham.sql, sql/13_ddl_don_hang_diem.sql · Kiểm tra: python scripts/kiem_tra_hinh_btl2.py · chưa duyệt" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="80" y="4325" width="4600" height="40" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
