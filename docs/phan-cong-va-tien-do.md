@@ -56,15 +56,15 @@
 
 | Mã | Việc | Trạng thái |
 |---|---|---|
-| T16 | Hợp nhất dữ liệu mẫu, ≥ 5 dòng có nghĩa mỗi bảng | ⬜ (miền đơn hàng – điểm đã có: `sql/40_du_lieu_mau_don_hang_diem.sql`) |
-| T29 | `fn_TinhTongThanhToan` | ⬜ |
-| T30 | `sp_ThongKeBanTheoSanPham` | ⬜ |
-| T31 | Kết nối backend với CSDL thật | ⬜ |
-| T32 | Form thêm / sửa / xóa biến thể gọi 3 procedure CRUD | ⬜ |
-| T33 | Danh sách biến thể gọi Q1, search / filter / sort | ⬜ |
-| T34 | Giao diện thống kê gọi Q2 | ⬜ |
-| T40 | Kiểm thử UI → backend → DB | ⬜ |
-| T41 | Chạy lại toàn bộ từ DB rỗng theo README | ⬜ |
+| T16 | Hợp nhất dữ liệu mẫu, ≥ 5 dòng có nghĩa mỗi bảng | ✅ `sql/39_du_lieu_mau_san_pham.sql` (22 biến thể); cả 22 bảng ≥ 5 dòng |
+| T29 | `fn_TinhTongThanhToan` | ✅ `sql/29_fn_tinh_tong_thanh_toan.sql`; đơn mẫu 4 = 370.000đ |
+| T30 | `sp_ThongKeBanTheoSanPham` | ✅ `sql/30_sp_thong_ke_ban.sql`; kiểm thử `90_kiem_thu_thong_ke_thanh_toan.sql` 42/42 PASS |
+| T31 | Kết nối backend với CSDL thật | ✅ `app/backend` (FastAPI + pymssql), lỗi THROW của CSDL hiện nguyên văn |
+| T32 | Form thêm / sửa / xóa biến thể gọi 3 procedure CRUD | ✅ trang `index.html` |
+| T33 | Danh sách biến thể gọi Q1, search / filter / sort | ✅ trang `index.html`, gọi `sp_TimBienThe` của Khanh |
+| T34 | Giao diện thống kê gọi Q2 | ✅ trang `thong-ke.html` |
+| T40 | Kiểm thử UI → backend → DB | ✅ 01/12: tìm/lọc/sắp xếp, thêm/sửa/xóa biến thể, thống kê, đặt đơn → chuyển trạng thái → nhận hàng → đánh giá; lỗi CSDL hiện đúng trên web |
+| T41 | Chạy lại toàn bộ từ DB rỗng theo README | ✅ 01/12 (Mac, Docker, main + PR #4): file 11 → 40 và 5 file `90_` chạy hết, 225/225 ca PASS |
 
 ## D. Hoàng Đình Vĩnh Khanh — báo cáo, đọc lại, kiểm thử tổng hợp
 
