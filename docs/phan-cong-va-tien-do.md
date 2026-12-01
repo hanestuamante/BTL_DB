@@ -73,8 +73,8 @@
 | T01 | Checklist yêu cầu BTL2, feedback, phần BTL1 cần thay | ⬜ |
 | T02 | Ma trận 17 ràng buộc gốc + quy tắc bổ sung | ⬜ (phần đơn hàng – điểm: `docs/csdl-don-hang-diem.md` mục 6) |
 | T09 | Viết lại đoạn BTL1 liên quan | ⬜ (đoạn thay RB11, RB17: `docs/dac-ta-nghiep-vu-diem.md` mục 8) |
-| T28 | `sp_TimBienThe` | ⬜ |
-| T36 | Kiểm thử độc lập 3 CRUD procedure và Q1 | ⬜ |
+| T28 | `sp_TimBienThe` | 🟡 `sql/28_sp_tim_bien_the.sql`, đã chạy trên SQL Server 2022 và qua app (01/12); chờ review |
+| T36 | Kiểm thử độc lập 3 CRUD procedure và Q1 | ✅ `sql/90_kiem_thu_crud_q1.sql`: 50/50 ca PASS, không để lại thay đổi dữ liệu (01/12) |
 | T39 | Chuẩn bị demo Q1, Q2, F1, F2 | ⬜ |
 | T42 | Báo cáo sơ bộ (buổi thực hành thứ 5) | ⬜ |
 | T43 | Báo cáo BTL2 | ⬜ |

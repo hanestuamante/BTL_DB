@@ -4,7 +4,7 @@
 
 ## Chạy ứng dụng
 
-1. Nạp các script theo thứ tự trong [README của repo](../README.md#thứ-tự-chạy-script-sql). Nếu chưa có Q1, chạy thêm `../../dev/stub_sp_tim_bien_the.sql` trong CSDL `BTL2`. Stub nằm ngoài repo và chỉ tạo procedure khi chưa có. Dùng script chính thức của Khanh khi hoàn tất T28.
+1. Nạp các script theo thứ tự trong [README của repo](../README.md#thứ-tự-chạy-script-sql). Q1 `dbo.sp_TimBienThe` nằm ở `sql/28_sp_tim_bien_the.sql`, không cần stub nữa.
 2. Nếu chưa có `app/.env`, tạo tệp này từ `app/.env.example` và điền cấu hình kết nối SQL Server. Biến môi trường đã đặt trước khi chạy được ưu tiên.
 3. Từ thư mục gốc của repo, chạy các lệnh tương ứng với hệ điều hành.
 
