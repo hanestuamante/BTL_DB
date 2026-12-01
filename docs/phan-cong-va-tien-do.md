@@ -18,19 +18,19 @@
 
 | Mã | Việc | Trạng thái |
 |---|---|---|
-| T04 | Sửa BIEN_THE_SAN_PHAM thành thực thể yếu, khóa riêng phần, quan hệ định danh | 🟡 `docs/csdl-nguoi-dung-san-pham.md` mục 2 |
-| T05 | Specialization mapping NGUOI_DUNG / KHACH_HANG / NHAN_VIEN (total + overlapping) | 🟡 `docs/csdl-nguoi-dung-san-pham.md` mục 3 |
-| T06 | Cập nhật EERD tổng thể | ⬜ |
-| T07 | Ánh xạ schema 22 bảng, PK/FK ghép | 🟡 ánh xạ ở `docs/csdl-nguoi-dung-san-pham.md` mục 1 và DDL; hình lược đồ chưa vẽ |
-| T08 | Data dictionary NULL / DEFAULT / UNIQUE / CHECK | 🟡 10 bảng của Hưng: `docs/csdl-nguoi-dung-san-pham.md` mục 4; 12 bảng đơn hàng – điểm: `docs/csdl-don-hang-diem.md` mục 7 |
-| T10 | Chốt hệ quản trị, quy ước tên, cấu trúc thư mục, thứ tự chạy | 🟡 đã chốt trong `README.md` (SQL Server 2022 trong Docker, collation, cờ `-I`, file 38/39/40) |
-| T11 | DDL người dùng, vai trò, địa chỉ, nhân viên, danh mục, dữ liệu nền | 🟡 `sql/11_ddl_nguoi_dung.sql`, `sql/38_du_lieu_mau_nguoi_dung.sql` |
-| T12 | DDL sản phẩm, biến thể, bảng phụ | 🟡 `sql/12_ddl_san_pham.sql` |
-| T14 | Đối chiếu đủ bảng, PK/FK, UNIQUE, NOT NULL, DEFAULT, CHECK | 🟡 nhóm K của `sql/90_kiem_thu_cau_truc_rang_buoc.sql` |
-| T15 | Ràng buộc liên bảng: tuổi khách, total specialization, cây danh mục, địa chỉ | 🟡 `sql/15_rang_buoc_lien_bang.sql` (địa chỉ RB13, RB14 khai báo trong DDL 11, 13) |
-| T25 | Trigger duy trì SAN_PHAM.TongSoLuongDaBan | 🟡 `sql/25_trigger_dan_xuat.sql` |
-| T35 | Kiểm thử khóa ghép, NULL, miền giá trị, vai trò, cây danh mục, địa chỉ | 🟡 `sql/90_kiem_thu_cau_truc_rang_buoc.sql` (50 ca, PASS) |
-| T37 | Kiểm thử trigger nghiệp vụ / dẫn xuất một dòng và nhiều dòng | 🟡 `sql/90_kiem_thu_dan_xuat_nghiep_vu.sql` (18 ca, PASS) |
+| T04 | Sửa BIEN_THE_SAN_PHAM thành thực thể yếu, khóa riêng phần, quan hệ định danh | ✅ `docs/csdl-nguoi-dung-san-pham.md` mục 2 |
+| T05 | Specialization mapping NGUOI_DUNG / KHACH_HANG / NHAN_VIEN (total + overlapping) | ✅ `docs/csdl-nguoi-dung-san-pham.md` mục 3 |
+| T06 | Cập nhật EERD tổng thể | 🟡 [nguồn draw.io](hinh/eerd-btl2.drawio), [hình SVG](hinh/eerd-btl2.svg); đủ 17 thực thể, chưa duyệt |
+| T07 | Ánh xạ schema 22 bảng, PK/FK ghép | 🟡 [nguồn draw.io](hinh/luoc-do-quan-he-btl2.drawio), [hình SVG](hinh/luoc-do-quan-he-btl2.svg); 22 bảng, 124 cột, 26 FK khớp DDL (kiểm tra bằng `python scripts/kiem_tra_hinh_btl2.py`), chưa duyệt |
+| T08 | Data dictionary NULL / DEFAULT / UNIQUE / CHECK | ✅ 10 bảng của Hưng: `docs/csdl-nguoi-dung-san-pham.md` mục 4; 12 bảng đơn hàng – điểm: `docs/csdl-don-hang-diem.md` mục 7 |
+| T10 | Chốt hệ quản trị, quy ước tên, cấu trúc thư mục, thứ tự chạy | ✅ đã chốt trong `README.md` (SQL Server 2022 trong Docker, collation, cờ `-I`, file 38/39/40) |
+| T11 | DDL người dùng, vai trò, địa chỉ, nhân viên, danh mục, dữ liệu nền | ✅ `sql/11_ddl_nguoi_dung.sql`, `sql/38_du_lieu_mau_nguoi_dung.sql` |
+| T12 | DDL sản phẩm, biến thể, bảng phụ | ✅ `sql/12_ddl_san_pham.sql` |
+| T14 | Đối chiếu đủ bảng, PK/FK, UNIQUE, NOT NULL, DEFAULT, CHECK | ✅ nhóm K của `sql/90_kiem_thu_cau_truc_rang_buoc.sql` |
+| T15 | Ràng buộc liên bảng: tuổi khách, total specialization, cây danh mục, địa chỉ | ✅ `sql/15_rang_buoc_lien_bang.sql` (địa chỉ RB13, RB14 khai báo trong DDL 11, 13) |
+| T25 | Trigger duy trì SAN_PHAM.TongSoLuongDaBan | ✅ `sql/25_trigger_dan_xuat.sql` |
+| T35 | Kiểm thử khóa ghép, NULL, miền giá trị, vai trò, cây danh mục, địa chỉ | ✅ `sql/90_kiem_thu_cau_truc_rang_buoc.sql` (50 ca, PASS) |
+| T37 | Kiểm thử trigger nghiệp vụ / dẫn xuất một dòng và nhiều dòng | ✅ `sql/90_kiem_thu_dan_xuat_nghiep_vu.sql` (18 ca, PASS) |
 
 ## B. Võ Quốc Đại — nghiệp vụ điểm, đơn hàng, CRUD biến thể
 
