@@ -42,13 +42,13 @@
 | T18 | `sp_SuaBienThe` | ✅ | `sql/22_crud_bien_the.sql` |
 | T19 | `sp_XoaBienThe` | ✅ | `sql/22_crud_bien_the.sql` |
 | T20 | Điểm danh đăng nhập | ✅ | `sql/23_quy_trinh_don_hang.sql` |
-| T21 | Giao dịch tạo đơn | 🟡 đã xác minh SQL Server 01/12: 2 lỗi cần Đại xử lý; bộ cũ 175/175 PASS, xem [review T21](review-t21.md) | `sql/23_quy_trinh_don_hang.sql` |
+| T21 | Giao dịch tạo đơn | ✅ Hưng review 01/12 ([review T21](review-t21.md)), Đại đã sửa 2 lỗi: thứ tự khóa (P1, deadlock khi đặt và hủy cùng lúc) và mã đầu vào bị cắt (P2) | `sql/23_quy_trinh_don_hang.sql` |
 | T22 | Chuyển trạng thái / hủy đơn | ✅ (01/12: khách được xác nhận đã nhận hàng DANG_GIAO → DA_GIAO) | `sql/23_quy_trinh_don_hang.sql` |
 | T23 | Kiểm tra voucher, ngưỡng, hiệu lực, tổng giảm | ✅ | `sql/20_…`, `sql/21_…` |
 | T24 | Trigger quyền đánh giá | ✅ | `sql/21_trigger_don_hang.sql` |
 | T26 | View điểm khả dụng | ✅ | `sql/20_function_view_diem.sql` |
 | T27 | `fn_TinhDiemKhaDung` | ✅ | `sql/20_function_view_diem.sql` |
-| T38 | Kiểm thử điểm, đăng nhập lặp, chính sách mới, hủy đơn, hai phiên đồng thời | ✅ 68/68 ca PASS và kiểm thử hai phiên đồng thời 91 + 92 đạt (01/12, SQL Server 2022 Docker trên Mac) | `sql/90_…`, `sql/91_…`, `sql/92_…` |
+| T38 | Kiểm thử điểm, đăng nhập lặp, chính sách mới, hủy đơn, hai phiên đồng thời | ✅ 74/74 ca PASS; hai cặp phiên đồng thời 91 + 92 (cùng tiêu điểm) và 93 + 94 (đặt và hủy cùng lúc) đạt (01/12, SQL Server 2022 Docker trên Mac) | `sql/90_…`, `sql/91_…` → `sql/94_…` |
 
 ✅: đã chạy trên SQL Server 2022 từ DB rỗng và có ca kiểm thử PASS (01/12). 🟡: đã chạy, còn chờ người khác rà / xác nhận.
 
@@ -115,7 +115,7 @@ Những điểm các phần phải khớp nhau. Ai thay đổi điều gì trong
 
 | Việc | Ghi chú |
 |---|---|
-| Chạy toàn bộ script trên một DB thống nhất | Đã chạy 23/11 trên SQL Server 2022 (Docker, máy Hưng) theo lệnh README: từ DB rỗng chạy hết, 64 + 50 + 18 ca PASS. Máy Mac chưa chạy thử. |
-| Kiểm thử hai phiên đặt đồng thời (`91_…` + `92_…`) | Đã chạy 23/11: phiên B bị chặn 17 giây rồi bị từ chối 50119, KH1 còn 73 điểm (đúng kỳ vọng). |
+| Chạy toàn bộ script trên một DB thống nhất | Đã chạy trên cả Windows và Mac. Lần mới nhất 01/12 (Mac, sau khi sửa review T21): từ DB rỗng chạy hết, 50 + 50 + 18 + 74 + 42 = 234/234 ca PASS. |
+| Kiểm thử hai phiên đồng thời (`91_…` + `92_…`, `93_…` + `94_…`) | 01/12: cặp 91/92 — phiên B bị chặn 16 giây rồi bị từ chối 50119, KH1 còn 73 điểm. Cặp 93/94 — phiên đặt chờ phiên hủy 12 giây rồi đặt được, không còn lỗi 1205 (trên code trước khi sửa, cùng cặp này ra 1205). |
 | Xác nhận chính sách điểm với giảng viên | r = 1%, v = 100đ/điểm, c = 30%, L = 5 điểm/ngày là đề xuất; cách hoàn điểm khi hủy; điểm không giảm phí vận chuyển. |
 | Xác nhận hạn nộp | Mô tả BTL2 ghi hạn LMS năm 2025; cần xác nhận hạn hiện hành và lịch buổi thực hành thứ 5, 6. |

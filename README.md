@@ -47,13 +47,15 @@ Thứ tự dưới đây Hưng đã chốt ở T10 (23/11/2026). Các dòng "ch�
 | 39 | `39_du_lieu_mau_san_pham.sql` | Dữ liệu mẫu miền danh mục, thương hiệu, sản phẩm, biến thể (T16) | Bằng | tạm (Hưng chuyển từ file 00 cũ; Bằng mở rộng) |
 | 40 | `40_du_lieu_mau_don_hang_diem.sql` | Dữ liệu mẫu miền đơn hàng, điểm, voucher, đánh giá, nhật ký | Đại | đã viết |
 | 90 | `90_kiem_thu_<mo_ta>.sql` | Kiểm thử, chạy theo thứ tự chữ cái. File chạy trước file khác không được để lại thay đổi dữ liệu (ca nào sửa dữ liệu thì bọc trong `BEGIN TRAN … ROLLBACK`; riêng số IDENTITY đã cấp thì không lấy lại được) Ngoại lệ: `90_kiem_thu_don_hang_diem.sql` để lại dữ liệu (đơn mới, chính sách điểm 6…) và `90_kiem_thu_thong_ke_thanh_toan.sql` chạy sau tính kỳ vọng trên đúng trạng thái đó. | theo module | có: cấu trúc – ràng buộc, dẫn xuất – nghiệp vụ (Hưng); CRUD biến thể – Q1 (Khanh); đơn hàng – điểm (Đại); thống kê – thanh toán (Bằng) |
-| 91, 92 | `91_…`, `92_…` | Kiểm thử đồng thời, chạy tay ở hai phiên | Đại | đã viết |
+| 91 – 94 | `91_…`, `92_…` (hai phiên cùng tiêu điểm); `93_…`, `94_…` (đặt và hủy đơn cùng lúc) | Kiểm thử đồng thời, chạy tay ở hai phiên; hướng dẫn ở đầu file 91 và 93 | Đại | đã viết |
 
 Mỗi miền dữ liệu mẫu một file (38 → 39 → 40, đúng thứ tự khóa ngoại). Bằng chịu trách nhiệm hợp nhất và bảo đảm mỗi bảng có ít nhất 5 dòng có nghĩa (T16). Dữ liệu mẫu chạy **sau** trigger để chính dữ liệu mẫu cũng được trigger kiểm tra.
 
 > Lần chạy đầu trên SQL Server 2022 (23/11/2026, từ DB rỗng, còn dùng file tạm 00): mọi file chạy hết, `90_kiem_thu_don_hang_diem.sql` đạt 64/64 ca.
 >
 > Chạy lại 01/12/2026 (Khanh, SQL Server 2022 Docker trên Windows, từ DB rỗng, đủ file 11 → 40 và 5 file `90_`): mọi file chạy hết, 50 + 50 + 18 + 65 + 42 = 225/225 ca PASS; cả 22 bảng có ít nhất 5 dòng.
+>
+> Chạy lại 01/12/2026 (Đại, SQL Server 2022 Docker trên Mac, sau khi sửa hai lỗi review T21): 50 + 50 + 18 + 74 + 42 = 234/234 ca PASS; hai cặp phiên 91/92 và 93/94 đạt.
 
 ## Cài đặt và chạy
 

@@ -94,9 +94,14 @@ GO
    @DanhSachVoucher : chuỗi mã voucher cách nhau bởi dấu phẩy, ví dụ 'GIAM50K,GIAM15K'
    @DiemSuDung      : U — số điểm muốn dùng (số nguyên ≥ 0)
    @ThoiDiemDat     : để NULL (= bây giờ); chỉ truyền khi kiểm thử
+   Mã biến thể và mã voucher được đọc nguyên văn rồi mới kiểm tra độ dài (≤ 20) và định dạng,
+   không ép sang VARCHAR(20) trước: chuỗi dài bị cắt có thể trùng một mã có thật khác (review T21, P2).
    Các bước (toàn bộ trong MỘT giao dịch, lỗi bất kỳ ⇒ ROLLBACK):
      1. Khóa dòng KHACH_HANG (UPDLOCK, HOLDLOCK) ⇒ các giao dịch tiêu điểm của cùng một khách
-        chạy tuần tự, hai phiên không thể cùng tiêu vượt số điểm.
+        chạy tuần tự, hai phiên không thể cùng tiêu vượt số điểm. Tính ngay điểm khả dụng (đọc
+        DON_HANG) TRƯỚC khi khóa biến thể.
+        Thứ tự khóa chung với T22: KHACH_HANG → BIEN_THE_SAN_PHAM → DON_HANG. Nếu đọc DON_HANG
+        sau khi đã giữ khóa biến thể thì gặp deadlock 1205 với phiên đang hủy đơn (review T21, P1).
      2. Kiểm tra địa chỉ (thuộc khách — RB14), phương thức vận chuyển, thanh toán, chính sách hiệu lực.
      3. Khóa các biến thể (UPDLOCK), kiểm tra tồn kho (RB3), chốt đơn giá + phân loại.
      4. Voucher: hiệu lực (RB8), ngưỡng (RB5); tiền giảm = MIN(giá trị voucher, phần tiền hàng còn lại),
@@ -110,7 +115,7 @@ CREATE OR ALTER PROCEDURE dbo.sp_TaoDonHang
     @MaPhuongThucVC   INT,
     @MaPhuongThucTT   INT,
     @DanhSachMuc      NVARCHAR(MAX),
-    @DanhSachVoucher  VARCHAR(400)   = NULL,
+    @DanhSachVoucher  NVARCHAR(MAX)  = NULL,
     @DiemSuDung       INT            = 0,
     @LoiNhanNguoiBan  NVARCHAR(500)  = NULL,
     @ThoiDiemDat      DATETIME2(0)   = NULL,
@@ -138,18 +143,34 @@ BEGIN
         THROW 50105, N'Danh sách mặt hàng phải là chuỗi JSON hợp lệ, ví dụ [{"MaSanPham":1,"MaBienTheNoiBo":"DEN-M","SoLuong":2}].', 1;
     SET @ThoiDiemDat = ISNULL(@ThoiDiemDat, dbo.fn_ThoiDiemVN());
 
-    DECLARE @Raw TABLE (MaSanPham INT NULL, MaBienTheNoiBo VARCHAR(20) NULL, SoLuong INT NULL);
-    INSERT @Raw (MaSanPham, MaBienTheNoiBo, SoLuong)
-    SELECT MaSanPham, UPPER(LTRIM(RTRIM(MaBienTheNoiBo))), SoLuong
+    /* Đọc nguyên văn (NVARCHAR) rồi mới kiểm tra: ép thẳng sang VARCHAR(20)/INT sẽ cắt mã dài
+       thành một mã khác, hoặc báo lỗi chuyển kiểu khó hiểu khi số lượng là 1.9. */
+    DECLARE @Raw TABLE (MaSanPham INT NULL, MaBienTheNoiBo NVARCHAR(MAX) NULL, SoLuong INT NULL,
+                        SoLuongGoc NVARCHAR(100) NULL);
+    INSERT @Raw (MaSanPham, MaBienTheNoiBo, SoLuong, SoLuongGoc)
+    SELECT TRY_CONVERT(INT, MaSanPham), UPPER(LTRIM(RTRIM(MaBienTheNoiBo))), TRY_CONVERT(INT, SoLuong), SoLuong
     FROM OPENJSON(@DanhSachMuc)
-         WITH (MaSanPham INT '$.MaSanPham', MaBienTheNoiBo VARCHAR(20) '$.MaBienTheNoiBo', SoLuong INT '$.SoLuong');
+         WITH (MaSanPham NVARCHAR(100) '$.MaSanPham', MaBienTheNoiBo NVARCHAR(MAX) '$.MaBienTheNoiBo',
+               SoLuong NVARCHAR(100) '$.SoLuong');
 
     IF NOT EXISTS (SELECT 1 FROM @Raw)
         THROW 50106, N'Đơn hàng phải có ít nhất một mặt hàng.', 1;
     IF EXISTS (SELECT 1 FROM @Raw WHERE MaSanPham IS NULL OR MaBienTheNoiBo IS NULL OR MaBienTheNoiBo = '')
-        THROW 50107, N'Mỗi mặt hàng phải có đủ khóa biến thể (MaSanPham, MaBienTheNoiBo).', 1;
+        THROW 50107, N'Mỗi mặt hàng phải có đủ khóa biến thể (MaSanPham là số nguyên, MaBienTheNoiBo).', 1;
+    SELECT TOP (1) @Loi = CONCAT(N'Mã biến thể "',
+                                 CASE WHEN LEN(MaBienTheNoiBo) > 30 THEN CONCAT(LEFT(MaBienTheNoiBo, 30), N'…')
+                                      ELSE MaBienTheNoiBo END,
+                                 N'" của sản phẩm ', MaSanPham,
+                                 N' không hợp lệ: chỉ gồm chữ in hoa không dấu, chữ số và dấu "-", tối đa 20 ký tự.')
+    FROM @Raw
+    WHERE LEN(MaBienTheNoiBo) > 20 OR MaBienTheNoiBo COLLATE Latin1_General_BIN LIKE N'%[^A-Z0-9-]%';
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50122, @Loi, 1;
+    END;
     SELECT TOP (1) @Loi = CONCAT(N'Số lượng mua của biến thể (', MaSanPham, N', ', MaBienTheNoiBo,
-                                 N') phải là số nguyên dương.')
+                                 N') phải là số nguyên dương (giá trị nhập: ', ISNULL(SoLuongGoc, N'trống'), N').')
     FROM @Raw WHERE SoLuong IS NULL OR SoLuong <= 0;
     IF @Loi IS NOT NULL
     BEGIN
@@ -157,7 +178,7 @@ BEGIN
         THROW 50108, @Loi, 1;
     END;
 
-    DECLARE @VoucherNhap TABLE (MaVoucher VARCHAR(400) NOT NULL);
+    DECLARE @VoucherNhap TABLE (MaVoucher NVARCHAR(MAX) NOT NULL);
     IF @DanhSachVoucher IS NOT NULL
         INSERT @VoucherNhap (MaVoucher)
         SELECT UPPER(LTRIM(RTRIM(value)))
@@ -165,6 +186,18 @@ BEGIN
         WHERE LTRIM(RTRIM(value)) <> '';
     IF (SELECT COUNT(*) FROM @VoucherNhap) <> (SELECT COUNT(DISTINCT MaVoucher) FROM @VoucherNhap)
         THROW 50109, N'Mỗi voucher chỉ được áp dụng một lần trong cùng một đơn hàng.', 1;
+    -- Mã voucher là VARCHAR(20): mã dài hơn, hoặc có ký tự ngoài ASCII (khi đổi sang VARCHAR có thể
+    -- bị cắt hay đổi thành một mã có thật khác), chắc chắn không tồn tại ⇒ báo ngay.
+    SELECT TOP (1) @Loi = CONCAT(N'Voucher "',
+                                 CASE WHEN LEN(MaVoucher) > 30 THEN CONCAT(LEFT(MaVoucher, 30), N'…') ELSE MaVoucher END,
+                                 N'" không tồn tại.')
+    FROM @VoucherNhap
+    WHERE LEN(MaVoucher) > 20 OR MaVoucher COLLATE Latin1_General_BIN LIKE N'%[^ -~]%';
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50117, @Loi, 1;
+    END;
 
     BEGIN TRY
         BEGIN TRANSACTION;
@@ -180,6 +213,10 @@ BEGIN
             SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50110, @Loi, 1;
         END;
+
+        /* Đọc điểm khả dụng NGAY SAU khi khóa khách, TRƯỚC khi khóa biến thể (P1 review T21):
+           thứ tự khóa chung KHACH_HANG → BIEN_THE_SAN_PHAM → DON_HANG với sp_CapNhatTrangThaiDon. */
+        DECLARE @DiemKhaDung INT = dbo.fn_TinhDiemKhaDung(@MaKhachHang);
 
         /* ---------- 2. Địa chỉ, vận chuyển, thanh toán, chính sách ---------- */
         DECLARE @TenNguoiNhan NVARCHAR(100), @SdtNguoiNhan VARCHAR(15), @DiaChiText NVARCHAR(400);
@@ -228,8 +265,8 @@ BEGIN
 
         INSERT @ChiTiet (MaSanPham, MaBienTheNoiBo, SoLuong, DonGia, MauSac, KichCo, TonKho)
         SELECT m.MaSanPham, m.MaBienTheNoiBo, m.SoLuong, b.GiaBanRieng, b.MauSac, b.KichCo, b.TonKhoRieng
-        FROM (SELECT MaSanPham, MaBienTheNoiBo, SUM(SoLuong) AS SoLuong
-              FROM @Raw GROUP BY MaSanPham, MaBienTheNoiBo) m
+        FROM (SELECT MaSanPham, CAST(MaBienTheNoiBo AS VARCHAR(20)) AS MaBienTheNoiBo, SUM(SoLuong) AS SoLuong
+              FROM @Raw GROUP BY MaSanPham, CAST(MaBienTheNoiBo AS VARCHAR(20))) m   -- đã kiểm ≤ 20 ký tự ASCII
         LEFT JOIN dbo.BIEN_THE_SAN_PHAM b WITH (UPDLOCK, ROWLOCK)
                ON b.MaSanPham = m.MaSanPham AND b.MaBienTheNoiBo = m.MaBienTheNoiBo
         ORDER BY m.MaSanPham, m.MaBienTheNoiBo;
@@ -288,7 +325,6 @@ BEGIN
         DECLARE @V DECIMAL(18,2) = ISNULL((SELECT SUM(TienGiam) FROM @ApDung), 0);
 
         /* ---------- 5. Điểm sử dụng ---------- */
-        DECLARE @DiemKhaDung INT = dbo.fn_TinhDiemKhaDung(@MaKhachHang);
         DECLARE @TranDiem INT = CAST(FLOOR(@TyLeGiamMax * (@H - @V) / @GiaTriDiem) AS INT);
 
         IF @DiemSuDung > @DiemKhaDung
@@ -373,6 +409,9 @@ GO
    Khách xác nhận đã nhận hàng thì nhật ký ghi NguonThaoTac = 'KhachHang', không mượn mã nhân viên.
    Thủ tục không biết ai đang gọi: ứng dụng phải tự kiểm đơn thuộc đúng khách trước khi gọi với nguồn KhachHang.
    RB16: nhân viên không xử lý đơn do chính mình đặt.
+   Thứ tự khóa chung với T21: KHACH_HANG → BIEN_THE_SAN_PHAM (chỉ khi hủy) → DON_HANG. Khóa đơn trước
+   rồi mới khóa biến thể sẽ deadlock 1205 với phiên đang đặt đơn có cùng biến thể (review T21, P1).
+   Mã khách và các dòng chi tiết của một đơn không đổi sau khi tạo, nên đọc chúng trước khi khóa là an toàn.
    Hủy đơn: hoàn tồn kho ĐÚNG MỘT LẦN — đơn bị khóa UPDLOCK, và DA_HUY là trạng thái cuối nên
    không thể hủy lần hai. Điểm đã dùng tự được loại khỏi tổng trừ (điểm là dẫn xuất) ⇒ không hoàn 2 lần.
    Khi đơn sang DA_GIAO, điểm mua hàng E tự xuất hiện trong vw_DiemKhaDung / fn_TinhDiemKhaDung;
@@ -380,9 +419,9 @@ GO
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.sp_CapNhatTrangThaiDon
     @MaDonHang     INT,
-    @TrangThaiMoi  VARCHAR(20),
-    @NguonThaoTac  VARCHAR(10),            -- 'NhanVien' | 'KhachHang' | 'HeThong'
-    @MaNhanVien    VARCHAR(10)    = NULL,  -- bắt buộc khi nguồn là NhanVien
+    @TrangThaiMoi  VARCHAR(100),           -- tham số rộng hơn cột để chuỗi lạ bị từ chối, không bị cắt cho khớp
+    @NguonThaoTac  VARCHAR(100),           -- 'NhanVien' | 'KhachHang' | 'HeThong'
+    @MaNhanVien    VARCHAR(100)   = NULL,  -- bắt buộc khi nguồn là NhanVien
     @GhiChu        NVARCHAR(500)  = NULL
 AS
 BEGIN
@@ -419,7 +458,27 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
 
-        SELECT @TrangThaiCu = TrangThaiDon, @MaKH = MaKhachHang
+        -- 1. Khách của đơn (không khóa đơn), rồi khóa dòng KHACH_HANG như T21
+        SELECT @MaKH = MaKhachHang FROM dbo.DON_HANG WHERE MaDonHang = @MaDonHang;
+        IF @MaKH IS NOT NULL
+            SELECT @MaKH = MaNguoiDung
+            FROM dbo.KHACH_HANG WITH (UPDLOCK, HOLDLOCK)
+            WHERE MaNguoiDung = @MaKH;
+
+        -- 2. Hủy đơn: khóa trước các biến thể sẽ được hoàn tồn (đọc cột TonKhoRieng để phép nối
+        --    không bị tối ưu bỏ qua nhờ khóa ngoại, tức là khóa thật sự được lấy)
+        IF @MaKH IS NOT NULL AND @TrangThaiMoi = 'DA_HUY'
+        BEGIN
+            DECLARE @TonDangKhoa BIGINT;
+            SELECT @TonDangKhoa = SUM(b.TonKhoRieng)
+            FROM (SELECT DISTINCT MaSanPham, MaBienTheNoiBo
+                  FROM dbo.CHI_TIET_DON_HANG WHERE MaDonHang = @MaDonHang) c
+            JOIN dbo.BIEN_THE_SAN_PHAM b WITH (UPDLOCK, ROWLOCK)
+              ON b.MaSanPham = c.MaSanPham AND b.MaBienTheNoiBo = c.MaBienTheNoiBo;
+        END;
+
+        -- 3. Khóa đơn và đọc trạng thái hiện tại
+        SELECT @TrangThaiCu = TrangThaiDon
         FROM dbo.DON_HANG WITH (UPDLOCK, HOLDLOCK)
         WHERE MaDonHang = @MaDonHang;
 
