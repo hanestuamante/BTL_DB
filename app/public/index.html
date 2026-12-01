@@ -36,15 +36,15 @@
       <h2 id="variant-title">Thêm biến thể</h2>
       <form id="variant-form" class="editor">
         <label>Sản phẩm <select name="MaSanPham" required data-lookup="san-pham"><option value="">Chọn sản phẩm</option></select></label>
-        <label>Mã biến thể <input name="MaBienTheNoiBo" type="text" required maxlength="30" autocapitalize="characters"></label>
-        <label>Màu sắc <input name="MauSac" maxlength="60"></label>
-        <label>Kích cỡ <input name="KichCo" maxlength="30"></label>
-        <label>Giá bán (₫) <input name="GiaBanRieng" type="number" step="0.01"></label>
+        <label>Mã biến thể <input name="MaBienTheNoiBo" type="text" required maxlength="20" pattern="[A-Za-z0-9\-]+" title="Chỉ chữ không dấu, số và dấu -" autocapitalize="characters"></label>
+        <label>Màu sắc <input name="MauSac" required maxlength="50"></label>
+        <label>Kích cỡ <input name="KichCo" required maxlength="20"></label>
+        <label>Giá bán (₫) <input name="GiaBanRieng" type="number" required min="0.01" step="0.01"></label>
         <div class="field">
           <label for="stock">Tồn kho</label>
           <div class="stepper-input">
             <button type="button" data-step="-1" aria-label="Giảm tồn kho">−</button>
-            <input id="stock" name="TonKhoRieng" type="number" step="1">
+            <input id="stock" name="TonKhoRieng" type="number" required min="0" max="1000000" step="1">
             <button type="button" data-step="1" aria-label="Tăng tồn kho">+</button>
           </div>
         </div>
