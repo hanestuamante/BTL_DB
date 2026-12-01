@@ -5,10 +5,13 @@
    CRUD biến thể (T17–T19), fn_TinhDiemKhaDung = vw_DiemKhaDung.
    Kiểm thử hai phiên đặt đồng thời: 91_kiem_thu_dong_thoi_phien_a.sql + 92_kiem_thu_dong_thoi_phien_b.sql.
 
-   CÁCH CHẠY: trên DB vừa nạp 00 (hoặc 11, 12 của Hưng) → 13 → 20 → 21 → 22 → 23 → 40, chạy file này MỘT lần
-   trong cùng một phiên (dùng bảng tạm #). Mỗi ca in PASS/FAIL; cuối file có bảng tổng hợp.
-   Script làm thay đổi dữ liệu (tạo đơn, đổi chính sách...) ⇒ muốn chạy lại thì nạp lại từ 13.
-   Các ca dùng thời điểm hiện tại; voucher GIAM50K hết hạn 31/12/2026.
+   CÁCH CHẠY: theo lệnh "Chạy toàn bộ" ở README (DB rỗng → 11 … 40 → các file 90_), chạy MỘT lần
+   trong cùng một phiên (dùng bảng tạm #). Mỗi ca in PASS/FAIL; cuối file có bảng tổng hợp,
+   có ca FAIL thì THROW 50199 để vòng chạy dừng.
+   NGOẠI LỆ quy ước "file 90 không để lại thay đổi": file này CÓ để lại dữ liệu (đơn mới, chính sách 6…)
+   và 90_kiem_thu_thong_ke_thanh_toan.sql (Bằng, chạy sau) tính kỳ vọng trên đúng trạng thái đó.
+   Ca mới có ghi dữ liệu thì bọc BEGIN TRAN … ROLLBACK (như D19) để không làm lệch file của Bằng.
+   Muốn chạy lại thì nạp lại từ DB rỗng. Các ca dùng thời điểm hiện tại; voucher GIAM50K hết hạn 31/12/2026.
    ===================================================================== */
 SET NOCOUNT ON;
 GO
@@ -234,6 +237,37 @@ SET @s = CONCAT(N'INSERT dbo.NHAT_KY_XU_LY_DON (ThaoTac, TrangThaiTruoc, TrangTh
                 N'VALUES (N''Ghi tay'', ''CHO_LAY_HANG'', ''DANG_GIAO'', ', @id, N', ''NhanVien'', ''NV01'');');
 EXEC #KyVongLoi 'D18', N'Ghi nhật ký trực tiếp vẫn bị trigger RB16 chặn', 50193, @s;
 GO
+/* D19–D21 — Khách xác nhận đã nhận hàng (DANG_GIAO → DA_GIAO).
+   D19 chạy trên đơn mẫu 5 (KH3, đang giao) trong giao dịch rồi ROLLBACK, vì
+   90_kiem_thu_thong_ke_thanh_toan.sql chạy sau và dùng trạng thái dữ liệu mẫu của đơn 5. */
+DECLARE @d BIT = 0, @ct NVARCHAR(2000), @Sau VARCHAR(20);
+BEGIN TRY
+    BEGIN TRANSACTION;
+    EXEC dbo.sp_CapNhatTrangThaiDon 5, 'DA_GIAO', 'KhachHang', NULL, N'Kiểm thử: khách xác nhận đã nhận hàng';
+    SELECT @d = CASE WHEN d.TrangThaiDon = 'DA_GIAO' AND nk.NguonThaoTac = 'KhachHang' AND nk.MaNhanVien IS NULL
+                      AND nk.ThaoTac = N'Khách hàng xác nhận đã nhận hàng' THEN 1 ELSE 0 END,
+           @ct = CONCAT(N'Đơn 5 → ', d.TrangThaiDon, N'; nhật ký: nguồn ', nk.NguonThaoTac,
+                        N', mã NV ', ISNULL(nk.MaNhanVien, 'NULL'), N', "', nk.ThaoTac, N'"')
+    FROM dbo.DON_HANG d
+    CROSS APPLY (SELECT TOP (1) n.NguonThaoTac, n.MaNhanVien, n.ThaoTac
+                 FROM dbo.NHAT_KY_XU_LY_DON n WHERE n.MaDonHang = d.MaDonHang ORDER BY n.MaNhatKy DESC) nk
+    WHERE d.MaDonHang = 5;
+    ROLLBACK TRANSACTION;
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+    SELECT @d = 0, @ct = CONCAT(ERROR_NUMBER(), N': ', ERROR_MESSAGE());
+END CATCH;
+SELECT @Sau = TrangThaiDon FROM dbo.DON_HANG WHERE MaDonHang = 5;
+IF @Sau <> 'DANG_GIAO' SET @d = 0;
+SET @ct = CONCAT(@ct, N'; sau ROLLBACK đơn 5 = ', @Sau);
+EXEC #Ghi 'D19', N'Khách xác nhận đã nhận hàng, nhật ký ghi đúng nguồn khách (không mượn mã nhân viên)', @d, @ct;
+EXEC #KyVongLoi 'D20', N'Hệ thống không được tự chuyển đơn đang giao sang đã giao', 50140,
+     N'EXEC dbo.sp_CapNhatTrangThaiDon 5, ''DA_GIAO'', ''HeThong'';';
+DECLARE @s NVARCHAR(MAX) = CONCAT(N'EXEC dbo.sp_CapNhatTrangThaiDon ', (SELECT MaDonHang FROM #Don WHERE Ten = 'KH4'),
+                                  N', ''DANG_GIAO'', ''KhachHang'';');
+EXEC #KyVongLoi 'D21', N'Khách không được tự chuyển đơn chờ lấy hàng sang đang giao', 50138, @s;
+GO
 
 /* =====================================================================
    E. HỦY ĐƠN: hoàn tồn & giải phóng điểm ĐÚNG MỘT LẦN (T22)
@@ -338,4 +372,8 @@ GO
 /* ---------- TỔNG HỢP ---------- */
 SELECT COUNT(*) AS TongSoCa, SUM(CAST(Dat AS INT)) AS SoPass, COUNT(*) - SUM(CAST(Dat AS INT)) AS SoFail FROM #KQ;
 SELECT Ma, MoTa, ChiTiet FROM #KQ WHERE Dat = 0 ORDER BY STT;
+GO
+/* Có ca FAIL thì báo lỗi để vòng "Chạy toàn bộ" (sqlcmd -b) dừng ngay tại file này, giống các file kiểm thử khác */
+IF EXISTS (SELECT 1 FROM #KQ WHERE Dat = 0)
+    THROW 50199, N'90_kiem_thu_don_hang_diem.sql có ca FAIL, xem bảng tổng hợp ở trên.', 1;
 GO

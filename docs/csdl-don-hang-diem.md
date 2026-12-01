@@ -103,7 +103,7 @@ Máy trạng thái RB15, RB16; hủy chỉ trước `DANG_GIAO`; hoàn tồn đ�
 | CHO_THANH_TOAN | CHO_XAC_NHAN | HeThong (thanh toán thành công) |
 | CHO_XAC_NHAN | CHO_LAY_HANG | NhanVien |
 | CHO_LAY_HANG | DANG_GIAO | NhanVien |
-| DANG_GIAO | DA_GIAO | NhanVien |
+| DANG_GIAO | DA_GIAO | NhanVien (giao thành công) hoặc KhachHang (xác nhận đã nhận hàng; nhật ký ghi nguồn KhachHang) |
 | CHO_THANH_TOAN / CHO_XAC_NHAN / CHO_LAY_HANG | DA_HUY | KhachHang, NhanVien, HeThong |
 
 Đơn COD bắt đầu ở `CHO_XAC_NHAN`, đơn trả trước bắt đầu ở `CHO_THANH_TOAN` (cột `PHUONG_THUC_THANH_TOAN.LaThanhToanKhiNhan`).

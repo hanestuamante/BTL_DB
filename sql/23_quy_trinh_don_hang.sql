@@ -367,9 +367,11 @@ GO
      CHO_THANH_TOAN → CHO_XAC_NHAN   : chỉ HeThong (thanh toán thành công)
      CHO_XAC_NHAN   → CHO_LAY_HANG   : NhanVien
      CHO_LAY_HANG   → DANG_GIAO      : NhanVien
-     DANG_GIAO      → DA_GIAO        : NhanVien
+     DANG_GIAO      → DA_GIAO        : NhanVien (giao thành công) hoặc KhachHang (xác nhận đã nhận hàng)
      (CHO_THANH_TOAN | CHO_XAC_NHAN | CHO_LAY_HANG) → DA_HUY : KhachHang, NhanVien hoặc HeThong
      DA_GIAO, DA_HUY: trạng thái cuối.
+   Khách xác nhận đã nhận hàng thì nhật ký ghi NguonThaoTac = 'KhachHang', không mượn mã nhân viên.
+   Thủ tục không biết ai đang gọi: ứng dụng phải tự kiểm đơn thuộc đúng khách trước khi gọi với nguồn KhachHang.
    RB16: nhân viên không xử lý đơn do chính mình đặt.
    Hủy đơn: hoàn tồn kho ĐÚNG MỘT LẦN — đơn bị khóa UPDLOCK, và DA_HUY là trạng thái cuối nên
    không thể hủy lần hai. Điểm đã dùng tự được loại khỏi tổng trừ (điểm là dẫn xuất) ⇒ không hoàn 2 lần.
@@ -467,11 +469,13 @@ BEGIN
                 SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
                 THROW 50137, @Loi, 1;
             END;
-            IF @NguonThaoTac = 'KhachHang'
-                THROW 50138, N'Khách hàng chỉ được phép hủy đơn, không được tự chuyển trạng thái xử lý.', 1;
+            IF @NguonThaoTac = 'KhachHang' AND @TrangThaiCu <> 'DANG_GIAO'
+                THROW 50138, N'Khách hàng chỉ được hủy đơn hoặc xác nhận đã nhận hàng khi đơn đang giao, không được tự chuyển các bước xử lý khác.', 1;
             IF @TrangThaiCu = 'CHO_THANH_TOAN' AND @NguonThaoTac <> 'HeThong'
                 THROW 50139, N'Bước CHO_THANH_TOAN → CHO_XAC_NHAN do hệ thống thực hiện khi thanh toán thành công.', 1;
-            IF @TrangThaiCu <> 'CHO_THANH_TOAN' AND @NguonThaoTac <> 'NhanVien'
+            IF @TrangThaiCu = 'DANG_GIAO' AND @NguonThaoTac = 'HeThong'
+                THROW 50140, N'Bước DANG_GIAO → DA_GIAO phải do nhân viên giao hàng hoặc chính khách hàng xác nhận.', 1;
+            IF @TrangThaiCu IN ('CHO_XAC_NHAN', 'CHO_LAY_HANG') AND @NguonThaoTac <> 'NhanVien'
             BEGIN
                 SET @Loi = CONCAT(N'Bước ', @TrangThaiCu, N' → ', @TrangThaiMoi, N' phải do nhân viên thực hiện.');
                 SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
@@ -505,7 +509,9 @@ BEGIN
                     WHEN 'CHO_XAC_NHAN' THEN N'Xác nhận thanh toán'
                     WHEN 'CHO_LAY_HANG' THEN N'Xác nhận đơn, chuẩn bị hàng'
                     WHEN 'DANG_GIAO'    THEN N'Bàn giao đơn vị vận chuyển'
-                    WHEN 'DA_GIAO'      THEN N'Giao hàng thành công'
+                    WHEN 'DA_GIAO'      THEN CASE WHEN @NguonThaoTac = 'KhachHang'
+                                                  THEN N'Khách hàng xác nhận đã nhận hàng'
+                                                  ELSE N'Giao hàng thành công' END
                     WHEN 'DA_HUY'       THEN N'Hủy đơn hàng, hoàn tồn kho'
                 END,
                 @TrangThaiCu, @TrangThaiMoi, @GhiChu, @MaDonHang, @NguonThaoTac, @MaNhanVien);
