@@ -1209,58 +1209,28 @@
           <mxGeometry x="690" y="700" width="450" height="40" as="geometry" />
         </mxCell>
         <mxCell id="legend-box" value="" style="html=0;whiteSpace=wrap;shape=rect;rounded=0;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry x="3090" y="3330" width="1850" height="500" as="geometry" />
+          <mxGeometry x="3090" y="3330" width="1850" height="290" as="geometry" />
         </mxCell>
-        <mxCell id="legend-0" value="QUY ƯỚC — THEO HÌNH 2.1 BTL1" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3340" width="1800" height="28" as="geometry" />
+        <mxCell id="legend-0" value="QUY ƯỚC KÝ HIỆU" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=24;fontColor=#111827;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="3120" y="3340" width="1800" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="legend-1" value="Chữ nhật: thực thể · Khung đôi: thực thể yếu." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3367" width="1800" height="28" as="geometry" />
+        <mxCell id="legend-1" value="Chữ nhật đôi: thực thể yếu; thoi đôi: liên kết định danh." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=24;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="3120" y="3374" width="1800" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="legend-2" value="Hình thoi: liên kết · Thoi đôi: liên kết định danh." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3394" width="1800" height="28" as="geometry" />
+        <mxCell id="legend-2" value="Gạch chân: khóa; gạch nét đứt: khóa riêng phần." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=24;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="3120" y="3408" width="1800" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="legend-3" value="Khóa: gạch chân · Khóa riêng phần: gạch nét đứt." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3421" width="1800" height="28" as="geometry" />
+        <mxCell id="legend-3" value="Elip đôi: thuộc tính đa trị; elip nét đứt: thuộc tính dẫn xuất." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=24;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="3120" y="3442" width="1800" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="legend-4" value="Elip đôi: đa trị · Elip nét đứt: dẫn xuất." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3448" width="1800" height="28" as="geometry" />
+        <mxCell id="legend-4" value="Nét đôi: tham gia toàn bộ; nét đơn: tham gia một phần." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=24;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="3120" y="3476" width="1800" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="legend-5" value="Nét đôi: tham gia toàn bộ · Nét đơn: một phần." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3475" width="1800" height="28" as="geometry" />
+        <mxCell id="legend-5" value="1, N, M: lực lượng số của liên kết." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=24;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="3120" y="3510" width="1800" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="legend-6" value="1/N/M là lực lượng số; o là chuyên biệt hóa giao nhau." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3502" width="1800" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-7" value="KHACH_HANG, NHAN_VIEN kế thừa MaNguoiDung." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3529" width="1800" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-8" value="Biến thể: định danh (MaSanPham, MaBienTheNoiBo)." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3556" width="1800" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-9" value="Điểm danh: định danh (MaKhachHang, NgayTinhThuongVN)." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3583" width="1800" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-10" value="TongSoLuongDaBan: dẫn xuất được lưu, trigger T25 duy trì." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3610" width="1800" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-11" value="NguonThaoTac: NhanVien / KhachHang / HeThong;" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3637" width="1800" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-12" value="nhật ký không bắt buộc tham gia liên kết Thực hiện." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3664" width="1800" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-13" value="Giao nhận chốt là bản sao địa chỉ tại thời điểm đặt đơn." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3691" width="1800" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-14" value="22 bảng = 17 thực thể + 2 liên kết N:M + 3 bảng đa trị." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3718" width="1800" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-15" value="Nguồn: BTL1 Hình 2.1; docs/csdl-nguoi-dung-san-pham.md" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3745" width="1800" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="legend-16" value="mục 6 và DDL 11, 12, 13 · Trạng thái: chưa duyệt." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=22;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="3120" y="3772" width="1800" height="28" as="geometry" />
+        <mxCell id="legend-6" value="o: chuyên biệt hóa giao nhau; nét đôi từ lớp cha: toàn bộ." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=24;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="3120" y="3544" width="1800" height="32" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
