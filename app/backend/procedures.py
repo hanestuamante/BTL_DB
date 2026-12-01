@@ -235,18 +235,9 @@ def cancel_my_order(order_id):
 
 
 def receive_my_order(order_id):
-    # sp_CapNhatTrangThaiDon chỉ cho nhân viên chuyển sang DA_GIAO, nên ghi theo nhân viên đã bàn giao đơn.
-    handlers = query(
-        """SELECT TOP (1) MaNhanVien FROM dbo.NHAT_KY_XU_LY_DON
-           WHERE MaDonHang = %s AND TrangThaiSau = 'DANG_GIAO' AND MaNhanVien IS NOT NULL
-           ORDER BY ThoiDiem DESC""",
-        (order_id,),
-    )
-    employee = handlers[0]["MaNhanVien"] if handlers else None
-    if employee is None:
-        # Chưa bàn giao: để thủ tục tự từ chối với lý do cụ thể.
-        return update_status(order_id, "DA_GIAO", "KhachHang")
-    return update_status(order_id, "DA_GIAO", "NhanVien", employee, "Khách hàng xác nhận đã nhận hàng trên trang Đơn của tôi")
+    # Khách xác nhận DANG_GIAO → DA_GIAO; nhật ký ghi đúng nguồn KhachHang.
+    # Route đã kiểm đơn thuộc khách (my_order_id); đơn chưa giao thì thủ tục tự từ chối với lý do cụ thể.
+    return update_status(order_id, "DA_GIAO", "KhachHang", note="Khách hàng xác nhận đã nhận hàng trên trang Đơn của tôi")
 
 
 def order_detail(order_id):

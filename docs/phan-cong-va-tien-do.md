@@ -9,9 +9,9 @@
 | Mốc | Điều kiện hoàn thành | Trạng thái |
 |---|---|---|
 | M1 — Chốt thiết kế | T03–T08 thống nhất; không đổi khóa / công thức tùy tiện sau mốc này | ⬜ (T03 đã có; T04–T08 đã viết ở `docs/csdl-nguoi-dung-san-pham.md`, chờ Đại, Khanh rà) |
-| M2 — CSDL chạy độc lập | DDL, ràng buộc, dữ liệu mẫu và routine chạy được từ DB rỗng | 🟡 đạt trên nhánh `hung/csdl-nguoi-dung-san-pham` (23/11): chạy hết từ DB rỗng, kiểm thử 50 + 18 + 64 ca đều PASS; chờ gộp PR |
+| M2 — CSDL chạy độc lập | DDL, ràng buộc, dữ liệu mẫu và routine chạy được từ DB rỗng | ✅ trên `main` (01/12): từ DB rỗng chạy hết 20 file, 225 ca kiểm thử PASS (Khanh chạy trên Windows, Đại chạy lại trên Mac) |
 | M3 — Báo cáo sơ bộ | Thiết kế, bảng, dữ liệu, phân công, tiến độ theo mẫu lớp (buổi thực hành thứ 5) | ⬜ |
-| M4 — Tích hợp | UI kết nối DB thật; chạy đủ ca kiểm thử và xử lý lỗi | ⬜ |
+| M4 — Tích hợp | UI kết nối DB thật; chạy đủ ca kiểm thử và xử lý lỗi | 🟡 app kết nối DB thật; danh sách (Q1), CRUD biến thể, thống kê (Q2), tổng thanh toán (F2) đã chạy qua app (Khanh, 01/12); còn T40 của Bằng |
 | M5 — Nộp cuối | PDF, source, SQL, README, dữ liệu demo, kịch bản bảo vệ đồng bộ (buổi thứ 6) | ⬜ |
 
 ## A. Khưu Huỳnh Gia Hưng — CSDL, EERD, schema, ràng buộc
@@ -37,20 +37,20 @@
 | Mã | Việc | Trạng thái | File |
 |---|---|---|---|
 | T03 | Công thức tích điểm, đổi điểm, đăng nhập, hủy đơn, làm tròn, ví dụ tính tay | 🟡 chờ Khanh rà, giảng viên xác nhận số liệu | `docs/dac-ta-nghiep-vu-diem.md` |
-| T13 | DDL đơn hàng, chi tiết, giỏ, voucher, đánh giá, nhật ký, chính sách, điểm danh | 🟡 | `sql/13_ddl_don_hang_diem.sql` |
-| T17 | `sp_ThemBienThe` | 🟡 | `sql/22_crud_bien_the.sql` |
-| T18 | `sp_SuaBienThe` | 🟡 | `sql/22_crud_bien_the.sql` |
-| T19 | `sp_XoaBienThe` | 🟡 | `sql/22_crud_bien_the.sql` |
-| T20 | Điểm danh đăng nhập | 🟡 | `sql/23_quy_trinh_don_hang.sql` |
+| T13 | DDL đơn hàng, chi tiết, giỏ, voucher, đánh giá, nhật ký, chính sách, điểm danh | ✅ | `sql/13_ddl_don_hang_diem.sql` |
+| T17 | `sp_ThemBienThe` | ✅ | `sql/22_crud_bien_the.sql` |
+| T18 | `sp_SuaBienThe` | ✅ | `sql/22_crud_bien_the.sql` |
+| T19 | `sp_XoaBienThe` | ✅ | `sql/22_crud_bien_the.sql` |
+| T20 | Điểm danh đăng nhập | ✅ | `sql/23_quy_trinh_don_hang.sql` |
 | T21 | Giao dịch tạo đơn | 🟡 chờ Hưng review | `sql/23_quy_trinh_don_hang.sql` |
-| T22 | Chuyển trạng thái / hủy đơn | 🟡 | `sql/23_quy_trinh_don_hang.sql` |
-| T23 | Kiểm tra voucher, ngưỡng, hiệu lực, tổng giảm | 🟡 | `sql/20_…`, `sql/21_…` |
-| T24 | Trigger quyền đánh giá | 🟡 | `sql/21_trigger_don_hang.sql` |
-| T26 | View điểm khả dụng | 🟡 | `sql/20_function_view_diem.sql` |
-| T27 | `fn_TinhDiemKhaDung` | 🟡 | `sql/20_function_view_diem.sql` |
-| T38 | Kiểm thử điểm, đăng nhập lặp, chính sách mới, hủy đơn, hai phiên đồng thời | ✅ 65/65 ca PASS và kiểm thử hai phiên đồng thời 91 + 92 đạt (01/12, SQL Server 2022 Docker trên Mac) | `sql/90_…`, `sql/91_…`, `sql/92_…` |
+| T22 | Chuyển trạng thái / hủy đơn | ✅ (01/12: khách được xác nhận đã nhận hàng DANG_GIAO → DA_GIAO) | `sql/23_quy_trinh_don_hang.sql` |
+| T23 | Kiểm tra voucher, ngưỡng, hiệu lực, tổng giảm | ✅ | `sql/20_…`, `sql/21_…` |
+| T24 | Trigger quyền đánh giá | ✅ | `sql/21_trigger_don_hang.sql` |
+| T26 | View điểm khả dụng | ✅ | `sql/20_function_view_diem.sql` |
+| T27 | `fn_TinhDiemKhaDung` | ✅ | `sql/20_function_view_diem.sql` |
+| T38 | Kiểm thử điểm, đăng nhập lặp, chính sách mới, hủy đơn, hai phiên đồng thời | ✅ 68/68 ca PASS và kiểm thử hai phiên đồng thời 91 + 92 đạt (01/12, SQL Server 2022 Docker trên Mac) | `sql/90_…`, `sql/91_…`, `sql/92_…` |
 
-🟡 ở đây nghĩa là script đã viết xong nhưng **chưa chạy trên SQL Server**.
+✅: đã chạy trên SQL Server 2022 từ DB rỗng và có ca kiểm thử PASS (01/12). 🟡: đã chạy, còn chờ người khác rà / xác nhận.
 
 ## C. Lê Viễn Bằng — backend, giao diện, tích hợp
 
@@ -73,7 +73,7 @@
 | T01 | Checklist yêu cầu BTL2, feedback, phần BTL1 cần thay | ⬜ |
 | T02 | Ma trận 17 ràng buộc gốc + quy tắc bổ sung | ⬜ (phần đơn hàng – điểm: `docs/csdl-don-hang-diem.md` mục 6) |
 | T09 | Viết lại đoạn BTL1 liên quan | ⬜ (đoạn thay RB11, RB17: `docs/dac-ta-nghiep-vu-diem.md` mục 8) |
-| T28 | `sp_TimBienThe` | 🟡 `sql/28_sp_tim_bien_the.sql`, đã chạy trên SQL Server 2022 và qua app (01/12); chờ review |
+| T28 | `sp_TimBienThe` | ✅ `sql/28_sp_tim_bien_the.sql`, đã chạy trên SQL Server 2022 và qua app; Đại review, gộp PR #4 (01/12) |
 | T36 | Kiểm thử độc lập 3 CRUD procedure và Q1 | ✅ `sql/90_kiem_thu_crud_q1.sql`: 50/50 ca PASS, không để lại thay đổi dữ liệu (01/12) |
 | T39 | Chuẩn bị demo Q1, Q2, F1, F2 | ⬜ |
 | T42 | Báo cáo sơ bộ (buổi thực hành thứ 5) | ⬜ |
@@ -109,6 +109,7 @@ Những điểm các phần phải khớp nhau. Ai thay đổi điều gì trong
 - Nội dung cho báo cáo về đơn hàng – điểm – biến thể: `docs/csdl-don-hang-diem.md`.
 - T09: thay RB11, RB17 và bước 9 mục 3.1 của BTL1 theo `docs/dac-ta-nghiep-vu-diem.md` mục 8; sửa số bảng (22), số thành viên (4), số ràng buộc ở phần kết luận.
 - Dữ liệu đánh giá / tệp đánh giá (miền chung Khanh + Đại) nằm trong `40_du_lieu_mau_don_hang_diem.sql`.
+- RB15 đổi so với BTL1 (01/12): bước `DANG_GIAO → DA_GIAO` do nhân viên **hoặc chính khách hàng** (nút "Đã nhận hàng") thực hiện; nhật ký ghi đúng người làm. T09 cần sửa câu "các bước còn lại do nhân viên thực hiện" cho khớp.
 
 ## Việc chung còn mở
 
