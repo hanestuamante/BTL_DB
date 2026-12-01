@@ -8,7 +8,7 @@
         <mxCell id="title" value="LƯỢC ĐỒ QUAN HỆ BTL2 — 22 BẢNG · 124 CỘT · 26 KHÓA NGOẠI" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=34;fontColor=#111827;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="80" y="25" width="4600" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="credit" value="L04 · Nhóm 07 · Khưu Huỳnh Gia Hưng (hungkhuu404) · 01/12/2026 · chưa duyệt" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=23;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
+        <mxCell id="credit" value="L04 · Nhóm 07 · Khưu Huỳnh Gia Hưng (hungkhuu404) · 01/12/2026" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=23;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="80" y="90" width="4600" height="40" as="geometry" />
         </mxCell>
         <mxCell id="key" value="Quy ước: PK gạch chân · FK in nghiêng · mũi tên từ FK tới khóa được tham chiếu · một mũi tên cho một FK ghép." style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=21;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">

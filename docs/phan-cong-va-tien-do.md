@@ -20,8 +20,8 @@
 |---|---|---|
 | T04 | Sửa BIEN_THE_SAN_PHAM thành thực thể yếu, khóa riêng phần, quan hệ định danh | ✅ `docs/csdl-nguoi-dung-san-pham.md` mục 2 |
 | T05 | Specialization mapping NGUOI_DUNG / KHACH_HANG / NHAN_VIEN (total + overlapping) | ✅ `docs/csdl-nguoi-dung-san-pham.md` mục 3 |
-| T06 | Cập nhật EERD tổng thể | 🟡 [nguồn draw.io](hinh/eerd-btl2.drawio), [hình SVG](hinh/eerd-btl2.svg); đủ 17 thực thể, chưa duyệt |
-| T07 | Ánh xạ schema 22 bảng, PK/FK ghép | 🟡 [nguồn draw.io](hinh/luoc-do-quan-he-btl2.drawio), [hình SVG](hinh/luoc-do-quan-he-btl2.svg); 22 bảng, 124 cột, 26 FK khớp DDL (kiểm tra bằng `python scripts/kiem_tra_hinh_btl2.py`), chưa duyệt |
+| T06 | Cập nhật EERD tổng thể | ✅ [nguồn draw.io](hinh/eerd-btl2.drawio), [hình SVG](hinh/eerd-btl2.svg); đủ 17 thực thể |
+| T07 | Ánh xạ schema 22 bảng, PK/FK ghép | ✅ [nguồn draw.io](hinh/luoc-do-quan-he-btl2.drawio), [hình SVG](hinh/luoc-do-quan-he-btl2.svg); 22 bảng, 124 cột, 26 FK khớp DDL (kiểm tra bằng `python scripts/kiem_tra_hinh_btl2.py`) |
 | T08 | Data dictionary NULL / DEFAULT / UNIQUE / CHECK | ✅ 10 bảng của Hưng: `docs/csdl-nguoi-dung-san-pham.md` mục 4; 12 bảng đơn hàng – điểm: `docs/csdl-don-hang-diem.md` mục 7 |
 | T10 | Chốt hệ quản trị, quy ước tên, cấu trúc thư mục, thứ tự chạy | ✅ đã chốt trong `README.md` (SQL Server 2022 trong Docker, collation, cờ `-I`, file 38/39/40) |
 | T11 | DDL người dùng, vai trò, địa chỉ, nhân viên, danh mục, dữ liệu nền | ✅ `sql/11_ddl_nguoi_dung.sql`, `sql/38_du_lieu_mau_nguoi_dung.sql` |

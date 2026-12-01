@@ -173,7 +173,7 @@ def check_t06(tables):
         assert by_id[relation + "_inner"].get("parent") == relation
     svg = ET.parse(HINH / "eerd-btl2.svg")
     assert Counter(g.get("data-entity") for g in svg.findall('.//s:g[@data-kind="entity"]', NS)) == Counter(expected)
-    assert "chưa duyệt" in " ".join(svg.getroot().itertext())
+    assert "chưa duyệt" not in " ".join(svg.getroot().itertext()), "Hình còn ghi chưa duyệt"
     derived = svg.find('.//s:g[@id="SAN_PHAM_TongSoLuongDaBan"]/s:ellipse', NS)
     assert derived.get("stroke-dasharray"), "SVG thiếu elip dẫn xuất nét đứt"
     print("T06 PASS: 17 thực thể; 3 thực thể yếu; total/overlapping; 3 thuộc tính đa trị; "

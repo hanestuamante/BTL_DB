@@ -49,7 +49,7 @@ Hai file kiểm thử của Hưng giờ đạt 50/50 và 18/18, file của Đạ
 | 3 | T11, T12, T14: DDL thật, dữ liệu `38`, `39` tạm, **xóa file `00`** | `sql/11_…`, `12_…`, `38_…`, `39_…`, kiểm thử `90_kiem_thu_cau_truc_rang_buoc.sql` | ✅ (đã lên `main`) |
 | 4 | T15, T35: ràng buộc liên bảng, `sp_TaoNguoiDung` | `sql/15_rang_buoc_lien_bang.sql`; file `38` đổi sang gọi `sp_TaoNguoiDung` | ✅ (đã lên `main`) |
 | 5 | T25, T37: trigger `TongSoLuongDaBan`, kiểm thử trigger | `sql/25_trigger_dan_xuat.sql`, kiểm thử `90_kiem_thu_dan_xuat_nghiep_vu.sql` | ✅ (đã lên `main`) |
-| 6 | T06, T07: EERD và hình lược đồ 22 bảng | T06: [nguồn draw.io](hinh/eerd-btl2.drawio), [SVG](hinh/eerd-btl2.svg) (17 thực thể); T07: [nguồn draw.io](hinh/luoc-do-quan-he-btl2.drawio), [SVG](hinh/luoc-do-quan-he-btl2.svg) (22 bảng, 124 cột, 26 FK khớp DDL); kiểm tra bằng `python scripts/kiem_tra_hinh_btl2.py` | 🟡 chưa duyệt (01/12/2026) |
+| 6 | T06, T07: EERD và hình lược đồ 22 bảng | T06: [nguồn draw.io](hinh/eerd-btl2.drawio), [SVG](hinh/eerd-btl2.svg) (17 thực thể); T07: [nguồn draw.io](hinh/luoc-do-quan-he-btl2.drawio), [SVG](hinh/luoc-do-quan-he-btl2.svg) (22 bảng, 124 cột, 26 FK khớp DDL); kiểm tra bằng `python scripts/kiem_tra_hinh_btl2.py` | ✅ (Hưng duyệt 01/12/2026) |
 | 7 | Chạy toàn bộ từ DB rỗng (M2), review T21, đưa lên `main` | Đẩy thẳng `main` (commit `3d828ed`, không mở PR); review T21 là issue #1 cho Đại | ✅ |
 
 ## 4. Mỗi người cần làm hoặc chờ gì
