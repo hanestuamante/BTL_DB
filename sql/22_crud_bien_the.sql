@@ -26,8 +26,8 @@ GO
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.sp_BienThe_KiemTraDuLieu
     @MaSanPham    INT,
-    @MauSac       NVARCHAR(60),
-    @KichCo       NVARCHAR(30),
+    @MauSac       NVARCHAR(MAX),
+    @KichCo       NVARCHAR(MAX),
     @TonKhoRieng  INT,
     @GiaBanRieng  DECIMAL(14,2)
 AS
@@ -93,9 +93,9 @@ GO
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.sp_ThemBienThe
     @MaSanPham       INT,
-    @MaBienTheNoiBo  VARCHAR(30),
-    @MauSac          NVARCHAR(60),
-    @KichCo          NVARCHAR(30),
+    @MaBienTheNoiBo  NVARCHAR(MAX),   -- tham số rộng: chuỗi dài/có dấu bị từ chối chứ không bị cắt hay đổi chữ
+    @MauSac          NVARCHAR(MAX),
+    @KichCo          NVARCHAR(MAX),
     @TonKhoRieng     INT,
     @GiaBanRieng     DECIMAL(14,2)
 AS
@@ -113,20 +113,23 @@ BEGIN
     IF @MaBienTheNoiBo IS NULL OR @MaBienTheNoiBo = ''
         THROW 50003, N'Mã biến thể nội bộ không được để trống.', 1;
     IF LEN(@MaBienTheNoiBo) > 20
-       OR @MaBienTheNoiBo COLLATE Latin1_General_BIN LIKE '%[^A-Z0-9-]%'
+       OR @MaBienTheNoiBo COLLATE Latin1_General_BIN LIKE N'%[^A-Z0-9-]%'
     BEGIN
-        SET @Loi = CONCAT(N'Mã biến thể "', @MaBienTheNoiBo,
+        SET @Loi = CONCAT(N'Mã biến thể "',
+                          CASE WHEN LEN(@MaBienTheNoiBo) > 30 THEN CONCAT(LEFT(@MaBienTheNoiBo, 30), N'…') ELSE @MaBienTheNoiBo END,
                           N'" không hợp lệ: chỉ gồm chữ in hoa không dấu, chữ số và dấu "-", tối đa 20 ký tự (ví dụ: DEN-M).');
         SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50004, @Loi, 1;
     END;
+    -- Mã đã kiểm ≤ 20 ký tự ASCII: chuyển sang đúng kiểu cột để so khớp dùng được chỉ mục (không quét bảng)
+    DECLARE @Ma VARCHAR(20) = @MaBienTheNoiBo;
 
     EXEC dbo.sp_BienThe_KiemTraDuLieu @MaSanPham, @MauSac, @KichCo, @TonKhoRieng, @GiaBanRieng;
 
     IF EXISTS (SELECT 1 FROM dbo.BIEN_THE_SAN_PHAM
-               WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @MaBienTheNoiBo)
+               WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @Ma)
     BEGIN
-        SET @Loi = CONCAT(N'Sản phẩm ', @MaSanPham, N' đã có biến thể mã "', @MaBienTheNoiBo, N'".');
+        SET @Loi = CONCAT(N'Sản phẩm ', @MaSanPham, N' đã có biến thể mã "', @Ma, N'".');
         SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50012, @Loi, 1;
     END;
@@ -143,11 +146,11 @@ BEGIN
     END;
 
     INSERT dbo.BIEN_THE_SAN_PHAM (MaSanPham, MaBienTheNoiBo, MauSac, KichCo, TonKhoRieng, GiaBanRieng)
-    VALUES (@MaSanPham, @MaBienTheNoiBo, @MauSac, @KichCo, @TonKhoRieng, @GiaBanRieng);
+    VALUES (@MaSanPham, @Ma, @MauSac, @KichCo, @TonKhoRieng, @GiaBanRieng);
 
     SELECT N'Thêm biến thể thành công.' AS ThongBao, b.*
     FROM dbo.BIEN_THE_SAN_PHAM b
-    WHERE b.MaSanPham = @MaSanPham AND b.MaBienTheNoiBo = @MaBienTheNoiBo;
+    WHERE b.MaSanPham = @MaSanPham AND b.MaBienTheNoiBo = @Ma;
 END;
 GO
 
@@ -160,9 +163,9 @@ GO
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.sp_SuaBienThe
     @MaSanPham       INT,
-    @MaBienTheNoiBo  VARCHAR(30),
-    @MauSac          NVARCHAR(60),
-    @KichCo          NVARCHAR(30),
+    @MaBienTheNoiBo  NVARCHAR(MAX),   -- tham số rộng: chuỗi dài/có dấu bị từ chối chứ không bị cắt hay đổi chữ
+    @MauSac          NVARCHAR(MAX),
+    @KichCo          NVARCHAR(MAX),
     @TonKhoRieng     INT,
     @GiaBanRieng     DECIMAL(14,2)
 AS
@@ -176,13 +179,23 @@ BEGIN
 
     IF @MaSanPham IS NULL OR @MaBienTheNoiBo IS NULL OR @MaBienTheNoiBo = ''
         THROW 50020, N'Phải cung cấp đủ khóa biến thể (MaSanPham, MaBienTheNoiBo) để sửa.', 1;
+    IF LEN(@MaBienTheNoiBo) > 20 OR @MaBienTheNoiBo COLLATE Latin1_General_BIN LIKE N'%[^A-Z0-9-]%'
+    BEGIN
+        SET @Loi = CONCAT(N'Không tìm thấy biến thể (', @MaSanPham, N', ',
+                          CASE WHEN LEN(@MaBienTheNoiBo) > 30 THEN CONCAT(LEFT(@MaBienTheNoiBo, 30), N'…') ELSE @MaBienTheNoiBo END,
+                          N') để sửa: mã biến thể chỉ gồm chữ in hoa không dấu, chữ số và dấu "-", tối đa 20 ký tự.');
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50021, @Loi, 1;
+    END;
+    -- Mã đã kiểm ≤ 20 ký tự ASCII: chuyển sang đúng kiểu cột để so khớp dùng được chỉ mục (không quét bảng)
+    DECLARE @Ma VARCHAR(20) = @MaBienTheNoiBo;
 
     SELECT @MauCu = MauSac, @CoCu = KichCo
     FROM dbo.BIEN_THE_SAN_PHAM
-    WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @MaBienTheNoiBo;
+    WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @Ma;
     IF @MauCu IS NULL
     BEGIN
-        SET @Loi = CONCAT(N'Không tìm thấy biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo, N') để sửa.');
+        SET @Loi = CONCAT(N'Không tìm thấy biến thể (', @MaSanPham, N', ', @Ma, N') để sửa.');
         SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50021, @Loi, 1;
     END;
@@ -191,12 +204,12 @@ BEGIN
 
     IF EXISTS (SELECT 1 FROM dbo.BIEN_THE_SAN_PHAM
                WHERE MaSanPham = @MaSanPham AND MauSac = @MauSac AND KichCo = @KichCo
-                 AND MaBienTheNoiBo <> @MaBienTheNoiBo)
+                 AND MaBienTheNoiBo <> @Ma)
     BEGIN
         SELECT @Loi = CONCAT(N'Không thể đổi sang màu "', @MauSac, N'", cỡ "', @KichCo,
                              N'": phân loại này đã thuộc biến thể ', MaBienTheNoiBo, N' của sản phẩm ', @MaSanPham, N'.')
         FROM dbo.BIEN_THE_SAN_PHAM
-        WHERE MaSanPham = @MaSanPham AND MauSac = @MauSac AND KichCo = @KichCo AND MaBienTheNoiBo <> @MaBienTheNoiBo;
+        WHERE MaSanPham = @MaSanPham AND MauSac = @MauSac AND KichCo = @KichCo AND MaBienTheNoiBo <> @Ma;
         SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50013, @Loi, 1;
     END;
@@ -205,10 +218,10 @@ BEGIN
     BEGIN
         SELECT @SoDon = COUNT(DISTINCT MaDonHang)
         FROM dbo.CHI_TIET_DON_HANG
-        WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @MaBienTheNoiBo;
+        WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @Ma;
         IF @SoDon > 0
         BEGIN
-            SET @Loi = CONCAT(N'Biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo, N') đã xuất hiện trong ', @SoDon,
+            SET @Loi = CONCAT(N'Biến thể (', @MaSanPham, N', ', @Ma, N') đã xuất hiện trong ', @SoDon,
                               N' đơn hàng nên không được đổi màu/kích cỡ (để bảo toàn lịch sử). Hãy tạo biến thể mới.');
             SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50022, @Loi, 1;
@@ -217,11 +230,11 @@ BEGIN
 
     UPDATE dbo.BIEN_THE_SAN_PHAM
     SET MauSac = @MauSac, KichCo = @KichCo, TonKhoRieng = @TonKhoRieng, GiaBanRieng = @GiaBanRieng
-    WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @MaBienTheNoiBo;
+    WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @Ma;
 
     SELECT N'Cập nhật biến thể thành công.' AS ThongBao, b.*
     FROM dbo.BIEN_THE_SAN_PHAM b
-    WHERE b.MaSanPham = @MaSanPham AND b.MaBienTheNoiBo = @MaBienTheNoiBo;
+    WHERE b.MaSanPham = @MaSanPham AND b.MaBienTheNoiBo = @Ma;
 END;
 GO
 
@@ -238,7 +251,7 @@ GO
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.sp_XoaBienThe
     @MaSanPham       INT,
-    @MaBienTheNoiBo  VARCHAR(30)
+    @MaBienTheNoiBo  NVARCHAR(MAX)    -- tham số rộng: chuỗi dài/có dấu bị từ chối chứ không bị cắt hay đổi chữ
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -248,26 +261,36 @@ BEGIN
     SET @MaBienTheNoiBo = UPPER(LTRIM(RTRIM(@MaBienTheNoiBo)));
     IF @MaSanPham IS NULL OR @MaBienTheNoiBo IS NULL OR @MaBienTheNoiBo = ''
         THROW 50030, N'Phải cung cấp đủ khóa biến thể (MaSanPham, MaBienTheNoiBo) để xóa.', 1;
+    IF LEN(@MaBienTheNoiBo) > 20 OR @MaBienTheNoiBo COLLATE Latin1_General_BIN LIKE N'%[^A-Z0-9-]%'
+    BEGIN
+        SET @Loi = CONCAT(N'Không tìm thấy biến thể (', @MaSanPham, N', ',
+                          CASE WHEN LEN(@MaBienTheNoiBo) > 30 THEN CONCAT(LEFT(@MaBienTheNoiBo, 30), N'…') ELSE @MaBienTheNoiBo END,
+                          N') để xóa: mã biến thể chỉ gồm chữ in hoa không dấu, chữ số và dấu "-", tối đa 20 ký tự.');
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50030, @Loi, 1;
+    END;
+    -- Mã đã kiểm ≤ 20 ký tự ASCII: chuyển sang đúng kiểu cột để so khớp dùng được chỉ mục (không quét bảng)
+    DECLARE @Ma VARCHAR(20) = @MaBienTheNoiBo;
 
     BEGIN TRY
         BEGIN TRANSACTION;
 
         SELECT @TonTai = 1
         FROM dbo.BIEN_THE_SAN_PHAM WITH (UPDLOCK, HOLDLOCK)
-        WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @MaBienTheNoiBo;
+        WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @Ma;
         IF @TonTai IS NULL
         BEGIN
-            SET @Loi = CONCAT(N'Không tìm thấy biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo, N') để xóa.');
+            SET @Loi = CONCAT(N'Không tìm thấy biến thể (', @MaSanPham, N', ', @Ma, N') để xóa.');
             SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50030, @Loi, 1;
         END;
 
         SELECT @SoDon = COUNT(DISTINCT MaDonHang)
         FROM dbo.CHI_TIET_DON_HANG WITH (HOLDLOCK)
-        WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @MaBienTheNoiBo;
+        WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @Ma;
         IF @SoDon > 0
         BEGIN
-            SET @Loi = CONCAT(N'Không thể xóa biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo, N'): đã xuất hiện trong ',
+            SET @Loi = CONCAT(N'Không thể xóa biến thể (', @MaSanPham, N', ', @Ma, N'): đã xuất hiện trong ',
                               @SoDon, N' đơn hàng, cần giữ để bảo toàn lịch sử đơn và đánh giá. Muốn ngừng bán, hãy sửa tồn kho về 0.');
             SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50031, @Loi, 1;
@@ -275,10 +298,10 @@ BEGIN
 
         SELECT @SoGio = COUNT(*)
         FROM dbo.GIO_HANG WITH (HOLDLOCK)
-        WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @MaBienTheNoiBo;
+        WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @Ma;
         IF @SoGio > 0
         BEGIN
-            SET @Loi = CONCAT(N'Không thể xóa biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo, N'): đang nằm trong giỏ hàng của ',
+            SET @Loi = CONCAT(N'Không thể xóa biến thể (', @MaSanPham, N', ', @Ma, N'): đang nằm trong giỏ hàng của ',
                               @SoGio, N' khách hàng.');
             SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50032, @Loi, 1;
@@ -289,14 +312,14 @@ BEGIN
         WHERE MaSanPham = @MaSanPham;
         IF @SoBienThe <= 1
         BEGIN
-            SET @Loi = CONCAT(N'Không thể xóa biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo,
+            SET @Loi = CONCAT(N'Không thể xóa biến thể (', @MaSanPham, N', ', @Ma,
                               N'): đây là biến thể cuối cùng, mỗi sản phẩm phải có ít nhất một biến thể.');
             SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50033, @Loi, 1;
         END;
 
         DELETE dbo.BIEN_THE_SAN_PHAM
-        WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @MaBienTheNoiBo;
+        WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @Ma;
 
         COMMIT TRANSACTION;
     END TRY
@@ -305,7 +328,7 @@ BEGIN
         THROW;
     END CATCH;
 
-    SELECT CONCAT(N'Đã xóa biến thể (', @MaSanPham, N', ', @MaBienTheNoiBo, N').') AS ThongBao;
+    SELECT CONCAT(N'Đã xóa biến thể (', @MaSanPham, N', ', @Ma, N').') AS ThongBao;
 END;
 GO
 PRINT N'22: Đã tạo sp_ThemBienThe, sp_SuaBienThe, sp_XoaBienThe.';

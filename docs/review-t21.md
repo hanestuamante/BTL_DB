@@ -83,3 +83,14 @@ python scripts/xac_minh_review_t21.py graph
 ```
 
 Sau khi Đại xử lý hai điểm trên, chạy lại bộ kiểm thử cũ và các ca mới với kỳ vọng đã sửa trước khi đổi T21 sang hoàn tất.
+
+## Kết quả xử lý (Đại, 01/12/2026)
+
+Cả hai lỗi đã tái hiện lại được trên container của Đại trước khi sửa. Riêng P1 còn rộng hơn mô tả: hai **khách khác nhau** (KH1 đặt `(1, DEN-L)` trong lúc hủy đơn 8 của KH2) cũng deadlock, vì cursor trong `fn_TinhDiemKhaDung` quét `DON_HANG` và vấp vào dòng đơn đang bị khóa. Vì vậy chỉ khóa dòng `KHACH_HANG` trong T22 là chưa đủ.
+
+| Lỗi | Cách sửa | Kiểm thử |
+|---|---|---|
+| P1 — thứ tự khóa | Hai thủ tục dùng chung thứ tự `KHACH_HANG` → `BIEN_THE_SAN_PHAM` → `DON_HANG`. `sp_TaoDonHang` tính điểm khả dụng ngay sau khi khóa khách, trước khi khóa biến thể. `sp_CapNhatTrangThaiDon` khóa khách của đơn, khi hủy thì khóa trước các biến thể sẽ hoàn tồn, sau cùng mới khóa đơn. | Cặp mới `93_…` + `94_…` (khách khác nhau): phiên đặt chờ 12 giây rồi đặt được, không 1205; cùng cặp chạy trên code cũ ra 1205. Ca của Hưng (cùng KH2) cũng hết 1205. |
+| P2 — mã bị cắt | `sp_TaoDonHang` đọc mã biến thể nguyên văn (`NVARCHAR(MAX)`), kiểm tra ≤ 20 ký tự và chỉ gồm `A–Z`, `0–9`, `-` (lỗi mới **50122**) rồi mới đổi sang `VARCHAR(20)`. Cùng lớp lỗi đã sửa thêm: mã voucher dài hoặc có dấu (`GIĀM15K` từng bị đổi thành `GIAM15K`), số lượng thập phân (trước báo lỗi chuyển kiểu 245, nay 50108), tham số của `sp_ThemBienThe` / `sp_SuaBienThe` / `sp_XoaBienThe` (`DĒN-M` từng bị đổi thành `DEN-M`, mã 31 ký tự từng bị cắt còn 30) và của `sp_CapNhatTrangThaiDon`. | Ca C13–C17, G21, G22 trong `90_kiem_thu_don_hang_diem.sql`. |
+
+Chạy lại từ DB rỗng: 50 + 50 + 18 + 74 + 42 = **234/234 PASS**; cặp 91/92 vẫn đạt (B chờ 16 giây, bị từ chối 50119, KH1 còn 73 điểm).

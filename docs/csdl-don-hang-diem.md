@@ -21,7 +21,7 @@
 | T26 | `vw_TienDonHang`, `vw_DiemKhaDung` | View | `20_function_view_diem.sql` | hỗ trợ |
 | T27 | `fn_TinhDiemKhaDung` | **Function (cursor, IF, LOOP)** | `20_function_view_diem.sql` | **2.4** |
 | — | `trg_DonHang_KiemTra`, `trg_NhatKy_ChiThem`, `trg_NhatKy_KiemTraNhanVien`, `trg_ChinhSachDiem_KiemTra`, `trg_DiemDanh_KiemTraChinhSach` | Trigger ràng buộc | `21_trigger_don_hang.sql` | 1.1 (ràng buộc ngữ nghĩa) |
-| T38 | Kiểm thử | Script | `90_…`, `91_…`, `92_kiem_thu_…` | minh chứng |
+| T38 | Kiểm thử | Script | `90_…`, `91_…` → `94_kiem_thu_…` | minh chứng |
 
 Trigger thuộc tính dẫn xuất (2.2.2 — `SAN_PHAM.TongSoLuongDaBan`) là **T25 của Hưng**. Function thứ hai (2.4 — `fn_TinhTongThanhToan`) là **T29 của Bằng**.
 

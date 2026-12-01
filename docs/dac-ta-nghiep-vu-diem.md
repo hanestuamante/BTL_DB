@@ -77,6 +77,8 @@ Hiện thực: `vw_TienDonHang` trả về đủ H, V, U, G, F, A, T, E dự ki�
 
 **Chống tiêu vượt khi hai phiên đặt cùng lúc:** `sp_TaoDonHang` khóa dòng `KHACH_HANG` của khách bằng `UPDLOCK, HOLDLOCK` trước khi tính điểm khả dụng ⇒ các giao dịch tiêu điểm của cùng khách chạy tuần tự (kiểm thử `91_kiem_thu_dong_thoi_phien_a.sql` + `92_kiem_thu_dong_thoi_phien_b.sql`).
 
+**Thứ tự khóa chung, tránh deadlock khi đặt và hủy cùng lúc:** cả `sp_TaoDonHang` và `sp_CapNhatTrangThaiDon` lấy khóa theo cùng thứ tự `KHACH_HANG` → `BIEN_THE_SAN_PHAM` → `DON_HANG`. Đặt đơn tính điểm khả dụng (đọc `DON_HANG`) ngay sau khi khóa khách, trước khi khóa biến thể; hủy đơn khóa khách, rồi các biến thể sẽ hoàn tồn, rồi mới khóa đơn. Trước khi sửa, hai thao tác này khóa ngược chiều nhau và gây lỗi 1205, kể cả khi là hai khách khác nhau (review T21 của Hưng, kiểm thử `93_…` + `94_…`).
+
 ## 6. Ví dụ tính tay (khớp dữ liệu mẫu đơn số 4 và ca kiểm thử A1, C12)
 
 Chính sách 5: r = 1%, v = 100 đ/điểm, c = 30%. Khách KH1 có 2.000+ điểm khả dụng.

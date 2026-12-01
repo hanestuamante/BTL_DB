@@ -4,6 +4,7 @@
    chuyển trạng thái / hủy đơn (hoàn đúng 1 lần), quyền đánh giá (T24), chính sách mới,
    CRUD biến thể (T17–T19), fn_TinhDiemKhaDung = vw_DiemKhaDung.
    Kiểm thử hai phiên đặt đồng thời: 91_kiem_thu_dong_thoi_phien_a.sql + 92_kiem_thu_dong_thoi_phien_b.sql.
+   Kiểm thử đặt và hủy đơn cùng lúc (review T21, P1): 93_kiem_thu_dat_huy_dong_thoi_phien_a.sql + 94_…_phien_b.sql.
 
    CÁCH CHẠY: theo lệnh "Chạy toàn bộ" ở README (DB rỗng → 11 … 40 → các file 90_), chạy MỘT lần
    trong cùng một phiên (dùng bảng tạm #). Mỗi ca in PASS/FAIL; cuối file có bảng tổng hợp,
@@ -153,6 +154,31 @@ EXEC #KyVongLoi 'C10', N'Danh sách mặt hàng không phải JSON', 50105,
      N'EXEC dbo.sp_TaoDonHang 6, 5, 2, 1, N''DEN-1M x1'';';
 EXEC #KyVongLoi 'C11', N'Số lượng mua không dương', 50108,
      N'EXEC dbo.sp_TaoDonHang 6, 5, 2, 1, N''[{"MaSanPham":5,"MaBienTheNoiBo":"DEN-1M","SoLuong":0}]'';';
+/* C13–C16 — review T21 (P2): đầu vào phải bị từ chối nguyên văn, không bị cắt/đổi chữ thành một mã có thật.
+   Ca nào tạo biến thể tạm thì bọc BEGIN TRAN; #KyVongLoi ROLLBACK khi có lỗi nên không để lại dữ liệu. */
+EXEC #KyVongLoi 'C13', N'Mã biến thể dài hơn 20 ký tự, 20 ký tự đầu trùng biến thể có thật, bị từ chối chứ không đặt nhầm', 50122,
+     N'BEGIN TRAN;
+       INSERT dbo.BIEN_THE_SAN_PHAM (MaSanPham, MaBienTheNoiBo, MauSac, KichCo, TonKhoRieng, GiaBanRieng)
+       VALUES (1, ''ABCDEFGHIJKLMNOPQRST'', N''Review'', N''T21'', 10, 199000);
+       EXEC dbo.sp_TaoDonHang 6, 5, 2, 1, N''[{"MaSanPham":1,"MaBienTheNoiBo":"ABCDEFGHIJKLMNOPQRST-INVALID","SoLuong":1}]'';
+       ROLLBACK;',
+     N'"ABCDEFGHIJKLMNOPQRST-INVALID"';
+EXEC #KyVongLoi 'C14', N'Hai mã khác nhau chung 20 ký tự đầu không bị gộp thành một dòng', 50122,
+     N'BEGIN TRAN;
+       INSERT dbo.BIEN_THE_SAN_PHAM (MaSanPham, MaBienTheNoiBo, MauSac, KichCo, TonKhoRieng, GiaBanRieng)
+       VALUES (1, ''ABCDEFGHIJKLMNOPQRST'', N''Review'', N''T21'', 10, 199000);
+       EXEC dbo.sp_TaoDonHang 6, 5, 2, 1, N''[{"MaSanPham":1,"MaBienTheNoiBo":"ABCDEFGHIJKLMNOPQRST-A","SoLuong":1},
+                                              {"MaSanPham":1,"MaBienTheNoiBo":"ABCDEFGHIJKLMNOPQRST-B","SoLuong":1}]'';
+       ROLLBACK;';
+EXEC #KyVongLoi 'C15', N'Mã biến thể có dấu (DĒN-1M) không bị đổi thành DEN-1M', 50122,
+     N'EXEC dbo.sp_TaoDonHang 6, 5, 2, 1, N''[{"MaSanPham":5,"MaBienTheNoiBo":"DĒN-1M","SoLuong":1}]'';',
+     N'"DĒN-1M"';
+EXEC #KyVongLoi 'C16', N'Voucher có dấu (GIĀM15K) không bị đổi thành GIAM15K', 50117,
+     N'EXEC dbo.sp_TaoDonHang 6, 5, 2, 1, N''[{"MaSanPham":5,"MaBienTheNoiBo":"DEN-1M","SoLuong":1}]'', N''GIĀM15K'';',
+     N'"GIĀM15K" không tồn tại';
+EXEC #KyVongLoi 'C17', N'Số lượng mua thập phân (1.9) báo lỗi nghiệp vụ, không phải lỗi chuyển kiểu', 50108,
+     N'EXEC dbo.sp_TaoDonHang 6, 5, 2, 1, N''[{"MaSanPham":5,"MaBienTheNoiBo":"DEN-1M","SoLuong":1.9}]'';',
+     N'1.9';
 GO
 /* C12 — Lặp lại ví dụ tính tay QUA THỦ TỤC: KH1 (1073 điểm) mua 1 củ sạc 350.000 + 1 cáp 150.000,
    voucher GIAM50K, dùng 1.000 điểm, vận chuyển Nhanh 20.000, thanh toán ví ⇒ T = 370.000, còn 73 điểm. */
@@ -357,6 +383,8 @@ EXEC #KyVongOK   'G17', N'Xóa biến thể tạo nhầm, chưa giao dịch (XAN
 EXEC #KyVongLoi  'G18', N'Không xóa biến thể cuối cùng của sản phẩm 6', 50033, N'EXEC dbo.sp_XoaBienThe 6, ''TRONG-IP15'';';
 EXEC #KyVongLoi  'G19', N'Xóa biến thể không tồn tại', 50030, N'EXEC dbo.sp_XoaBienThe 1, ''XANH-XL'';';
 EXEC #KyVongLoi  'G20', N'Mã biến thể người dùng nhập có ký tự % vẫn ra thông báo đầy đủ', 50004, N'EXEC dbo.sp_ThemBienThe 1, ''den%m'', N''Nâu'', N''M'', 5, 199000;', N'"DEN%M"';
+EXEC #KyVongLoi  'G21', N'Sửa biến thể với mã có dấu (DĒN-M) không sửa nhầm DEN-M', 50021, N'BEGIN TRAN; EXEC dbo.sp_SuaBienThe 1, N''DĒN-M'', N''Đen'', N''M'', 1, 199000; ROLLBACK;', N'DĒN-M';
+EXEC #KyVongLoi  'G22', N'Xóa với mã 31 ký tự (DEN-M + 25 dấu cách + X) bị từ chối, không bị cắt còn DEN-M', 50030, N'BEGIN TRAN; EXEC dbo.sp_XoaBienThe 1, ''DEN-M                         X''; ROLLBACK;';
 GO
 
 /* =====================================================================
