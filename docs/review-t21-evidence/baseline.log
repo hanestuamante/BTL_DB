@@ -1,0 +1,341 @@
+BASELINE 90_kiem_thu_cau_truc_rang_buoc.sql
+PASS [K1] Đủ 22 bảng — Số bảng=22
+PASS [K2] Biến thể được tham chiếu bằng đúng 2 khóa ngoại ghép (GIO_HANG, CHI_TIET_DON_HANG) — Số FK=2; số FK 2 cột=2
+PASS [K3] Mọi bảng đều có khóa chính — Bảng thiếu PK: 0
+PASS [K4] Mỗi bảng trong 10 bảng người dùng – sản phẩm có ít nhất 5 dòng — NGUOI_DUNG=9, SDT_LIEN_LAC=5, KHACH_HANG=5, NHAN_VIEN=5, DIA_CHI=6, DANH_MUC=8, THUONG_HIEU=8, SAN_PHAM=12, HINH_ANH_SAN_PHAM=12, BIEN_THE_SAN_PH
+AM=22
+PASS [K5] Đủ 45 ràng buộc có tên và index lọc UX_DIA_CHI_MotMacDinh — Có 45/45; index lọc=1; thiếu:
+PASS [K6] Collation của DB là SQL_Latin1_General_CP1_CI_AS — SQL_Latin1_General_CP1_CI_AS
+PASS [K7] Đúng 6 cột cho phép NULL (khớp data dictionary) — 6: NGUOI_DUNG.SdtXacThuc, NGUOI_DUNG.GioiTinh, NGUOI_DUNG.NgaySinh, NGUOI_DUNG.AnhDaiDien, DANH_MUC.MaDanhMucCha, SAN_PHAM.MoTaChiTiet
+PASS [K8] Phiên chạy có QUOTED_IDENTIFIER ON (sqlcmd có cờ -I) — 1
+PASS [N1] Trùng tên đăng nhập — 2627: Violation of UNIQUE KEY constraint 'UQ_NGUOI_DUNG_TenDangNhap'. Cannot insert duplicate key in object 'dbo.NGUOI_DUNG'. The duplicate key value is (an.nguyen).
+PASS [N2] Email sai định dạng — 547: The INSERT statement conflicted with the CHECK constraint "CK_NGUOI_DUNG_Email". The conflict occurred in database "T21Baseline", table "dbo.NGUOI_DUNG", column 'Email'.
+PASS [N3] Ngày sinh ở tương lai (ngày mai giờ VN) — 547: The INSERT statement conflicted with the CHECK constraint "CK_NGUOI_DUNG_NgaySinh". The conflict occurred in database "T21Baseline", table "dbo.NGUOI_DUNG", column
+ 'NgaySinh'.
+PASS [N4] Giới tính ngoài Nam/Nữ/Khác — 547: The INSERT statement conflicted with the CHECK constraint "CK_NGUOI_DUNG_GioiTinh". The conflict occurred in database "T21Baseline", table "dbo.NGUOI_DUNG", column 'GioiTinh'.
+
+PASS [N5] Lương nhân viên bằng 0 — 547: The INSERT statement conflicted with the CHECK constraint "CK_NHAN_VIEN_Luong". The conflict occurred in database "T21Baseline", table "dbo.NHAN_VIEN", column 'Luong'.
+PASS [N6] Ngày vào làm ở tương lai (ngày mai giờ VN) — 547: The INSERT statement conflicted with the CHECK constraint "CK_NHAN_VIEN_NgayVaoLam". The conflict occurred in database "T21Baseline", table "dbo.NHAN_VIEN", col
+umn 'NgayVaoLam'.
+PASS [N7] Trùng mã nhân viên NV01 — 2627: Violation of UNIQUE KEY constraint 'UQ_NHAN_VIEN_MaNhanVien'. Cannot insert duplicate key in object 'dbo.NHAN_VIEN'. The duplicate key value is (NV01).
+PASS [N8] NULL vào cột bắt buộc (tên thương hiệu) — 515: Cannot insert the value NULL into column 'TenThuongHieu', table 'T21Baseline.dbo.THUONG_HIEU'; column does not allow nulls. INSERT fails.
+PASS [KG1] Giỏ hàng ghép sản phẩm 2 với mã DEN-M của sản phẩm 1 — 547: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_GIO_HANG_BIEN_THE". The conflict occurred in database "T21Baseline", table "dbo.B
+IEN_THE_SAN_PHAM".
+PASS [DC1] SĐT người nhận không đủ 10 chữ số — 547: The INSERT statement conflicted with the CHECK constraint "CK_DIA_CHI_Sdt". The conflict occurred in database "T21Baseline", table "dbo.DIA_CHI", column 'SdtNguoiNhan'.
+
+PASS [DC2] Khách 1 có địa chỉ mặc định thứ hai — 2601: Cannot insert duplicate key row in object 'dbo.DIA_CHI' with unique index 'UX_DIA_CHI_MotMacDinh'. The duplicate key value is (1).
+PASS [DC3] Địa chỉ của người dùng 5 (chỉ là nhân viên) — 547: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_DIA_CHI_KHACH_HANG". The conflict occurred in database "T21Baseline", table "dbo.KHACH_HAN
+G", column 'MaNguoiDung'.
+PASS [DC4] Địa chỉ dài tối đa vẫn đặt được đơn (chuỗi ghép 325 ký tự ≤ 400) — OK
+MaDonHang   TrangThaiDon         H                                        V                                        U           G                           F                T                                        E_KhiGi
+aoThanhCong TyLeGiamBangDiemPhanTram
+----------- -------------------- ---------------------------------------- ---------------------------------------- ----------- --------------------------- ---------------- ---------------------------------------- -------
+----------- ------------------------
+          9 CHO_XAC_NHAN                                         80000.00                                      .00           0                         .00         20000.00                                100000.00
+          8                      .00
+PASS [M1] Danh mục tự làm cha của chính nó — 547: The UPDATE statement conflicted with the CHECK constraint "CK_DANH_MUC_KhongTuTroCha". The conflict occurred in database "T21Baseline", table "dbo.DANH_MUC".
+PASS [SP1] Giá niêm yết bằng 0 — 547: The INSERT statement conflicted with the CHECK constraint "CK_SAN_PHAM_GiaNiemYet". The conflict occurred in database "T21Baseline", table "dbo.SAN_PHAM", column 'GiaNiemYet'.
+PASS [BT1] Mã biến thể có chữ thường — 547: The INSERT statement conflicted with the CHECK constraint "CK_BIEN_THE_MaDinhDang". The conflict occurred in database "T21Baseline", table "dbo.BIEN_THE_SAN_PHAM", column 'MaBi
+enTheNoiBo'.
+PASS [BT2] Tồn kho âm — 547: The INSERT statement conflicted with the CHECK constraint "CK_BIEN_THE_TonKho". The conflict occurred in database "T21Baseline", table "dbo.BIEN_THE_SAN_PHAM", column 'TonKhoRieng'.
+PASS [BT3] Trùng khóa (1, DEN-M), màu/cỡ khác — 2627: Violation of PRIMARY KEY constraint 'PK_BIEN_THE_SAN_PHAM'. Cannot insert duplicate key in object 'dbo.BIEN_THE_SAN_PHAM'. The duplicate key value is (1, DEN-M).
+PASS [BT4] Trùng phân loại chỉ khác hoa/thường (đen – Đen, cỡ M) — 2627: Violation of UNIQUE KEY constraint 'UQ_BIEN_THE_PhanLoai'. Cannot insert duplicate key in object 'dbo.BIEN_THE_SAN_PHAM'. The duplicate key value i
+s (1, đen, M).
+PASS [BT5] Khác dấu là khác màu (Den – Đen, cỡ M) — OK
+PASS [V1] Tạo người dùng không có vai trò nào — 50222: Người dùng phải có ít nhất một vai trò: khách hàng (@LaKhachHang = 1) hoặc nhân viên (@MaNhanVien).
+PASS [V2] INSERT thẳng vào NGUOI_DUNG, không qua sp_TaoNguoiDung — 50223: Không được thêm thẳng vào NGUOI_DUNG. Hãy tạo người dùng bằng dbo.sp_TaoNguoiDung để luôn có ít nhất một vai trò.
+PASS [V3] Tạo người dùng vừa là khách vừa là nhân viên (overlapping) — OK
+PASS [V4] Xóa vai trò cuối cùng (khách) của người dùng còn tồn tại — 50224: Người dùng 903 sẽ không còn vai trò nào. Mỗi người dùng phải là khách hàng hoặc nhân viên; muốn bỏ hẳn thì xóa dòng NGUOI_DUNG.
+PASS [V5] Xóa vai trò nhân viên khi vẫn còn vai trò khách — OK
+PASS [V6] Xóa hẳn người dùng thì vai trò bị xóa theo (CASCADE) — OK
+PASS [V7] Khách còn thiếu một ngày mới đủ 13 tuổi — 50220: Người dùng 906 không thể là khách hàng: cần có ngày sinh và sinh trước hoặc đúng ngày 01/12/2013 (đủ 13 tuổi).
+PASS [V10] Khách tròn 13 tuổi hôm nay được tạo — OK
+PASS [V11] Có mã nhân viên nhưng thiếu lương — 50225: Nhân viên phải có đủ chức vụ, lương và ngày vào làm.
+PASS [V12] Khách hàng không có ngày sinh — 50220: Người dùng 909 không thể là khách hàng: cần có ngày sinh và sinh trước hoặc đúng ngày 01/12/2013 (đủ 13 tuổi).
+PASS [V8] Sửa ngày sinh làm khách 1 còn 10 tuổi — 50221: Không thể sửa ngày sinh của người dùng 1: khách hàng phải có ngày sinh và sinh trước hoặc đúng ngày 01/12/2013 (đủ 13 tuổi).
+PASS [V9] Nhân viên NV02 (sinh 1998) thêm vai trò khách — OK
+PASS [V13] Chuyển vai trò khách sang người khác (UPDATE MaNguoiDung) — 50226: Không được đổi MaNguoiDung của vai trò khách hàng. Muốn đổi người thì xóa dòng cũ và tạo vai trò mới cho người kia.
+PASS [V14] Cờ phiên còn sót từ giao dịch cũ không mở được INSERT thẳng — 50223: Không được thêm thẳng vào NGUOI_DUNG. Hãy tạo người dùng bằng dbo.sp_TaoNguoiDung để luôn có ít nhất một vai trò.
+PASS [V15] Chuyển vai trò nhân viên NV01 sang người dùng 1 (giữ được lịch sử RB16) — 50226: Không được đổi MaNguoiDung của nhân viên: nhật ký xử lý đơn ghi theo mã nhân viên nên lịch sử sẽ sai. Hãy tạo mã nhân viên mới c
+ho người kia.
+PASS [V16] Sửa lương nhân viên (không đổi MaNguoiDung) vẫn được — OK
+PASS [M2] Vòng hai cấp: đặt cha của 1 là con 2 của nó — 50240: Không thể đặt danh mục cha cho danh mục 1: cây danh mục sẽ có vòng lặp (một danh mục không được là cha, trực tiếp hay gián tiếp, của chính nó).
+PASS [M3] Một câu lệnh sửa nhiều dòng tạo vòng 4 ↔ 5 — 50240: Không thể đặt danh mục cha cho danh mục 4: cây danh mục sẽ có vòng lặp (một danh mục không được là cha, trực tiếp hay gián tiếp, của chính nó).
+PASS [M4] Chuyển danh mục 3 sang dưới danh mục 2 (không tạo vòng) — OK
+PASS [M5] Thêm danh mục con mới dưới danh mục 2 — OK
+PASS [M6] Vòng dài 60 cấp (100 ← 101 ← … ← 159, rồi đặt cha của 100 là 159) — 50240: Không thể đặt danh mục cha cho danh mục 100: cây danh mục sẽ có vòng lặp (một danh mục không được là cha, trực tiếp hay gián tiếp, của
+chính nó).
+PASS [K9] Số dòng người dùng, địa chỉ, biến thể sau kiểm thử bằng lúc bắt đầu file; không danh mục nào tự trỏ — NGUOI_DUNG=9 (đầu file 9), DIA_CHI=6 (6), BIEN_THE=22 (22), danh mục tự trỏ=0
+TongSoCa    SoPass      SoFail
+----------- ----------- -----------
+         50          50           0
+Ma         MoTa                                                                                                                                                                                                     ChiTiet
+
+
+
+
+
+
+
+
+
+
+---------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- --------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------
+
+BASELINE 90_kiem_thu_dan_xuat_nghiep_vu.sql
+PASS [DX1] Sau dữ liệu mẫu: đúng 6 số và bằng phép tính lại — OK
+PASS [DX2] Một câu INSERT 2 dòng vào đơn 1 (DA_GIAO) — OK
+PASS [DX3] INSERT vào đơn 7 (chưa giao) không làm đổi số đã bán — OK
+PASS [DX4] Đơn 5 chuyển sang DA_GIAO qua sp_CapNhatTrangThaiDon — OK
+PASS [DX5] Hủy đơn 7 (chưa giao) không làm đổi số đã bán — OK
+PASS [DX6] Sửa số lượng dòng (1,1) từ 2 thành 5 — OK
+PASS [DX7] Đổi sản phẩm của dòng (1,1) từ SP1 sang SP5 — OK
+PASS [DX8] Xóa dòng (3,2) của đơn đã giao — OK
+PASS [DX9] Một câu UPDATE đưa 2 đơn (5, 8) sang DA_GIAO — OK
+PASS [DX11] Ghi tay giá trị sai vào TongSoLuongDaBan (SP6 = 999) — 50250: TongSoLuongDaBan của sản phẩm 6 là thuộc tính dẫn xuất, phải bằng 0 (tổng số lượng trong các đơn đã giao), không ghi tay giá trị 999.
+PASS [DX12] Thêm sản phẩm mới với số đã bán khác 0 — 50250: TongSoLuongDaBan của sản phẩm 77 là thuộc tính dẫn xuất, phải bằng 0 (tổng số lượng trong các đơn đã giao), không ghi tay giá trị 50.
+PASS [DX13] Ghi lại đúng giá trị (đồng bộ như cuối file 40) vẫn được — OK
+MaDonHang   TrangThaiDon         MaKhachHang DiemKhaDungCuaKhach ThongBao
+----------- -------------------- ----------- ------------------- ----------------------------------------------------------------
+          5 DA_GIAO                        3                 188 Đã chuyển đơn từ DANG_GIAO sang DA_GIAO.
+MaDonHang   TrangThaiDon         MaKhachHang DiemKhaDungCuaKhach ThongBao
+----------- -------------------- ----------- ------------------- ----------------------------------------------------------------
+          7 DA_HUY                         6                   0 Đã chuyển đơn từ CHO_XAC_NHAN sang DA_HUY.
+PASS [NV1] Đánh giá dòng của đơn chưa giao (đơn 5) — 50160: Không thể đánh giá dòng 1 của đơn 5: đơn đang ở trạng thái DANG_GIAO, chỉ đơn đã giao (DA_GIAO) mới được đánh giá.
+PASS [NV2] Một câu INSERT 2 đánh giá, 1 hợp lệ + 1 không: cả câu bị từ chối — 50160: Không thể đánh giá dòng 1 của đơn 5: đơn đang ở trạng thái DANG_GIAO, chỉ đơn đã giao (DA_GIAO) mới được đánh giá.
+PASS [NV3] Một câu INSERT 2 đánh giá hợp lệ cho đơn đã giao — OK
+PASS [NV4] Sửa thời gian đánh giá về trước mốc giao (đơn 1) — 50161: Thời gian đánh giá (2026-02-01 00:00:00) phải sau thời điểm giao hàng thành công của đơn 1 (2026-02-08 16:00:00).
+PASS [NV5] Sửa lượt hữu ích của cả 6 đánh giá trong một câu — OK
+PASS [DX10] Cuối file: vẫn đúng 6 số ban đầu và bằng phép tính lại — OK
+TongSoCa    SoPass      SoFail
+----------- ----------- -----------
+         18          18           0
+Ma         MoTa                                                                                                                                                                                                     ChiTiet
+
+
+
+
+
+
+
+
+
+
+---------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- --------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------
+
+BASELINE 90_kiem_thu_don_hang_diem.sql
+PASS [A1] Ví dụ tính tay trên đơn mẫu 4 (T=370.000, E=35, 22,22%) — H=500000.00 V=50000.00 G=100000.00 F=20000.00 A=350000.00 T=370000.00 E=35 %=22.22
+PASS [A2] Điểm khả dụng sau dữ liệu mẫu: view = function = kỳ vọng — KH1: view=1073 fn=1073 k? v?ng=1073; KH2: view=49 fn=49 k? v?ng=49; KH3: view=134 fn=134 k? v?ng=134; KH4: view=30 fn=30 k? v?ng=30; KH6: view=0 fn=0 k
+? v?ng=0
+PASS [A3] fn_TinhDiemKhaDung kiểm tra tham số (-1: sai tham số, -2: không phải khách) — NULL?-1, 5 (nhân viên)?-2, 999?-2
+DiemThuong  ThongBao
+                                                                                             DiemKhaDungMoi
+----------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------- --------------
+          5 Cộng 5 điểm thưởng đăng nhập ngày 01/12/2026 (chính sách 5).
+                                                                                                          5
+DiemThuong  ThongBao
+
+----------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------
+          0 Khách hàng đã nhận thưởng đăng nhập ngày 01/12/2026, không cộng thêm.
+
+PASS [B1] Đăng nhập lần đầu trong ngày được +5 điểm (chính sách 5) — Điểm thưởng=5; Cộng 5 điểm thưởng đăng nhập ngày 01/12/2026 (chính sách 5).
+PASS [B2] Đăng nhập lần 2 cùng ngày không được cộng thêm — Điểm thưởng=0; Khách hàng đã nhận thưởng đăng nhập ngày 01/12/2026, không cộng thêm.
+PASS [B3] Nhân viên thuần (không phải khách) không được điểm danh — 50181: Người dùng 5 không phải là khách hàng nên không được tích điểm đăng nhập.
+PASS [B4] Thời điểm đăng nhập ở tương lai bị từ chối — 50182: Thời điểm đăng nhập không được ở tương lai.
+PASS [C1] Dùng điểm vượt trần c=30% (H=120.000 ⇒ tối đa 360 điểm) — 50120: Đơn này chỉ được dùng tối đa 360 điểm (30.00% của 120,000đ tiền hàng sau voucher, 100đ/điểm); đã nhập 500 điểm.
+PASS [C2] Dùng nhiều điểm hơn điểm khả dụng (KH6 có 5 điểm) — 50119: Khách hàng chỉ có 5 điểm khả dụng, không đủ để dùng 10 điểm.
+PASS [C3] Voucher chưa đạt giá trị đơn tối thiểu (GIAM50K cần 300.000) — 50117: Đơn hàng chưa đạt giá trị tối thiểu 300,000đ để dùng voucher "GIAM50K" (tổng tiền hàng hiện tại: 120,000đ).
+PASS [C4] Voucher đã hết hạn (HETHAN01) — 50117: Voucher "HETHAN01" đã hết hạn (kết thúc lúc 2025-06-30 23:59).
+PASS [C5] Voucher không tồn tại — 50117: Voucher "KHONGCO" không tồn tại.
+PASS [C6] Một voucher nhập hai lần — 50109: Mỗi voucher chỉ được áp dụng một lần trong cùng một đơn hàng.
+PASS [C7] Tồn kho không đủ — 50116: Biến thể (2, XAM-41) chỉ còn 15 sản phẩm, không đủ số lượng đặt 1000.
+PASS [C8] Địa chỉ không thuộc khách đặt đơn (RB14) — 50111: Địa chỉ 2 không tồn tại hoặc không thuộc khách hàng 1.
+PASS [C9] Biến thể không tồn tại (khóa ghép sai) — 50115: Biến thể (1, TIM-XXL) không tồn tại.
+PASS [C10] Danh sách mặt hàng không phải JSON — 50105: Danh sách mặt hàng phải là chuỗi JSON hợp lệ, ví dụ [{"MaSanPham":1,"MaBienTheNoiBo":"DEN-M","SoLuong":2}].
+PASS [C11] Số lượng mua không dương — 50108: Số lượng mua của biến thể (5, DEN-1M) phải là số nguyên dương.
+PASS [C12] Đặt đơn qua thủ tục khớp ví dụ tính tay, trừ tồn, giữ điểm — Đơn 10: T=370000.00 G=100000.00 E dự kiến=35 trạng thái=CHO_THANH_TOAN tồn 100→99 điểm KH1=73
+MaDonHang   TrangThaiDon         H                                        V                                        U           G                           F                T                                        E_KhiGi
+aoThanhCong TyLeGiamBangDiemPhanTram
+----------- -------------------- ---------------------------------------- ---------------------------------------- ----------- --------------------------- ---------------- ---------------------------------------- -------
+----------- ------------------------
+         10 CHO_THANH_TOAN                                      500000.00                                 50000.00        1000                   100000.00         20000.00                                370000.00
+         35                    22.22
+MaDonHang   TrangThaiDon         MaKhachHang DiemKhaDungCuaKhach ThongBao
+----------- -------------------- ----------- ------------------- ----------------------------------------------------------------
+         10 CHO_XAC_NHAN                   1                  73 Đã chuyển đơn từ CHO_THANH_TOAN sang CHO_XAC_NHAN.
+MaDonHang   TrangThaiDon         MaKhachHang DiemKhaDungCuaKhach ThongBao
+----------- -------------------- ----------- ------------------- ----------------------------------------------------------------
+         10 CHO_LAY_HANG                   1                  73 Đã chuyển đơn từ CHO_XAC_NHAN sang CHO_LAY_HANG.
+MaDonHang   TrangThaiDon         MaKhachHang DiemKhaDungCuaKhach ThongBao
+----------- -------------------- ----------- ------------------- ----------------------------------------------------------------
+         10 DANG_GIAO                      1                  73 Đã chuyển đơn từ CHO_LAY_HANG sang DANG_GIAO.
+MaDonHang   TrangThaiDon         MaKhachHang DiemKhaDungCuaKhach ThongBao
+----------- -------------------- ----------- ------------------- ----------------------------------------------------------------
+         10 DA_GIAO                        1                 108 Đã chuyển đơn từ DANG_GIAO sang DA_GIAO.
+PASS [D1] Khách hàng không được tự xác nhận đơn — 50138: Khách hàng chỉ được phép hủy đơn, không được tự chuyển trạng thái xử lý.
+PASS [D2] Xác nhận thanh toán phải do hệ thống — 50139: Bước CHO_THANH_TOAN → CHO_XAC_NHAN do hệ thống thực hiện khi thanh toán thành công.
+PASS [D3] Hệ thống xác nhận thanh toán: CHO_THANH_TOAN → CHO_XAC_NHAN — OK
+PASS [D4] Không được nhảy cóc CHO_XAC_NHAN → DANG_GIAO — 50137: Không thể chuyển đơn 10 từ CHO_XAC_NHAN sang DANG_GIAO; bước hợp lệ tiếp theo là CHO_LAY_HANG hoặc DA_HUY.
+PASS [D5] Đánh giá khi đơn chưa giao bị trigger chặn (T24) — 50160: Không thể đánh giá dòng 1 của đơn 10: đơn đang ở trạng thái CHO_XAC_NHAN, chỉ đơn đã giao (DA_GIAO) mới được đánh giá.
+PASS [D6] NV01 (là KH4) được xử lý đơn của KH1 — OK
+PASS [D7] CHO_LAY_HANG → DANG_GIAO — OK
+PASS [D8] Không được hủy đơn đang giao — 50136: Đơn hàng 10 đang giao, chỉ được hủy khi đơn ở trạng thái trước DANG_GIAO.
+PASS [D9] DANG_GIAO → DA_GIAO — OK
+PASS [D10] Đơn giao thành công ⇒ cộng điểm mua hàng E = 35 — Điểm KH1 = 108 (kỳ vọng 73 + 35 = 108)
+PASS [D11] Thời gian đánh giá trước mốc giao hàng bị chặn (T24) — 50161: Thời gian đánh giá (2026-01-01 00:00:00) phải sau thời điểm giao hàng thành công của đơn 10 (2026-12-01 14:14:12).
+PASS [D12] Thời gian đánh giá ở tương lai bị chặn (T24) — 50162: Thời gian đánh giá của đơn 10 (2026-12-01 16:14:13) nằm ở tương lai.
+PASS [D13] Đánh giá 2 dòng cùng lúc sau khi giao (trigger xử lý nhiều dòng) — OK
+PASS [D14] Không được đổi đơn đã giao về trạng thái khác — 50191: Đơn 10 đã ở trạng thái kết thúc DA_GIAO, không thể chuyển sang DANG_GIAO.
+PASS [D15] Không được xóa nhật ký (mốc giao hàng) — 50192: Nhật ký xử lý đơn chỉ được thêm mới, không được sửa hoặc xóa (mốc thời gian dùng để kiểm tra quyền đánh giá).
+PASS [D16] Nhân viên không xử lý đơn của chính mình (RB16) — 50141: Nhân viên NV01 không được xử lý đơn 11 vì đơn này do chính nhân viên đó đặt với tư cách khách hàng.
+PASS [D17] Nhân viên khác (NV02) xử lý được đơn của KH4 — OK
+PASS [D18] Ghi nhật ký trực tiếp vẫn bị trigger RB16 chặn — 50193: Nhân viên NV01 không được xử lý đơn 11 vì đơn này do chính nhân viên đó đặt với tư cách khách hàng.
+MaDonHang   TrangThaiDon         H                                        V                                        U           G                           F                T                                        E_KhiGi
+aoThanhCong TyLeGiamBangDiemPhanTram
+----------- -------------------- ---------------------------------------- ---------------------------------------- ----------- --------------------------- ---------------- ---------------------------------------- -------
+----------- ------------------------
+         11 CHO_XAC_NHAN                                        150000.00                                      .00           0                         .00         15000.00                                165000.00
+         15                      .00
+MaDonHang   TrangThaiDon         MaKhachHang DiemKhaDungCuaKhach ThongBao
+----------- -------------------- ----------- ------------------- ----------------------------------------------------------------
+         11 CHO_LAY_HANG                   4                  30 Đã chuyển đơn từ CHO_XAC_NHAN sang CHO_LAY_HANG.
+PASS [E1] Đặt đơn: trừ tồn 2, giữ 40 điểm — Tồn 80→78; điểm KH2 49→9
+PASS [E2] Hủy đơn: hoàn tồn và giải phóng điểm — Tồn 78→80; điểm KH2 9→49
+PASS [E3] Hủy lần hai bị từ chối — 50134: Đơn hàng 12 đã ở trạng thái kết thúc DA_HUY, không thể chuyển tiếp hoặc hủy lại.
+PASS [E4] Không hoàn tồn / hoàn điểm lần hai — Tồn sau lần hủy thứ hai = 80 (kỳ vọng 80); điểm KH2 = 49
+MaDonHang   TrangThaiDon         H                                        V                                        U           G                           F                T                                        E_KhiGi
+aoThanhCong TyLeGiamBangDiemPhanTram
+----------- -------------------- ---------------------------------------- ---------------------------------------- ----------- --------------------------- ---------------- ---------------------------------------- -------
+----------- ------------------------
+         12 CHO_XAC_NHAN                                        240000.00                                      .00          40                     4000.00         20000.00                                256000.00
+         23                     1.67
+MaDonHang   TrangThaiDon         MaKhachHang DiemKhaDungCuaKhach ThongBao
+----------- -------------------- ----------- ------------------- ----------------------------------------------------------------
+         12 DA_HUY                         2                  49 Đã chuyển đơn từ CHO_XAC_NHAN sang DA_HUY.
+PASS [F1] Không sửa tỷ lệ của chính sách đã chốt — 50171: Chính sách 5 đã được chốt cho đơn hàng hoặc điểm danh nên không được sửa tham số; hãy tạo phiên bản chính sách mới.
+PASS [F2] Không thêm chính sách chồng khoảng hiệu lực — 50170: Chính sách 6 có khoảng hiệu lực chồng lên chính sách 5.
+DiemThuong  ThongBao
+                                                                                             DiemKhaDungMoi
+----------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------- --------------
+          8 Cộng 8 điểm thưởng đăng nhập ngày 01/12/2026 (chính sách 6).
+                                                                                                        142
+PASS [F3] Chính sách mới áp dụng cho nghiệp vụ mới, đơn cũ giữ chính sách đã chốt — Điểm danh theo chính sách 6 = 8; E đơn 4 = 35; E đơn VD = 35 (vẫn theo chính sách 5)
+ThongBao                  MaSanPham   MaBienTheNoiBo       MauSac                                             KichCo               TonKhoRieng GiaBanRieng
+------------------------- ----------- -------------------- -------------------------------------------------- -------------------- ----------- ----------------
+Thêm biến thể thành công.           1 XANH-XL              Xanh                                               XL                            10        209000.00
+ThongBao                      MaSanPham   MaBienTheNoiBo       MauSac                                             KichCo               TonKhoRieng GiaBanRieng
+----------------------------- ----------- -------------------- -------------------------------------------------- -------------------- ----------- ----------------
+Cập nhật biến thể thành công.           1 DEN-M                Đen                                                M                             45        209000.00
+PASS [G1] Thêm biến thể hợp lệ (1, XANH-XL) — OK
+PASS [G2] Trùng khóa ghép (1, XANH-XL) — 50012: Sản phẩm 1 đã có biến thể mã "XANH-XL".
+PASS [G3] Trùng phân loại Đen/M trong sản phẩm 1 — 50013: Sản phẩm 1 đã có biến thể màu "Đen", cỡ "M" (mã DEN-M).
+PASS [G4] Mã biến thể sai định dạng — 50004: Mã biến thể "DEN M@" không hợp lệ: chỉ gồm chữ in hoa không dấu, chữ số và dấu "-", tối đa 20 ký tự (ví dụ: DEN-M).
+PASS [G5] Giá bán bằng 0 — 50010: Giá bán phải lớn hơn 0 (giá trị nhập: 0đ).
+PASS [G6] Giá bán vượt 200% giá niêm yết (thông báo có % phải hiện đủ) — 50011: Giá bán biến thể 1,000,000đ phải nằm trong khoảng 99,500đ – 398,000đ (50%–200% giá niêm yết 199,000đ của sản phẩm 1).
+PASS [G7] Sản phẩm không tồn tại — 50002: Sản phẩm có mã 999 không tồn tại.
+PASS [G8] Tồn kho âm — 50009: Tồn kho phải là số nguyên không âm (giá trị nhập: -1).
+PASS [G9] Kích cỡ để trống — 50007: Kích cỡ của biến thể không được để trống (dùng "Freesize" nếu sản phẩm không chia cỡ).
+PASS [G10] Sửa giá và tồn của biến thể đã có đơn (DEN-M) — OK
+PASS [G11] Không đổi màu/cỡ của biến thể đã có trong đơn — 50022: Biến thể (1, DEN-M) đã xuất hiện trong 1 đơn hàng nên không được đổi màu/kích cỡ (để bảo toàn lịch sử). Hãy tạo biến thể mới.
+ThongBao                      MaSanPham   MaBienTheNoiBo       MauSac                                             KichCo               TonKhoRieng GiaBanRieng
+----------------------------- ----------- -------------------- -------------------------------------------------- -------------------- ----------- ----------------
+Cập nhật biến thể thành công.           1 XANH-XL              Xanh rêu                                           XL                            12        209000.00
+ThongBao
+---------------------------------------------------------------
+Đã xóa biến thể (1, XANH-XL).
+PASS [G12] Đổi màu biến thể chưa có đơn (XANH-XL) — OK
+PASS [G13] Đổi sang phân loại đã thuộc biến thể khác — 50013: Không thể đổi sang màu "Đen", cỡ "L": phân loại này đã thuộc biến thể DEN-L của sản phẩm 1.
+PASS [G14] Sửa biến thể không tồn tại — 50021: Không tìm thấy biến thể (1, KHONG-CO) để sửa.
+PASS [G15] Xóa biến thể đã có trong đơn hàng — 50031: Không thể xóa biến thể (1, DEN-M): đã xuất hiện trong 1 đơn hàng, cần giữ để bảo toàn lịch sử đơn và đánh giá. Muốn ngừng bán, hãy sửa tồn kho về 0.
+PASS [G16] Xóa biến thể đang nằm trong giỏ hàng — 50032: Không thể xóa biến thể (1, XANH-XL): đang nằm trong giỏ hàng của 1 khách hàng.
+PASS [G17] Xóa biến thể tạo nhầm, chưa giao dịch (XANH-XL) — OK
+PASS [G18] Không xóa biến thể cuối cùng của sản phẩm 6 — 50033: Không thể xóa biến thể (6, TRONG-IP15): đây là biến thể cuối cùng, mỗi sản phẩm phải có ít nhất một biến thể.
+PASS [G19] Xóa biến thể không tồn tại — 50030: Không tìm thấy biến thể (1, XANH-XL) để xóa.
+PASS [G20] Mã biến thể người dùng nhập có ký tự % vẫn ra thông báo đầy đủ — 50004: Mã biến thể "DEN%M" không hợp lệ: chỉ gồm chữ in hoa không dấu, chữ số và dấu "-", tối đa 20 ký tự (ví dụ: DEN-M).
+PASS [H1] fn_TinhDiemKhaDung = vw_DiemKhaDung cho mọi khách — KH1: view=108 fn=108; KH2: view=49 fn=49; KH3: view=142 fn=142; KH4: view=30 fn=30; KH6: view=5 fn=5
+TongSoCa    SoPass      SoFail
+----------- ----------- -----------
+         65          65           0
+Ma         MoTa                                                                                                                                                                                                     ChiTiet
+
+
+
+
+
+
+
+
+
+
+---------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- --------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------
+
+BASELINE 90_kiem_thu_thong_ke_thanh_toan.sql
+PASS [F10] F2 bằng vw_TienDonHang cho mọi đơn có chi tiết — Kết quả trùng khớp
+PASS [F11] Đơn tồn tại nhưng chưa có chi tiết — Kỳ vọng: -3, thực tế: -3.00
+PASS [Q01] Không lọc — Số dòng kỳ vọng: 4, thực tế: 4
+PASS [Q02] Danh mục cha 1 gồm danh mục con 2, 3 và 7 — Số dòng kỳ vọng: 2, thực tế: 2
+PASS [Q03] Thương hiệu 2 — Số dòng kỳ vọng: 1, thực tế: 1
+PASS [Q04] Khoảng ngày mẫu đến hết 18/11/2026 — Số dòng kỳ vọng: 4, thực tế: 4
+PASS [Q04M] Số liệu mẫu cố định trong khoảng ngày — Kỳ vọng 4 sản phẩm và doanh thu 3094000, thực tế: 4 sản phẩm, 3094000.00
+PASS [Q05] Số lượng tối thiểu 2 — Số dòng kỳ vọng: 4, thực tế: 4
+PASS [Q06] Doanh thu tối thiểu 796.000 — Số dòng kỳ vọng: 2, thực tế: 2
+PASS [Q07] Khoảng ngày không có kết quả — Số dòng kỳ vọng: 0, thực tế: 0
+PASS [Q08] Tính cả đơn đặt buổi tối ngày kết thúc — Số dòng kỳ vọng: 1, thực tế: 1
+TongSoCa    SoPass      SoFail
+----------- ----------- -----------
+         42          42           0
+Ma         MoTa                                                                                                                                                                                                     ChiTiet
+
+
+
+
+
+
+
+
+
+
+---------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- --------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------

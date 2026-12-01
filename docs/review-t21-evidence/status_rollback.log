@@ -1,0 +1,3 @@
+Test                       ErrorNumber OrderStatus          StockDelta  PointsDelta LogsDelta
+-------------------------- ----------- -------------------- ----------- ----------- -----------
+CANCEL_ROLLBACK_LAST_WRITE       50998 CHO_LAY_HANG                   0           0           0

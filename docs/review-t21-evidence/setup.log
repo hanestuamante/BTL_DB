@@ -1,0 +1,48 @@
+
+11: Đã tạo 6 bảng người dùng, vai trò, địa chỉ, danh mục.
+12: Đã tạo 4 bảng thương hiệu, sản phẩm, hình ảnh, biến thể.
+13: Đã tạo 12 bảng nghiệp vụ đơn hàng / điểm của Đại.
+15: Đã tạo sp_TaoNguoiDung và 4 trigger ràng buộc liên bảng.
+20: Đã tạo fn_ThoiDiemVN, fn_ChinhSachHieuLuc, fn_KiemTraVoucher, vw_TienDonHang, vw_DiemKhaDung, fn_TinhDiemKhaDung.
+21: Đã tạo 7 trigger của Đại.
+22: Đã tạo sp_ThemBienThe, sp_SuaBienThe, sp_XoaBienThe.
+23: Đã tạo sp_DiemDanhDangNhap, sp_TaoDonHang, sp_CapNhatTrangThaiDon.
+25: Đã tạo 3 trigger duy trì và bảo vệ SAN_PHAM.TongSoLuongDaBan.
+38: Đã nạp 9 người dùng, 5 khách hàng, 5 nhân viên, 6 địa chỉ.
+39: Đã nạp 8 danh mục, 8 thương hiệu, 12 sản phẩm, 12 hình ảnh, 22 biến thể và 6 dòng giỏ hàng.
+30: Đã nạp dữ liệu mẫu miền của Đại.
+
+
+11: Đã tạo 6 bảng người dùng, vai trò, địa chỉ, danh mục.
+12: Đã tạo 4 bảng thương hiệu, sản phẩm, hình ảnh, biến thể.
+13: Đã tạo 12 bảng nghiệp vụ đơn hàng / điểm của Đại.
+15: Đã tạo sp_TaoNguoiDung và 4 trigger ràng buộc liên bảng.
+20: Đã tạo fn_ThoiDiemVN, fn_ChinhSachHieuLuc, fn_KiemTraVoucher, vw_TienDonHang, vw_DiemKhaDung, fn_TinhDiemKhaDung.
+21: Đã tạo 7 trigger của Đại.
+22: Đã tạo sp_ThemBienThe, sp_SuaBienThe, sp_XoaBienThe.
+23: Đã tạo sp_DiemDanhDangNhap, sp_TaoDonHang, sp_CapNhatTrangThaiDon.
+25: Đã tạo 3 trigger duy trì và bảo vệ SAN_PHAM.TongSoLuongDaBan.
+38: Đã nạp 9 người dùng, 5 khách hàng, 5 nhân viên, 6 địa chỉ.
+39: Đã nạp 8 danh mục, 8 thương hiệu, 12 sản phẩm, 12 hình ảnh, 22 biến thể và 6 dòng giỏ hàng.
+30: Đã nạp dữ liệu mẫu miền của Đại.
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Microsoft SQL Server 2022 (RTM-CU28) (KB5125472) - 16.0.4325.4 (X64)
+	Nov  4 2026 14:09:11
+	Copyright (C) 2022 Microsoft Corporation
+	Developer Edition (64-bit) on Linux (Ubuntu 22.04.5 LTS) <X64>
+
+(1 rows affected)
+ThoiDiemVN
+--------------------------------------
+                   2026-12-01 14:13:56
+
+(1 rows affected)
+name                                                                                                                             is_read_committed_snapshot_on
+-------------------------------------------------------------------------------------------------------------------------------- -----------------------------
+T21Review                                                                                                                                                    0
+
+(1 rows affected)
