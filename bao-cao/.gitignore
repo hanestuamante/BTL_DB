@@ -1,0 +1,9 @@
+# File tam cua LaTeX
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.lol
+*.out
+*.synctex.gz
