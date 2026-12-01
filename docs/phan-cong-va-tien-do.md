@@ -56,13 +56,13 @@
 
 | Mã | Việc | Trạng thái |
 |---|---|---|
-| T16 | Hợp nhất dữ liệu mẫu, ≥ 5 dòng có nghĩa mỗi bảng | ✅ `sql/38…40_du_lieu_mau_*.sql`; cả 22 bảng ≥ 5 dòng (kiểm lại 01/12) |
-| T29 | `fn_TinhTongThanhToan` | ✅ `sql/29_fn_tinh_tong_thanh_toan.sql` (kiểm thử trong `sql/90_kiem_thu_thong_ke_thanh_toan.sql`, 42/42 PASS) |
-| T30 | `sp_ThongKeBanTheoSanPham` | ✅ `sql/30_sp_thong_ke_ban.sql` (cùng file kiểm thử trên) |
-| T31 | Kết nối backend với CSDL thật | ✅ `app/backend/` (PR #2) |
-| T32 | Form thêm / sửa / xóa biến thể gọi 3 procedure CRUD | ✅ `app/public/index.html`, `variants.js` (PR #2) |
-| T33 | Danh sách biến thể gọi Q1, search / filter / sort | ✅ chạy được từ khi Q1 gộp (PR #4, 01/12) |
-| T34 | Giao diện thống kê gọi Q2 | ✅ `app/public/thong-ke.html` (PR #2) |
+| T16 | Hợp nhất dữ liệu mẫu, ≥ 5 dòng có nghĩa mỗi bảng | ⬜ (miền đơn hàng – điểm đã có: `sql/40_du_lieu_mau_don_hang_diem.sql`) |
+| T29 | `fn_TinhTongThanhToan` | ⬜ |
+| T30 | `sp_ThongKeBanTheoSanPham` | ⬜ |
+| T31 | Kết nối backend với CSDL thật | ⬜ |
+| T32 | Form thêm / sửa / xóa biến thể gọi 3 procedure CRUD | ⬜ |
+| T33 | Danh sách biến thể gọi Q1, search / filter / sort | ⬜ |
+| T34 | Giao diện thống kê gọi Q2 | ⬜ |
 | T40 | Kiểm thử UI → backend → DB | ⬜ |
 | T41 | Chạy lại toàn bộ từ DB rỗng theo README | ⬜ |
 
