@@ -55,7 +55,7 @@ Mỗi miền dữ liệu mẫu một file (38 → 39 → 40, đúng thứ tự k
 >
 > Chạy lại 01/12/2026 (Khanh, SQL Server 2022 Docker trên Windows, từ DB rỗng, đủ file 11 → 40 và 5 file `90_`): mọi file chạy hết, 50 + 50 + 18 + 65 + 42 = 225/225 ca PASS; cả 22 bảng có ít nhất 5 dòng.
 >
-> Chạy lại 01/12/2026 (Đại, SQL Server 2022 Docker trên Mac, sau khi sửa hai lỗi review T21): 50 + 50 + 18 + 74 + 42 = 234/234 ca PASS; hai cặp phiên 91/92 và 93/94 đạt.
+> Chạy lại 02/12/2026 (Đại, SQL Server 2022 Docker trên Mac, sau khi sửa review T04–T08): 55 + 50 + 18 + 75 + 42 = 240/240 ca PASS. Hai cặp phiên 91/92 và 93/94 đạt ở lần chạy 01/12; lần sửa này không đụng tới phần chúng kiểm.
 
 ## Cài đặt và chạy
 

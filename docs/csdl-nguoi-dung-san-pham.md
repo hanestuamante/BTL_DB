@@ -25,6 +25,10 @@ Hưng phụ trách 10 bảng: `NGUOI_DUNG`, `SDT_LIEN_LAC`, `KHACH_HANG`, `NHAN_
   - Biến thể không tồn tại nếu không có sản phẩm của nó.
 - **Hệ quả:**
   - Hai bảng tham chiếu biến thể (`GIO_HANG`, `CHI_TIET_DON_HANG`) dùng **khóa ngoại ghép** `(MaSanPham, MaBienTheNoiBo)`.
+  - **Mỗi sản phẩm có ít nhất một biến thể** (file điều chỉnh BTL1, mục 6). FK không bảo đảm được phía cha có con, nên ràng buộc này nằm ở thủ tục:
+    - `sp_XoaBienThe` không cho xóa biến thể cuối cùng (lỗi 50033).
+    - Bài không có chức năng tạo sản phẩm; sản phẩm chỉ được nạp từ dữ liệu mẫu, và mọi sản phẩm mẫu đều có biến thể.
+  - `FK_BIEN_THE_SAN_PHAM` **không** `CASCADE`, khác với `HINH_ANH_SAN_PHAM`. Lý do: biến thể được giỏ hàng và chi tiết đơn tham chiếu, nên không được xóa theo sản phẩm; muốn xóa thì đi qua `sp_XoaBienThe`.
   - Nhờ khóa ghép, CSDL tự chặn những cặp không khớp, ví dụ sản phẩm 2 đi với mã `DEN-M` vốn thuộc sản phẩm 1.
   - `UNIQUE (MaSanPham, MauSac, KichCo)`: trong một sản phẩm, mỗi cặp màu – cỡ chỉ có một biến thể.
   - Với collation `SQL_Latin1_General_CP1_CI_AS`, so sánh không phân biệt hoa/thường nhưng phân biệt dấu. Vì vậy `đen` và `Đen` bị coi là trùng phân loại, còn `Den` và `Đen` là hai màu khác nhau.
@@ -48,13 +52,15 @@ Hưng phụ trách 10 bảng: `NGUOI_DUNG`, `SDT_LIEN_LAC`, `KHACH_HANG`, `NHAN_
    - Giới hạn: ai có quyền tự gọi `sp_set_session_context` vẫn giả được cờ. Trong phạm vi bài, mọi ứng dụng đều tạo người dùng qua thủ tục.
 3. **Không xóa được vai trò cuối cùng.** Trigger `trg_KhachHang_KiemTraVaiTro` và `trg_NhanVien_KiemTraVaiTro` chặn việc xóa vai trò cuối cùng của một người dùng vẫn còn tồn tại (lỗi 50224).
 4. **Không chuyển vai trò sang người khác.** Hai trigger trên chặn việc đổi `MaNguoiDung` của một dòng vai trò (lỗi 50226). Lý do: `NHAT_KY_XU_LY_DON` ghi theo `MaNhanVien`; nếu chuyển mã nhân viên sang người khác, lịch sử xử lý đơn sẽ sai và RB16 có thể bị vi phạm ngược về quá khứ.
+   - Trigger nhân viên ghép dòng trước và sau theo khóa không bị sửa. Nhờ vậy nó bắt được cả câu `UPDATE` đổi chéo hai nhân viên, đổi chéo `MaNguoiDung` hay `MaNhanVien` đều vậy. Trường hợp này tập `MaNguoiDung` trước và sau như nhau, và khóa ngoại của nhật ký cũng không bắt được vì cả hai mã vẫn tồn tại.
+   - Sửa cùng lúc hai cột, hoặc đổi mã của nhân viên đã có nhật ký, cũng bị chặn. Đổi mã của nhân viên chưa có nhật ký vẫn được (ca V17–V20).
 5. **Xóa hẳn một người dùng thì xóa dòng `NGUOI_DUNG`.** Khóa ngoại `CASCADE` xóa luôn vai trò và số điện thoại liên lạc. Nếu người dùng đã có địa chỉ, giỏ hàng, điểm danh, đơn hàng hoặc nhật ký xử lý đơn, khóa ngoại của các bảng đó chặn việc xóa, nhờ vậy lịch sử được giữ.
 
 ## 4. T08 — Data dictionary của 10 bảng
 
 Ký hiệu: PK khóa chính, FK khóa ngoại, NN = NOT NULL, N = cho phép NULL. "10 chữ số" nghĩa là CHECK theo mẫu `'0[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'`, giống `CK_DON_HANG_Sdt` của Đại. "Ngày hiện tại" tính theo giờ Việt Nam: `CAST(DATEADD(HOUR, 7, SYSUTCDATETIME()) AS DATE)`.
 
-Cả 10 bảng có đúng **6 cột cho phép NULL**: `NGUOI_DUNG.SdtXacThuc`, `GioiTinh`, `NgaySinh`, `AnhDaiDien`; `SAN_PHAM.MoTaChiTiet`; `DANH_MUC.MaDanhMucCha`. Tổng cộng có 45 ràng buộc có tên và một index lọc `UX_DIA_CHI_MotMacDinh`.
+Cả 10 bảng có đúng **6 cột cho phép NULL**: `NGUOI_DUNG.SdtXacThuc`, `GioiTinh`, `NgaySinh`, `AnhDaiDien`; `SAN_PHAM.MoTaChiTiet`; `DANH_MUC.MaDanhMucCha`. Tổng cộng có 46 ràng buộc có tên và một index lọc `UX_DIA_CHI_MotMacDinh`.
 
 ### NGUOI_DUNG
 | Cột | Kiểu | NULL | Ràng buộc / mặc định | Lý do |
@@ -85,7 +91,7 @@ Cả 10 bảng có đúng **6 cột cho phép NULL**: `NGUOI_DUNG.SdtXacThuc`, `
 | Cột | Kiểu | NULL | Ràng buộc / mặc định | Lý do |
 |---|---|---|---|---|
 | MaNguoiDung | INT | NN | `PK_NHAN_VIEN`; `FK_NHAN_VIEN_NGUOI_DUNG` → `NGUOI_DUNG`, ON DELETE CASCADE | lớp con |
-| MaNhanVien | VARCHAR(10) | NN | `UQ_NHAN_VIEN_MaNhanVien` | mã nội bộ; `NHAT_KY_XU_LY_DON` tham chiếu cột này |
+| MaNhanVien | VARCHAR(10) | NN | `UQ_NHAN_VIEN_MaNhanVien`; `CK_NHAN_VIEN_MaNhanVien`: khác rỗng | mã nội bộ; `NHAT_KY_XU_LY_DON` tham chiếu cột này |
 | ChucVu | NVARCHAR(50) | NN | | |
 | Luong | DECIMAL(14,2) | NN | `CK_NHAN_VIEN_Luong`: > 0 | RB10 |
 | NgayVaoLam | DATE | NN | `CK_NHAN_VIEN_NgayVaoLam`: ≤ ngày hiện tại | RB10 |
@@ -139,7 +145,7 @@ Cả 10 bảng có đúng **6 cột cho phép NULL**: `NGUOI_DUNG.SdtXacThuc`, `
 | Cột | Kiểu | NULL | Ràng buộc / mặc định | Lý do |
 |---|---|---|---|---|
 | MaSanPham | INT | NN | `PK_BIEN_THE_SAN_PHAM`; `FK_BIEN_THE_SAN_PHAM` → `SAN_PHAM` (không CASCADE) | thực thể yếu, phần khóa của thực thể chủ |
-| MaBienTheNoiBo | VARCHAR(20) | NN | thuộc PK; `CK_BIEN_THE_MaDinhDang`: khác rỗng, chỉ gồm `A–Z`, `0–9`, `-` | khóa riêng phần; cùng quy tắc với lỗi 50004 của `sp_ThemBienThe` |
+| MaBienTheNoiBo | VARCHAR(20) | NN | thuộc PK; `CK_BIEN_THE_MaDinhDang`: khác rỗng, chỉ gồm `A–Z`, `0–9`, `-` | khóa riêng phần; cùng quy tắc với lỗi 50004 của `sp_ThemBienThe`. CHECK chạy sau khi giá trị đã chuyển sang `VARCHAR`, nên chèn thẳng `N'XĀM-XL'` sẽ được lưu thành `XAM-XL`. Thủ tục ở file 22, 23 đọc đầu vào dạng `NVARCHAR` và chặn trường hợp này trước khi chuyển |
 | MauSac | NVARCHAR(50) | NN | `UQ_BIEN_THE_PhanLoai`: `UNIQUE (MaSanPham, MauSac, KichCo)` | mỗi phân loại một biến thể |
 | KichCo | NVARCHAR(20) | NN | | dùng "Freesize" nếu sản phẩm không chia cỡ |
 | TonKhoRieng | INT | NN | `DF_BIEN_THE_TonKho` = 0; `CK_BIEN_THE_TonKho`: ≥ 0 | RB3 |
@@ -155,6 +161,7 @@ Cả 10 bảng có đúng **6 cột cho phép NULL**: `NGUOI_DUNG.SdtXacThuc`, `
 | 13 | Tối đa một địa chỉ mặc định mỗi khách | index lọc `UX_DIA_CHI_MotMacDinh` | 2601 |
 | 14 | Địa chỉ giao thuộc khách đặt đơn | `UQ_DIA_CHI_MaDiaChi_MaKhachHang` + khóa ngoại ghép ở `DON_HANG` (file 13 của Đại) | 547 |
 | — | Total specialization | mục 3 | 50222 – 50226 |
+| — | Mỗi sản phẩm có ít nhất một biến thể | `sp_XoaBienThe` chặn xóa biến thể cuối (file 22 của Đại); sản phẩm chỉ đến từ dữ liệu mẫu | 50033 |
 | — | Thuộc tính dẫn xuất `TongSoLuongDaBan` | trigger T25 (`25_trigger_dan_xuat.sql`) duy trì; `trg_SanPham_KiemTraDaBan` chặn ghi tay giá trị sai | 50250 |
 
 Tài liệu phân công ghi "17 ràng buộc gốc" vì bản BTL1 đã chỉnh có thêm RB17 về điểm. RB17 thuộc phần của Đại, câu thay thế ở `docs/dac-ta-nghiep-vu-diem.md` mục 8. Bản PDF BTL1 trên máy Hưng có 16 ràng buộc ở mục 1.4.

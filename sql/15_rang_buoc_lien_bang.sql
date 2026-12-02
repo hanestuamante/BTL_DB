@@ -4,7 +4,7 @@
      sp_TaoNguoiDung                 cửa duy nhất để tạo người dùng (total specialization)
      trg_NguoiDung_KiemTra           chặn INSERT ngoài thủ tục (50223); sửa ngày sinh làm khách < 13 tuổi (50221)
      trg_KhachHang_KiemTraVaiTro     khách phải đủ 13 tuổi (50220, RB4); không mất vai trò cuối (50224); không đổi chủ vai trò (50226)
-     trg_NhanVien_KiemTraVaiTro      không mất vai trò cuối (50224); không đổi chủ vai trò (50226)
+     trg_NhanVien_KiemTraVaiTro      không mất vai trò cuối (50224); không chuyển mã nhân viên sang người khác (50226)
      trg_DanhMuc_KhongVongLap        cây danh mục không có vòng (50240, RB9)
    Thiết kế: docs/csdl-nguoi-dung-san-pham.md mục 3, 5. Chạy SAU 11, 12, 13.
 
@@ -15,7 +15,8 @@
      50223  INSERT NGUOI_DUNG không qua sp_TaoNguoiDung
      50224  xóa / chuyển vai trò cuối cùng của một người dùng còn tồn tại
      50225  có MaNhanVien nhưng thiếu ChucVu / Luong / NgayVaoLam
-     50226  đổi MaNguoiDung của một dòng KHACH_HANG / NHAN_VIEN (chuyển vai trò sang người khác)
+     50226  đổi MaNguoiDung của một dòng KHACH_HANG / NHAN_VIEN, kể cả đổi chéo trong một câu lệnh,
+            hoặc đổi mã của nhân viên đã có nhật ký (chuyển vai trò sang người khác)
      50240  danh mục tạo vòng
    "Hôm nay" theo giờ VN: CAST(DATEADD(HOUR, 7, SYSUTCDATETIME()) AS DATE) (file này chạy trước 20).
    ===================================================================== */
@@ -168,8 +169,15 @@ GO
 
 /* ---------------------------------------------------------------------
    trg_NhanVien_KiemTraVaiTro — Người viết: Khưu Huỳnh Gia Hưng
-   Không cho đổi MaNguoiDung của dòng nhân viên (50226): NHAT_KY_XU_LY_DON ghi theo MaNhanVien,
-   nên chuyển mã nhân viên sang người khác sẽ làm sai lịch sử (RB16: nhân viên không xử lý đơn của chính mình).
+   Không cho chuyển một mã nhân viên sang người khác (50226): NHAT_KY_XU_LY_DON ghi theo MaNhanVien,
+   nên chuyển mã sang người khác sẽ làm sai lịch sử (RB16: nhân viên không xử lý đơn của chính mình).
+   Ghép dòng trước / sau theo khóa KHÔNG bị sửa, nên bắt được cả câu UPDATE đổi chéo hai dòng
+   (tập MaNguoiDung trước và sau như nhau). Sửa theo review T04–T08 của Đại (01/12/2026):
+     - sửa cùng lúc MaNguoiDung và MaNhanVien: không ghép được dòng, chặn luôn;
+     - ghép theo MaNhanVien: mã nào đổi chủ thì chặn. Bắt cả đổi chéo MaNguoiDung lẫn đổi chéo
+       MaNhanVien giữa hai người (FK_NHAT_KY_NHAN_VIEN không bắt được vì cả hai mã vẫn tồn tại);
+     - ghép theo MaNguoiDung: đổi sang mã mới mà mã cũ đã có nhật ký thì chặn.
+     Đổi mã của nhân viên chưa có nhật ký vẫn được.
    Dòng mất đi (DELETE): người dùng còn tồn tại thì phải còn ít nhất một vai trò (50224).
    --------------------------------------------------------------------- */
 CREATE OR ALTER TRIGGER dbo.trg_NhanVien_KiemTraVaiTro
@@ -180,9 +188,18 @@ BEGIN
     SET NOCOUNT ON;
     DECLARE @MaMatVaiTro INT, @Loi NVARCHAR(400);
 
-    IF EXISTS (SELECT 1 FROM inserted) AND EXISTS (SELECT 1 FROM deleted)
-       AND EXISTS (SELECT 1 FROM inserted i WHERE NOT EXISTS (SELECT 1 FROM deleted d WHERE d.MaNguoiDung = i.MaNguoiDung))
-        THROW 50226, N'Không được đổi MaNguoiDung của nhân viên: nhật ký xử lý đơn ghi theo mã nhân viên nên lịch sử sẽ sai. Hãy tạo mã nhân viên mới cho người kia.', 1;
+    IF EXISTS (SELECT 1 FROM inserted) AND (UPDATE(MaNguoiDung) OR UPDATE(MaNhanVien))
+    BEGIN
+        IF UPDATE(MaNguoiDung) AND UPDATE(MaNhanVien)
+            THROW 50226, N'Không được sửa cùng lúc MaNguoiDung và MaNhanVien của nhân viên. Hãy tạo mã nhân viên mới cho người kia.', 1;
+        IF EXISTS (SELECT 1 FROM inserted i JOIN deleted d ON d.MaNhanVien = i.MaNhanVien
+                   WHERE d.MaNguoiDung <> i.MaNguoiDung)
+            THROW 50226, N'Không được chuyển mã nhân viên sang người khác (đổi MaNguoiDung hoặc đổi chéo MaNhanVien): nhật ký xử lý đơn ghi theo mã nhân viên nên lịch sử sẽ sai. Hãy tạo mã nhân viên mới cho người kia.', 1;
+        IF EXISTS (SELECT 1 FROM inserted i JOIN deleted d ON d.MaNguoiDung = i.MaNguoiDung
+                   WHERE d.MaNhanVien <> i.MaNhanVien
+                     AND EXISTS (SELECT 1 FROM dbo.NHAT_KY_XU_LY_DON n WHERE n.MaNhanVien = d.MaNhanVien))
+            THROW 50226, N'Không được đổi mã của nhân viên đã có nhật ký xử lý đơn: lịch sử sẽ bị gán sang người khác.', 1;
+    END;
 
     SELECT TOP (1) @MaMatVaiTro = d.MaNguoiDung
     FROM deleted d

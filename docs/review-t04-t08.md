@@ -98,3 +98,27 @@ Data dictionary ghi CHECK này "cùng quy tắc với lỗi 50004". Đúng về 
 |---|---|
 | Hưng | Sửa P1 trong `trg_NhanVien_KiemTraVaiTro`, thêm ca kiểm thử đổi chéo; cập nhật tài liệu theo P2. P3, P4 tùy Hưng. |
 | Khanh | Rà T04–T08 (mốc M1 cần cả Đại và Khanh). |
+
+## Kết quả xử lý (Đại, 02/12/2026)
+
+Đại sửa luôn cả bốn điểm. Nhờ Hưng xem lại phần sửa trong file của Hưng.
+
+| Điểm | Sửa |
+|---|---|
+| P1 | `trg_NhanVien_KiemTraVaiTro` (`sql/15`) ghép dòng trước và sau theo khóa không bị sửa, như đề xuất ở trên. Thông báo 50226 nói rõ hơn, gồm cả đổi chéo mã. Thêm ca V17 (đổi chéo `MaNguoiDung`), V18 (đổi chéo `MaNhanVien`), V19 (sửa cùng lúc hai cột) phải lỗi 50226, và V20 (đổi mã nhân viên chưa có nhật ký) phải chạy được. |
+| P2 | `docs/csdl-nguoi-dung-san-pham.md` mục 2 thêm ràng buộc "ít nhất một biến thể" và lý do FK biến thể không CASCADE; bảng ở mục 5 thêm một dòng (50033). |
+| P3 | Thêm `CK_NHAN_VIEN_MaNhanVien CHECK (MaNhanVien <> '')` (`sql/11`). Ca V21: mã rỗng bị lỗi 547. Ca K5 và data dictionary tăng từ 45 lên 46 ràng buộc có tên. |
+| P4 | Thêm câu giải thích vào cột "Lý do" của `MaBienTheNoiBo`. |
+
+Chạy lại từ DB rỗng (SQL Server 2022 CU28, Docker trên Mac):
+
+| Bộ kiểm thử | Kết quả |
+|---|---|
+| Cấu trúc – ràng buộc (Hưng) | 55/55 |
+| CRUD – Q1 (Khanh) | 50/50 |
+| Dẫn xuất – nghiệp vụ (Hưng) | 18/18 |
+| Đơn hàng – điểm (Đại) | 75/75 |
+| Thống kê – thanh toán (Bằng) | 42/42 |
+| **Tổng** | **240/240 PASS** |
+
+Bộ của Đại có 75 ca từ khi gộp PR #9. Con số 74 ghi trước đây lấy từ một lần chạy cũ hơn, nên các tài liệu đã được sửa thành 75.

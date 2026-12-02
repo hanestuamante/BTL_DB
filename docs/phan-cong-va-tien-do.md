@@ -8,7 +8,7 @@
 
 | Mốc | Điều kiện hoàn thành | Trạng thái |
 |---|---|---|
-| M1 — Chốt thiết kế | T03–T08 thống nhất; không đổi khóa / công thức tùy tiện sau mốc này | ⬜ (T03 đã có; T04–T08 đã viết ở `docs/csdl-nguoi-dung-san-pham.md`. Đại đã rà 01/12 ([review T04–T08](review-t04-t08.md)): duyệt thiết kế, chờ Hưng sửa P1 ở `trg_NhanVien_KiemTraVaiTro` và bổ sung tài liệu; chờ Khanh rà) |
+| M1 — Chốt thiết kế | T03–T08 thống nhất; không đổi khóa / công thức tùy tiện sau mốc này | ⬜ (T03 đã có; T04–T08 đã viết ở `docs/csdl-nguoi-dung-san-pham.md`. Đại đã rà 01/12 ([review T04–T08](review-t04-t08.md)) và sửa luôn P1–P4 (02/12); chờ Hưng xem lại phần sửa và Khanh rà) |
 | M2 — CSDL chạy độc lập | DDL, ràng buộc, dữ liệu mẫu và routine chạy được từ DB rỗng | ✅ trên `main` (01/12): từ DB rỗng chạy hết 20 file, 225 ca kiểm thử PASS (Khanh chạy trên Windows, Đại chạy lại trên Mac) |
 | M3 — Báo cáo sơ bộ | Thiết kế, bảng, dữ liệu, phân công, tiến độ theo mẫu lớp (buổi thực hành thứ 5) | ⬜ |
 | M4 — Tích hợp | UI kết nối DB thật; chạy đủ ca kiểm thử và xử lý lỗi | 🟡 app kết nối DB thật; danh sách (Q1), CRUD biến thể, thống kê (Q2), tổng thanh toán (F2) đã chạy qua app (Khanh, 01/12); còn T40 của Bằng |
@@ -29,7 +29,7 @@
 | T14 | Đối chiếu đủ bảng, PK/FK, UNIQUE, NOT NULL, DEFAULT, CHECK | ✅ nhóm K của `sql/90_kiem_thu_cau_truc_rang_buoc.sql` |
 | T15 | Ràng buộc liên bảng: tuổi khách, total specialization, cây danh mục, địa chỉ | ✅ `sql/15_rang_buoc_lien_bang.sql` (địa chỉ RB13, RB14 khai báo trong DDL 11, 13) |
 | T25 | Trigger duy trì SAN_PHAM.TongSoLuongDaBan | ✅ `sql/25_trigger_dan_xuat.sql` |
-| T35 | Kiểm thử khóa ghép, NULL, miền giá trị, vai trò, cây danh mục, địa chỉ | ✅ `sql/90_kiem_thu_cau_truc_rang_buoc.sql` (50 ca, PASS) |
+| T35 | Kiểm thử khóa ghép, NULL, miền giá trị, vai trò, cây danh mục, địa chỉ | ✅ `sql/90_kiem_thu_cau_truc_rang_buoc.sql` (55 ca, PASS; V17–V21 thêm 02/12 theo review T04–T08) |
 | T37 | Kiểm thử trigger nghiệp vụ / dẫn xuất một dòng và nhiều dòng | ✅ `sql/90_kiem_thu_dan_xuat_nghiep_vu.sql` (18 ca, PASS) |
 
 ## B. Võ Quốc Đại — nghiệp vụ điểm, đơn hàng, CRUD biến thể
@@ -48,7 +48,7 @@
 | T24 | Trigger quyền đánh giá | ✅ | `sql/21_trigger_don_hang.sql` |
 | T26 | View điểm khả dụng | ✅ | `sql/20_function_view_diem.sql` |
 | T27 | `fn_TinhDiemKhaDung` | ✅ | `sql/20_function_view_diem.sql` |
-| T38 | Kiểm thử điểm, đăng nhập lặp, chính sách mới, hủy đơn, hai phiên đồng thời | ✅ 74/74 ca PASS; hai cặp phiên đồng thời 91 + 92 (cùng tiêu điểm) và 93 + 94 (đặt và hủy cùng lúc) đạt (01/12, SQL Server 2022 Docker trên Mac) | `sql/90_…`, `sql/91_…` → `sql/94_…` |
+| T38 | Kiểm thử điểm, đăng nhập lặp, chính sách mới, hủy đơn, hai phiên đồng thời | ✅ 75/75 ca PASS; hai cặp phiên đồng thời 91 + 92 (cùng tiêu điểm) và 93 + 94 (đặt và hủy cùng lúc) đạt (01/12, SQL Server 2022 Docker trên Mac) | `sql/90_…`, `sql/91_…` → `sql/94_…` |
 
 ✅: đã chạy trên SQL Server 2022 từ DB rỗng và có ca kiểm thử PASS (01/12). 🟡: đã chạy, còn chờ người khác rà / xác nhận.
 
@@ -115,7 +115,7 @@ Những điểm các phần phải khớp nhau. Ai thay đổi điều gì trong
 
 | Việc | Ghi chú |
 |---|---|
-| Chạy toàn bộ script trên một DB thống nhất | Đã chạy trên cả Windows và Mac. Lần mới nhất 01/12 (Mac, sau khi sửa review T21): từ DB rỗng chạy hết, 50 + 50 + 18 + 74 + 42 = 234/234 ca PASS. |
+| Chạy toàn bộ script trên một DB thống nhất | Đã chạy trên cả Windows và Mac. Lần mới nhất 02/12 (Mac, sau khi sửa review T04–T08): từ DB rỗng chạy hết, 55 + 50 + 18 + 75 + 42 = 240/240 ca PASS. |
 | Kiểm thử hai phiên đồng thời (`91_…` + `92_…`, `93_…` + `94_…`) | 01/12: cặp 91/92 — phiên B bị chặn 16 giây rồi bị từ chối 50119, KH1 còn 73 điểm. Cặp 93/94 — phiên đặt chờ phiên hủy 12 giây rồi đặt được, không còn lỗi 1205 (trên code trước khi sửa, cùng cặp này ra 1205). |
 | Xác nhận chính sách điểm với giảng viên | r = 1%, v = 100đ/điểm, c = 30%, L = 5 điểm/ngày là đề xuất; cách hoàn điểm khi hủy; điểm không giảm phí vận chuyển. |
 | Xác nhận hạn nộp | Mô tả BTL2 ghi hạn LMS năm 2025; cần xác nhận hạn hiện hành và lịch buổi thực hành thứ 5, 6. |
