@@ -96,12 +96,12 @@ Data dictionary ghi CHECK này "cùng quy tắc với lỗi 50004". Đúng về 
 
 | Ai | Việc |
 |---|---|
-| Hưng | Sửa P1 trong `trg_NhanVien_KiemTraVaiTro`, thêm ca kiểm thử đổi chéo; cập nhật tài liệu theo P2. P3, P4 tùy Hưng. |
+| Hưng | ~~Sửa P1, cập nhật tài liệu theo P2~~: Đại đã sửa cả P1–P4 (PR #12), Hưng đã duyệt 02/12. |
 | Khanh | Rà T04–T08 (mốc M1 cần cả Đại và Khanh). |
 
 ## Kết quả xử lý (Đại, 02/12/2026)
 
-Đại sửa luôn cả bốn điểm. Nhờ Hưng xem lại phần sửa trong file của Hưng.
+Đại sửa luôn cả bốn điểm (PR #12). Hưng đã duyệt phần sửa trong file của Hưng (02/12/2026).
 
 | Điểm | Sửa |
 |---|---|

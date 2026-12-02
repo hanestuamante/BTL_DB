@@ -8,7 +8,7 @@
 
 | Mốc | Điều kiện hoàn thành | Trạng thái |
 |---|---|---|
-| M1 — Chốt thiết kế | T03–T08 thống nhất; không đổi khóa / công thức tùy tiện sau mốc này | ⬜ (T03 đã có; T04–T08 đã viết ở `docs/csdl-nguoi-dung-san-pham.md`. Đại đã rà 01/12 ([review T04–T08](review-t04-t08.md)) và sửa luôn P1–P4 (02/12); chờ Hưng xem lại phần sửa và Khanh rà) |
+| M1 — Chốt thiết kế | T03–T08 thống nhất; không đổi khóa / công thức tùy tiện sau mốc này | ⬜ (T03 đã có; T04–T08 đã viết ở `docs/csdl-nguoi-dung-san-pham.md`. Đại đã rà 01/12 ([review T04–T08](review-t04-t08.md)) và sửa luôn P1–P4 (02/12, PR #12), Hưng đã duyệt phần sửa; còn chờ Khanh rà) |
 | M2 — CSDL chạy độc lập | DDL, ràng buộc, dữ liệu mẫu và routine chạy được từ DB rỗng | ✅ trên `main` (01/12): từ DB rỗng chạy hết 20 file, 225 ca kiểm thử PASS (Khanh chạy trên Windows, Đại chạy lại trên Mac) |
 | M3 — Báo cáo sơ bộ | Thiết kế, bảng, dữ liệu, phân công, tiến độ theo mẫu lớp (buổi thực hành thứ 5) | ⬜ |
 | M4 — Tích hợp | UI kết nối DB thật; chạy đủ ca kiểm thử và xử lý lỗi | 🟡 app kết nối DB thật; danh sách (Q1), CRUD biến thể, thống kê (Q2), tổng thanh toán (F2) đã chạy qua app (Khanh, 01/12); còn T40 của Bằng |
