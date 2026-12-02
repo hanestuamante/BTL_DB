@@ -90,6 +90,7 @@ CREATE TABLE dbo.NHAN_VIEN (
     NgayVaoLam    DATE           NOT NULL,
     CONSTRAINT PK_NHAN_VIEN PRIMARY KEY (MaNguoiDung),
     CONSTRAINT UQ_NHAN_VIEN_MaNhanVien UNIQUE (MaNhanVien),
+    CONSTRAINT CK_NHAN_VIEN_MaNhanVien CHECK (MaNhanVien <> ''),   -- '' và chuỗi toàn khoảng trắng đều bị chặn
     CONSTRAINT FK_NHAN_VIEN_NGUOI_DUNG FOREIGN KEY (MaNguoiDung) REFERENCES dbo.NGUOI_DUNG (MaNguoiDung) ON DELETE CASCADE,
     CONSTRAINT CK_NHAN_VIEN_Luong CHECK (Luong > 0),                                                          -- RB10
     CONSTRAINT CK_NHAN_VIEN_NgayVaoLam CHECK (NgayVaoLam <= CAST(DATEADD(HOUR, 7, SYSUTCDATETIME()) AS DATE)) -- RB10

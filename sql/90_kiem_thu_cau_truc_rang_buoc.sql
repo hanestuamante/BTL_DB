@@ -122,7 +122,7 @@ INSERT @Ten (Ten) VALUES
  ('CK_NGUOI_DUNG_GioiTinh'), ('CK_NGUOI_DUNG_NgaySinh'), ('CK_NGUOI_DUNG_SdtXacThuc'),
  ('PK_SDT_LIEN_LAC'), ('FK_SDT_LIEN_LAC_NGUOI_DUNG'), ('CK_SDT_LIEN_LAC_So'),
  ('PK_KHACH_HANG'), ('FK_KHACH_HANG_NGUOI_DUNG'),
- ('PK_NHAN_VIEN'), ('UQ_NHAN_VIEN_MaNhanVien'), ('FK_NHAN_VIEN_NGUOI_DUNG'), ('CK_NHAN_VIEN_Luong'), ('CK_NHAN_VIEN_NgayVaoLam'),
+ ('PK_NHAN_VIEN'), ('UQ_NHAN_VIEN_MaNhanVien'), ('CK_NHAN_VIEN_MaNhanVien'), ('FK_NHAN_VIEN_NGUOI_DUNG'), ('CK_NHAN_VIEN_Luong'), ('CK_NHAN_VIEN_NgayVaoLam'),
  ('PK_DIA_CHI'), ('UQ_DIA_CHI_MaDiaChi_MaKhachHang'), ('FK_DIA_CHI_KHACH_HANG'), ('CK_DIA_CHI_Sdt'),
  ('DF_DIA_CHI_LaMacDinh'), ('DF_DIA_CHI_LayHang'), ('DF_DIA_CHI_TraHang'),
  ('PK_DANH_MUC'), ('FK_DANH_MUC_CHA'), ('CK_DANH_MUC_KhongTuTroCha'), ('UQ_DANH_MUC_TenTrongCha'),
@@ -136,9 +136,9 @@ SELECT @CoMat = COUNT(*) FROM @Ten t WHERE OBJECT_ID(N'dbo.' + t.Ten) IS NOT NUL
 SELECT @Thieu = STRING_AGG(t.Ten, ', ') FROM @Ten t WHERE OBJECT_ID(N'dbo.' + t.Ten) IS NULL;
 SELECT @Index = COUNT(*) FROM sys.indexes
 WHERE name = 'UX_DIA_CHI_MotMacDinh' AND object_id = OBJECT_ID('dbo.DIA_CHI') AND is_unique = 1 AND has_filter = 1;
-DECLARE @d BIT = CASE WHEN @TongTen = 45 AND @CoMat = 45 AND @Index = 1 THEN 1 ELSE 0 END,
+DECLARE @d BIT = CASE WHEN @TongTen = 46 AND @CoMat = 46 AND @Index = 1 THEN 1 ELSE 0 END,
         @ct NVARCHAR(2000) = CONCAT(N'Có ', @CoMat, N'/', @TongTen, N'; index lọc=', @Index, N'; thiếu: ', @Thieu);
-EXEC #Ghi 'K5', N'Đủ 45 ràng buộc có tên và index lọc UX_DIA_CHI_MotMacDinh', @d, @ct;
+EXEC #Ghi 'K5', N'Đủ 46 ràng buộc có tên và index lọc UX_DIA_CHI_MotMacDinh', @d, @ct;
 GO
 DECLARE @c NVARCHAR(128) = CAST(DATABASEPROPERTYEX(DB_NAME(), 'Collation') AS NVARCHAR(128));
 DECLARE @d BIT = CASE WHEN @c = N'SQL_Latin1_General_CP1_CI_AS' THEN 1 ELSE 0 END;
@@ -321,6 +321,24 @@ UPDATE dbo.NHAN_VIEN SET MaNguoiDung = 1 WHERE MaNhanVien = ''NV01'';
 ROLLBACK;';
 EXEC #KyVongOK 'V16', N'Sửa lương nhân viên (không đổi MaNguoiDung) vẫn được', N'BEGIN TRAN;
 UPDATE dbo.NHAN_VIEN SET Luong = Luong + 500000 WHERE MaNhanVien = ''NV02'';
+ROLLBACK;';
+/* V17–V21: theo review T04–T08 của Đại (01/12/2026). NV01 (người dùng 4) và NV02 (người dùng 5) đã có nhật ký. */
+EXEC #KyVongLoi 'V17', N'Đổi chéo MaNguoiDung của NV01 và NV02 trong một câu lệnh', 50226, N'BEGIN TRAN;
+UPDATE dbo.NHAN_VIEN SET MaNguoiDung = CASE MaNguoiDung WHEN 4 THEN 5 ELSE 4 END WHERE MaNguoiDung IN (4, 5);
+ROLLBACK;';
+EXEC #KyVongLoi 'V18', N'Đổi chéo mã NV01 và NV02 (cả hai đã có nhật ký) trong một câu lệnh', 50226, N'BEGIN TRAN;
+UPDATE dbo.NHAN_VIEN SET MaNhanVien = CASE MaNhanVien WHEN ''NV01'' THEN ''NV02'' ELSE ''NV01'' END WHERE MaNhanVien IN (''NV01'', ''NV02'');
+ROLLBACK;';
+EXEC #KyVongLoi 'V19', N'Sửa cùng lúc MaNguoiDung và MaNhanVien', 50226, N'BEGIN TRAN;
+UPDATE dbo.NHAN_VIEN SET MaNguoiDung = 1, MaNhanVien = ''NV98'' WHERE MaNhanVien = ''NV05'';
+ROLLBACK;';
+EXEC #KyVongOK 'V20', N'Đổi mã của nhân viên chưa có nhật ký (NV05 thành NV99) vẫn được', N'BEGIN TRAN;
+IF EXISTS (SELECT 1 FROM dbo.NHAT_KY_XU_LY_DON WHERE MaNhanVien = ''NV05'') THROW 50399, N''Dữ liệu mẫu: NV05 đã có nhật ký, ca V20 không còn đúng tiền đề.'', 1;
+UPDATE dbo.NHAN_VIEN SET MaNhanVien = ''NV99'' WHERE MaNhanVien = ''NV05'';
+ROLLBACK;';
+EXEC #KyVongLoi 'V21', N'Tạo nhân viên có mã rỗng', 547, N'BEGIN TRAN;
+EXEC dbo.sp_TaoNguoiDung 913, ''kt.v21'', ''sha256$kt'', N''Kiểm'', N''Thử'', ''kt.v21@mail.vn'', NULL, NULL, NULL, 0,
+     @MaNhanVien = '''', @ChucVu = N''Thử'', @Luong = 1000000, @NgayVaoLam = ''2025-01-01'';
 ROLLBACK;';
 GO
 
