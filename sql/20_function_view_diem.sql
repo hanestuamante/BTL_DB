@@ -72,9 +72,9 @@ BEGIN
         RETURN CONCAT(N'Voucher "', @MaVoucher, N'" đã hết hạn (kết thúc lúc ',
                       CONVERT(VARCHAR(16), @KetThuc, 120), N').');
     IF @TongTienHang < @ToiThieu
-        RETURN CONCAT(N'Đơn hàng chưa đạt giá trị tối thiểu ', FORMAT(@ToiThieu, 'N0'),
+        RETURN CONCAT(N'Đơn hàng chưa đạt giá trị tối thiểu ', FORMAT(@ToiThieu, 'N0', 'vi-VN'),
                       N'đ để dùng voucher "', @MaVoucher, N'" (tổng tiền hàng hiện tại: ',
-                      FORMAT(@TongTienHang, 'N0'), N'đ).');
+                      FORMAT(@TongTienHang, 'N0', 'vi-VN'), N'đ).');
     RETURN NULL;
 END;
 GO

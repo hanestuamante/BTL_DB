@@ -336,8 +336,8 @@ BEGIN
         IF @DiemSuDung > @TranDiem
         BEGIN
             SET @Loi = CONCAT(N'Đơn này chỉ được dùng tối đa ', @TranDiem, N' điểm (',
-                              CAST(@TyLeGiamMax * 100 AS DECIMAL(5,2)), N'% của ', FORMAT(@H - @V, 'N0'),
-                              N'đ tiền hàng sau voucher, ', FORMAT(@GiaTriDiem, 'N0'), N'đ/điểm); đã nhập ', @DiemSuDung, N' điểm.');
+                              FORMAT(@TyLeGiamMax * 100, '0.##', 'vi-VN'), N'% của ', FORMAT(@H - @V, 'N0', 'vi-VN'),
+                              N'đ tiền hàng sau voucher, ', FORMAT(@GiaTriDiem, 'N0', 'vi-VN'), N'đ/điểm); đã nhập ', @DiemSuDung, N' điểm.');
             SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
             THROW 50120, @Loi, 1;
         END;
@@ -378,8 +378,8 @@ BEGIN
 
         INSERT dbo.NHAT_KY_XU_LY_DON (ThoiDiem, ThaoTac, TrangThaiTruoc, TrangThaiSau, GhiChu, MaDonHang, NguonThaoTac, MaNhanVien)
         VALUES (@ThoiDiemDat, N'Tạo đơn hàng', NULL, @TrangThaiDau,
-                CONCAT(N'H=', FORMAT(@H, 'N0'), N'; V=', FORMAT(@V, 'N0'), N'; U=', @DiemSuDung,
-                       N'; F=', FORMAT(@PhiVC, 'N0'), N'; T=', FORMAT(@T, 'N0')),
+                CONCAT(N'H=', FORMAT(@H, 'N0', 'vi-VN'), N'; V=', FORMAT(@V, 'N0', 'vi-VN'), N'; U=', @DiemSuDung,
+                       N'; F=', FORMAT(@PhiVC, 'N0', 'vi-VN'), N'; T=', FORMAT(@T, 'N0', 'vi-VN')),
                 @MaDonHang, 'HeThong', NULL);
 
         COMMIT TRANSACTION;

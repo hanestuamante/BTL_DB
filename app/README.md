@@ -41,7 +41,7 @@ Backend gọi `dbo.sp_TimBienThe` với các tham số có tên bên dưới. B�
 | `@MaThuongHieu` | `INT` | Mã thương hiệu |
 | `@GiaMin`, `@GiaMax` | `DECIMAL(14,2)` | Khoảng giá bán, gồm hai đầu mút |
 | `@ChiConHang` | `BIT` | `1` chỉ lấy tồn kho lớn hơn 0. `0` và `NULL` lấy mọi mức tồn kho |
-| `@SapXep` | `VARCHAR(20)` | `TEN`, `GIA_TANG`, `GIA_GIAM`, `TON_KHO` (giảm dần), `TON_KHO_TANG` (tăng dần). Mặc định theo tên |
+| `@SapXep` | `VARCHAR(20)` | `TEN`, `GIA_TANG`, `GIA_GIAM`, `TON_KHO_TANG` (tăng dần), `TON_KHO_GIAM` (giảm dần). Mặc định theo tên |
 
 Result set đầu tiên trả một dòng mỗi biến thể, với đúng tên cột `MaSanPham`, `MaBienTheNoiBo`, `TenSanPham`, `TenDanhMuc`, `TenThuongHieu`, `MauSac`, `KichCo`, `GiaBanRieng`, `TonKhoRieng`. Ứng dụng dùng cặp `(MaSanPham INT, MaBienTheNoiBo VARCHAR(20))` để sửa và xóa.
 

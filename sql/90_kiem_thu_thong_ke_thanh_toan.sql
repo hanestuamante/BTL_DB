@@ -164,6 +164,37 @@ BEGIN
 END;
 GO
 
+/* Q2: tham số sai phải báo lỗi rõ (50401–50404), không trả bảng rỗng. */
+DECLARE @CaLoi TABLE (Ma CHAR(4) PRIMARY KEY, MoTa NVARCHAR(200), MaLoi INT, MaDanhMuc INT, MaThuongHieu INT,
+                      TuNgay DATE, DenNgay DATE, SoLuong INT, DoanhThu DECIMAL(18,2));
+INSERT @CaLoi VALUES
+    ('QL01', N'Từ ngày sau đến ngày', 50401, NULL, NULL, '20261231', '20260101', NULL, NULL),
+    ('QL02', N'Số lượng tối thiểu âm', 50402, NULL, NULL, NULL, NULL, -1, NULL),
+    ('QL03', N'Doanh thu tối thiểu âm', 50402, NULL, NULL, NULL, NULL, NULL, -1),
+    ('QL04', N'Danh mục không tồn tại', 50403, 999, NULL, NULL, NULL, NULL, NULL),
+    ('QL05', N'Thương hiệu không tồn tại', 50404, NULL, 999, NULL, NULL, NULL, NULL);
+
+DECLARE @Ma CHAR(4) = '', @MoTa NVARCHAR(200), @MaLoi INT, @DanhMuc INT, @ThuongHieu INT, @Tu DATE, @Den DATE,
+        @SoLuong INT, @DoanhThu DECIMAL(18,2), @SoLoi INT, @ChiTiet NVARCHAR(2000), @Dat BIT;
+WHILE EXISTS (SELECT 1 FROM @CaLoi WHERE Ma > @Ma)
+BEGIN
+    SELECT TOP (1) @Ma = Ma, @MoTa = MoTa, @MaLoi = MaLoi, @DanhMuc = MaDanhMuc, @ThuongHieu = MaThuongHieu,
+           @Tu = TuNgay, @Den = DenNgay, @SoLuong = SoLuong, @DoanhThu = DoanhThu
+    FROM @CaLoi WHERE Ma > @Ma ORDER BY Ma;
+    SELECT @SoLoi = NULL, @ChiTiet = N'Không báo lỗi';
+    BEGIN TRY
+        DELETE FROM #Q2;
+        INSERT #Q2 EXEC dbo.sp_ThongKeBanTheoSanPham @DanhMuc, @ThuongHieu, @Tu, @Den, @SoLuong, @DoanhThu;
+    END TRY
+    BEGIN CATCH
+        SELECT @SoLoi = ERROR_NUMBER(), @ChiTiet = CONCAT(ERROR_NUMBER(), N': ', ERROR_MESSAGE());
+    END CATCH;
+    SET @Dat = CASE WHEN @SoLoi = @MaLoi THEN 1 ELSE 0 END;
+    SET @ChiTiet = CONCAT(N'Kỳ vọng lỗi ', @MaLoi, N', thực tế: ', @ChiTiet);
+    EXEC #Ghi @Ma, @MoTa, @Dat, @ChiTiet;
+END;
+GO
+
 /* T16: các bảng nghiệp vụ đều phải có ít nhất 5 dòng. */
 WITH SoDong AS (
     SELECT 'NGUOI_DUNG' AS Ten, COUNT(*) AS SoLuong FROM dbo.NGUOI_DUNG UNION ALL

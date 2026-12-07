@@ -15,7 +15,7 @@
      KH2 = 89 (đơn 2) + 2×5 (đăng nhập) − 50 (đơn 8)                              =   49
      KH3 = 129 (đơn 3) + 5 (đăng nhập)                                             =  134
      KH4 = 3×10 (đăng nhập) − 0 (đơn 6 đã hủy, 20 điểm được giải phóng)             =   30
-     KH6 = 0
+     KH6 = 0  (đơn 9 chờ thanh toán, không dùng điểm)
    Đơn 4 là đúng VÍ DỤ TÍNH TAY trong tài liệu điều chỉnh: H=500.000, V=50.000, U=1.000,
    F=20.000 ⇒ G=100.000, T=370.000, E=35, tỷ lệ giảm bằng điểm 22,22%.
    ===================================================================== */
@@ -68,7 +68,7 @@ INSERT dbo.DIEM_DANH_DANG_NHAP (MaKhachHang, NgayTinhThuongVN, ThoiDiemDangNhap,
  (3, '2026-11-22', '2026-11-22 09:00', 5);
 GO
 
-/* ---------- ĐƠN HÀNG (đủ các trạng thái) ---------- */
+/* ---------- ĐƠN HÀNG (đủ 6 trạng thái; đơn 9 trả trước nên bắt đầu ở CHO_THANH_TOAN) ---------- */
 SET IDENTITY_INSERT dbo.DON_HANG ON;
 INSERT dbo.DON_HANG (MaDonHang, NgayDatHang, TrangThaiDon, NgayGiaoDuKien, DiemSuDung, PhiVanChuyenChot, LoiNhanNguoiBan,
                      TenNguoiNhan, DiaChiGiaoHang, SdtNguoiNhan, MaKhachHang, MaDiaChi, MaPhuongThucVC, MaPhuongThucTT, MaChinhSachDiemChot) VALUES
@@ -87,7 +87,9 @@ INSERT dbo.DON_HANG (MaDonHang, NgayDatHang, TrangThaiDon, NgayGiaoDuKien, DiemS
  (7, '2026-11-22 10:00', 'CHO_XAC_NHAN', '2026-11-25',    0, 20000, NULL,
      N'Võ Trường Giang',     N'101 Võ Văn Ngân, Phường Thủ Đức, TP. Hồ Chí Minh',        '0901000006', 6, 5, 2, 1, 5),
  (8, '2026-11-22 16:00', 'CHO_LAY_HANG', '2026-11-25',   50, 20000, N'Gói quà giúp mình',
-     N'Trần Thị Bình',       N'12A Nguyễn Trãi, Phường Bến Thành, TP. Hồ Chí Minh',     '0901000002', 2, 2, 2, 3, 5);
+     N'Trần Thị Bình',       N'12A Nguyễn Trãi, Phường Bến Thành, TP. Hồ Chí Minh',     '0901000002', 2, 2, 2, 3, 5),
+ (9, '2026-11-23 09:00', 'CHO_THANH_TOAN', '2026-11-28',  0, 15000, NULL,
+     N'Võ Trường Giang',     N'101 Võ Văn Ngân, Phường Thủ Đức, TP. Hồ Chí Minh',        '0901000006', 6, 5, 1, 5, 5);
 SET IDENTITY_INSERT dbo.DON_HANG OFF;
 GO
 
@@ -103,7 +105,8 @@ INSERT dbo.CHI_TIET_DON_HANG (MaDonHang, SoThuTuDong, SoLuongMua, DonGiaLucDat, 
  (6, 1, 3, 120000, N'Đen',       N'1m',  5, 'DEN-1M'),
  (7, 1, 1, 189000, N'Trắng',     N'M',   1, 'TRANG-M'),
  (7, 2, 1, 120000, N'Đen',       N'1m',  5, 'DEN-1M'),
- (8, 1, 2, 199000, N'Đen',       N'L',   1, 'DEN-L');
+ (8, 1, 2, 199000, N'Đen',       N'L',   1, 'DEN-L'),
+ (9, 1, 1, 290000, N'Nâu',       N'39',  9, 'NAU-39');
 GO
 
 /* ---------- ÁP DỤNG KHUYẾN MÃI (trigger kiểm tra RB5, RB6, RB8) ---------- */
@@ -136,7 +139,7 @@ INSERT dbo.NHAT_KY_XU_LY_DON (ThoiDiem, ThaoTac, TrangThaiTruoc, TrangThaiSau, G
  ('2026-06-11 09:00', N'Bàn giao đơn vị vận chuyển',   'CHO_LAY_HANG',   'DANG_GIAO',    NULL, 3, 'NhanVien', 'NV02'),
  ('2026-06-14 17:00', N'Giao hàng thành công',         'DANG_GIAO',      'DA_GIAO',      NULL, 3, 'NhanVien', 'NV03'),
  -- Đơn 4 (ví điện tử) — ví dụ tính tay
- ('2026-11-15 09:00', N'Tạo đơn hàng',                 NULL,             'CHO_THANH_TOAN', N'H=500,000; V=50,000; U=1000; F=20,000; T=370,000', 4, 'HeThong', NULL),
+ ('2026-11-15 09:00', N'Tạo đơn hàng',                 NULL,             'CHO_THANH_TOAN', N'H=500.000; V=50.000; U=1000; F=20.000; T=370.000', 4, 'HeThong', NULL),
  ('2026-11-15 09:02', N'Xác nhận thanh toán',          'CHO_THANH_TOAN', 'CHO_XAC_NHAN', NULL, 4, 'HeThong',  NULL),
  ('2026-11-15 14:00', N'Xác nhận đơn, chuẩn bị hàng',  'CHO_XAC_NHAN',   'CHO_LAY_HANG', NULL, 4, 'NhanVien', 'NV01'),
  ('2026-11-16 08:00', N'Bàn giao đơn vị vận chuyển',   'CHO_LAY_HANG',   'DANG_GIAO',    NULL, 4, 'NhanVien', 'NV02'),
@@ -153,7 +156,9 @@ INSERT dbo.NHAT_KY_XU_LY_DON (ThoiDiem, ThaoTac, TrangThaiTruoc, TrangThaiSau, G
  -- Đơn 8 (thẻ, chờ lấy hàng)
  ('2026-11-22 16:00', N'Tạo đơn hàng',                 NULL,             'CHO_THANH_TOAN', NULL, 8, 'HeThong', NULL),
  ('2026-11-22 16:01', N'Xác nhận thanh toán',          'CHO_THANH_TOAN', 'CHO_XAC_NHAN', NULL, 8, 'HeThong',  NULL),
- ('2026-11-22 20:00', N'Xác nhận đơn, chuẩn bị hàng',  'CHO_XAC_NHAN',   'CHO_LAY_HANG', NULL, 8, 'NhanVien', 'NV02');
+ ('2026-11-22 20:00', N'Xác nhận đơn, chuẩn bị hàng',  'CHO_XAC_NHAN',   'CHO_LAY_HANG', NULL, 8, 'NhanVien', 'NV02'),
+ -- Đơn 9 (quét mã QR, chờ thanh toán)
+ ('2026-11-23 09:00', N'Tạo đơn hàng',                 NULL,             'CHO_THANH_TOAN', NULL, 9, 'HeThong', NULL);
 GO
 
 /* ---------- ĐÁNH GIÁ (chỉ dòng của đơn DA_GIAO, sau mốc giao — trigger T24 kiểm tra) ---------- */

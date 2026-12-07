@@ -40,6 +40,7 @@ Thứ tự dưới đây Hưng đã chốt ở T10 (23/11/2026). Các dòng "ch�
 | 22 | `22_crud_bien_the.sql` | `sp_ThemBienThe`, `sp_SuaBienThe`, `sp_XoaBienThe` (T17–T19) | Đại | đã viết |
 | 23 | `23_quy_trinh_don_hang.sql` | Điểm danh, tạo đơn, chuyển trạng thái / hủy đơn (T20–T22) | Đại | đã viết |
 | 25 | `25_trigger_dan_xuat.sql` | Trigger `SAN_PHAM.TongSoLuongDaBan` (T25) | Hưng | đã viết |
+| 26 | `26_khoa_du_lieu_don_hang.sql` | Khóa dữ liệu chốt lúc đặt đơn: chặn sửa / xóa chi tiết đơn (50260) và voucher đã áp dụng (50261), chặn sửa điểm sử dụng, khách, chính sách, ngày đặt (50262); mỗi đơn tối đa một mốc giao trong nhật ký. Thêm 07/12 theo rà soát báo cáo | Hưng | đã viết |
 | 28 | `28_sp_tim_bien_the.sql` | `sp_TimBienThe` — Q1 (T28) | Khanh | đã viết |
 | 29 | `29_fn_tinh_tong_thanh_toan.sql` | `fn_TinhTongThanhToan` (T29) | Bằng | đã viết |
 | 30 | `30_sp_thong_ke_ban.sql` | `sp_ThongKeBanTheoSanPham` — Q2 (T30) | Bằng | đã viết |
@@ -56,6 +57,8 @@ Mỗi miền dữ liệu mẫu một file (38 → 39 → 40, đúng thứ tự k
 > Chạy lại 01/12/2026 (Khanh, SQL Server 2022 Docker trên Windows, từ DB rỗng, đủ file 11 → 40 và 5 file `90_`): mọi file chạy hết, 50 + 50 + 18 + 65 + 42 = 225/225 ca PASS; cả 22 bảng có ít nhất 5 dòng.
 >
 > Chạy lại 02/12/2026 (Đại, SQL Server 2022 Docker trên Mac, sau khi sửa review T04–T08): 55 + 50 + 18 + 75 + 42 = 240/240 ca PASS. Hai cặp phiên 91/92 và 93/94 đạt ở lần chạy 01/12; lần sửa này không đụng tới phần chúng kiểm.
+>
+> Chạy lại 07/12/2026 (Hưng, SQL Server 2022 Docker trên Windows, sau khi sửa theo rà soát báo cáo: thêm file 26, đơn mẫu 9 ở `CHO_THANH_TOAN`, kiểm tra tham số Q2): 55 + 50 + 28 + 75 + 47 = 255/255 ca PASS; `95_demo.sql` chạy hết trên DB vừa dựng; hai cặp phiên 91/92 và 93/94 chạy song song trên DB vừa dựng đều PASS (B chờ 16 giây rồi bị từ chối 50119, KH1 còn 73 điểm; hủy và đặt cùng biến thể không deadlock).
 
 ## Cài đặt và chạy
 

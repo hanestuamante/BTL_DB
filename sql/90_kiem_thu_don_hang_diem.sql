@@ -133,7 +133,7 @@ GO
    ===================================================================== */
 EXEC #KyVongLoi 'C1', N'Dùng điểm vượt trần c=30% (H=120.000 ⇒ tối đa 360 điểm)', 50120,
      N'EXEC dbo.sp_TaoDonHang 1, 1, 2, 1, N''[{"MaSanPham":5,"MaBienTheNoiBo":"DEN-1M","SoLuong":1}]'', NULL, 500;',
-     N'30.00%';                                    -- thông báo có ký tự % phải hiện đủ
+     N'(30% của 120.000đ';                         -- ký tự % phải hiện đủ; số theo định dạng vi-VN
 EXEC #KyVongLoi 'C2', N'Dùng nhiều điểm hơn điểm khả dụng (KH6 có 5 điểm)', 50119,
      N'EXEC dbo.sp_TaoDonHang 6, 5, 2, 1, N''[{"MaSanPham":5,"MaBienTheNoiBo":"DEN-1M","SoLuong":1}]'', NULL, 10;';
 EXEC #KyVongLoi 'C3', N'Voucher chưa đạt giá trị đơn tối thiểu (GIAM50K cần 300.000)', 50117,

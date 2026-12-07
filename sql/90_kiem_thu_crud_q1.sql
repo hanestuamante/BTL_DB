@@ -196,7 +196,7 @@ SET @ChiTiet = CONCAT(N'Số cặp sai thứ tự: ', @ThucTe);
 EXEC #Ghi 'Q14', N'Sắp xếp giá giảm dần (tham số chữ thường)', @Dat, @ChiTiet;
 
 TRUNCATE TABLE #Q1;
-INSERT #Q1 EXEC dbo.sp_TimBienThe @SapXep = 'TON_KHO';
+INSERT #Q1 EXEC dbo.sp_TimBienThe @SapXep = 'TON_KHO_GIAM';
 SELECT @ThucTe = COUNT(*) FROM #Q1 a JOIN #Q1 b ON b.STT = a.STT + 1 WHERE b.TonKhoRieng > a.TonKhoRieng;
 SET @Dat = IIF(@ThucTe = 0 AND EXISTS (SELECT 1 FROM #Q1), 1, 0);
 SET @ChiTiet = CONCAT(N'Số cặp sai thứ tự: ', @ThucTe);

@@ -1,7 +1,10 @@
 ﻿/* =====================================================================
    90_kiem_thu_dan_xuat_nghiep_vu.sql — T37 (Khưu Huỳnh Gia Hưng)
    Kiểm thử trigger thuộc tính dẫn xuất T25 (SAN_PHAM.TongSoLuongDaBan) và trigger nghiệp vụ
-   T24 của Đại (trg_DanhGia_KiemTraQuyen), với thao tác một dòng và nhiều dòng.
+   T24 của Đại (trg_DanhGia_KiemTraQuyen), với thao tác một dòng và nhiều dòng; kiểm thử khóa
+   dữ liệu chốt của đơn (26_khoa_du_lieu_don_hang.sql, nhóm ca KC).
+   Từ 07/12/2026 chi tiết đơn không sửa, xóa được (50260). Các ca DX6–DX8 vẫn kiểm T25 với UPDATE,
+   DELETE chi tiết đơn bằng cách tạm tắt trigger chặn trong giao dịch; ROLLBACK bật lại trigger.
 
    Bất biến của T25: với mọi sản phẩm p,
      TongSoLuongDaBan(p) = Σ SoLuongMua của các dòng chi tiết thuộc p nằm trong đơn DA_GIAO.
@@ -126,15 +129,18 @@ EXEC dbo.sp_CapNhatTrangThaiDon 7, ''DA_HUY'', ''KhachHang'';
 EXEC #KiemDaBan ''1:4;5:1'';
 ROLLBACK;';
 EXEC #KyVongOK 'DX6', N'Sửa số lượng dòng (1,1) từ 2 thành 5', N'BEGIN TRAN;
+DISABLE TRIGGER dbo.trg_ChiTietDonHang_KhongSuaXoa ON dbo.CHI_TIET_DON_HANG;
 UPDATE dbo.CHI_TIET_DON_HANG SET SoLuongMua = 5 WHERE MaDonHang = 1 AND SoThuTuDong = 1;
 EXEC #KiemDaBan ''1:7'';
 ROLLBACK;';
 EXEC #KyVongOK 'DX7', N'Đổi sản phẩm của dòng (1,1) từ SP1 sang SP5', N'BEGIN TRAN;
+DISABLE TRIGGER dbo.trg_ChiTietDonHang_KhongSuaXoa ON dbo.CHI_TIET_DON_HANG;
 UPDATE dbo.CHI_TIET_DON_HANG SET MaSanPham = 5, MaBienTheNoiBo = ''DEN-1M'', MauSacChot = N''Đen'', KichCoChot = N''1m''
 WHERE MaDonHang = 1 AND SoThuTuDong = 1;
 EXEC #KiemDaBan ''1:2;5:3'';
 ROLLBACK;';
 EXEC #KyVongOK 'DX8', N'Xóa dòng (3,2) của đơn đã giao', N'BEGIN TRAN;
+DISABLE TRIGGER dbo.trg_ChiTietDonHang_KhongSuaXoa ON dbo.CHI_TIET_DON_HANG;
 DELETE dbo.DANH_GIA WHERE MaDonHang = 3 AND SoThuTuDong = 2;
 DELETE dbo.CHI_TIET_DON_HANG WHERE MaDonHang = 3 AND SoThuTuDong = 2;
 EXEC #KiemDaBan ''1:2'';
@@ -182,6 +188,48 @@ DECLARE @TruocDo INT = (SELECT SUM(SoLuotBamHuuIch) FROM dbo.DANH_GIA), @SoDanhG
 UPDATE dbo.DANH_GIA SET SoLuotBamHuuIch = SoLuotBamHuuIch + 1;
 IF @SoDanhGia <> 6 OR (SELECT SUM(SoLuotBamHuuIch) FROM dbo.DANH_GIA) <> @TruocDo + 6
     THROW 50399, N''Không sửa đúng 6 đánh giá.'', 1;
+ROLLBACK;';
+EXEC #KyVongOK 'NV6', N'Đánh giá cùng giây với mốc giao (2026-02-08 16:00:00) được chấp nhận', N'BEGIN TRAN;
+INSERT dbo.CHI_TIET_DON_HANG (MaDonHang, SoThuTuDong, SoLuongMua, DonGiaLucDat, MauSacChot, KichCoChot, MaSanPham, MaBienTheNoiBo) VALUES
+ (1, 2, 1, 590000, N''Xanh navy'', N''L'', 4, ''XANH-L'');
+INSERT dbo.DANH_GIA (SoSao, ThoiGianDanhGia, MaDonHang, SoThuTuDong) VALUES (5, ''2026-02-08 16:00:00'', 1, 2);
+ROLLBACK;';
+EXEC #KyVongLoi 'NV7', N'Đánh giá sớm hơn mốc giao 1 giây bị chặn', 50161, N'BEGIN TRAN;
+INSERT dbo.CHI_TIET_DON_HANG (MaDonHang, SoThuTuDong, SoLuongMua, DonGiaLucDat, MauSacChot, KichCoChot, MaSanPham, MaBienTheNoiBo) VALUES
+ (1, 2, 1, 590000, N''Xanh navy'', N''L'', 4, ''XANH-L'');
+INSERT dbo.DANH_GIA (SoSao, ThoiGianDanhGia, MaDonHang, SoThuTuDong) VALUES (5, ''2026-02-08 15:59:59'', 1, 2);
+ROLLBACK;';
+GO
+
+/* =====================================================================
+   KC. KHÓA DỮ LIỆU CHỐT CỦA ĐƠN (26_khoa_du_lieu_don_hang.sql)
+   Trước khi có file 26: sửa đơn giá chi tiết đơn 3 làm điểm khách 3 thành −115,
+   sửa DiemSuDung đơn 7 làm điểm khách 6 thành −5000, thêm được mốc giao thứ hai cho đơn 1.
+   ===================================================================== */
+EXEC #KyVongLoi 'KC1', N'Sửa đơn giá chi tiết đơn 3 đã giao', 50260, N'BEGIN TRAN;
+UPDATE dbo.CHI_TIET_DON_HANG SET DonGiaLucDat = 1000 WHERE MaDonHang = 3;
+ROLLBACK;';
+EXEC #KyVongLoi 'KC2', N'Xóa chi tiết đơn 7 chưa giao, chưa có đánh giá', 50260, N'BEGIN TRAN;
+DELETE dbo.CHI_TIET_DON_HANG WHERE MaDonHang = 7;
+ROLLBACK;';
+EXEC #KyVongLoi 'KC3', N'Sửa tiền giảm voucher đã áp dụng cho đơn 4', 50261, N'BEGIN TRAN;
+UPDATE dbo.AP_DUNG_KHUYEN_MAI SET TienGiamChot = 10000 WHERE MaDonHang = 4;
+ROLLBACK;';
+EXEC #KyVongLoi 'KC4', N'Xóa voucher đã áp dụng cho đơn 4', 50261, N'BEGIN TRAN;
+DELETE dbo.AP_DUNG_KHUYEN_MAI WHERE MaDonHang = 4;
+ROLLBACK;';
+EXEC #KyVongLoi 'KC5', N'Sửa điểm sử dụng của đơn 7 thành 5000', 50262, N'BEGIN TRAN;
+UPDATE dbo.DON_HANG SET DiemSuDung = 5000 WHERE MaDonHang = 7;
+ROLLBACK;';
+EXEC #KyVongLoi 'KC6', N'Chuyển đơn 7 sang khách 2 (cùng địa chỉ hợp lệ của khách 2)', 50262, N'BEGIN TRAN;
+UPDATE dbo.DON_HANG SET MaKhachHang = 2, MaDiaChi = 2 WHERE MaDonHang = 7;
+ROLLBACK;';
+EXEC #KyVongOK 'KC7', N'Chuyển trạng thái đơn 7 qua thủ tục vẫn được (chỉ đổi TrangThaiDon)', N'BEGIN TRAN;
+EXEC dbo.sp_CapNhatTrangThaiDon 7, ''CHO_LAY_HANG'', ''NhanVien'', ''NV02'';
+ROLLBACK;';
+EXEC #KyVongLoi 'KC8', N'Thêm mốc DA_GIAO thứ hai cho đơn 1', 2601, N'BEGIN TRAN;
+INSERT dbo.NHAT_KY_XU_LY_DON (ThoiDiem, ThaoTac, TrangThaiTruoc, TrangThaiSau, MaDonHang, NguonThaoTac, MaNhanVien)
+VALUES (''2026-11-30 10:00'', N''Ghi tay'', ''DANG_GIAO'', ''DA_GIAO'', 1, ''NhanVien'', ''NV03'');
 ROLLBACK;';
 GO
 
