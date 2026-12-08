@@ -8,7 +8,7 @@
         <mxCell id="title" value="EERD BTL2 — HỆ THỐNG THƯƠNG MẠI ĐIỆN TỬ B2C" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=36;fontColor=#111827;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="80" y="30" width="4700" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="credit" value="L04 · Nhóm 07 · Khưu Huỳnh Gia Hưng (hungkhuu404) · 01/12/2026" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=24;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
+        <mxCell id="credit" value="L04 · Nhóm 07 · 07/12/2026" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=24;fontColor=#111827;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="80" y="95" width="4700" height="45" as="geometry" />
         </mxCell>
         <mxCell id="NGUOI_DUNG" value="NGUOI_DUNG" style="html=0;whiteSpace=wrap;shape=rect;rounded=0;fillColor=#f1f5f9;strokeColor=#334155;strokeWidth=1.6;fontFamily=Arial;fontSize=23;fontColor=#111827;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1" kind="entity">
@@ -290,7 +290,7 @@
         <mxCell id="attr_SAN_PHAM_MoTaChiTiet" value="" style="edgeStyle=none;html=0;rounded=0;endArrow=none;endFill=1;startArrow=none;strokeColor=#475569;strokeWidth=1.8;fontFamily=Arial;fontSize=15;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=0.8219705882352936;exitY=1.0;exitPerimeter=0;entryX=0.2492941176470577;entryY=0.06740740740740926;entryPerimeter=0;" edge="1" parent="1" source="SAN_PHAM" target="SAN_PHAM_MoTaChiTiet">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="SAN_PHAM_HINH_ANH_SAN_PHAM" value="Hình ảnh minh họa" style="html=0;whiteSpace=wrap;shape=ellipse;rounded=0;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.6;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;align=center;verticalAlign=middle;double=1;" vertex="1" parent="1" kind="attribute" multivalued="1">
+        <mxCell id="SAN_PHAM_HINH_ANH_SAN_PHAM" value="DuongDanHinhAnh" style="html=0;whiteSpace=wrap;shape=ellipse;rounded=0;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.6;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;align=center;verticalAlign=middle;double=1;" vertex="1" parent="1" kind="attribute" multivalued="1">
           <mxGeometry x="4302.5" y="953" width="255" height="54" as="geometry" />
         </mxCell>
         <mxCell id="SAN_PHAM_HINH_ANH_SAN_PHAM_inner" value="" vertex="1" parent="SAN_PHAM_HINH_ANH_SAN_PHAM" style="shape=ellipse;fillColor=none;strokeColor=#334155;strokeWidth=1.6;connectable=0;">
@@ -503,7 +503,7 @@
         <mxCell id="attr_DANH_GIA_SoLuotBamHuuIch" value="" style="edgeStyle=none;html=0;rounded=0;endArrow=none;endFill=1;startArrow=none;strokeColor=#475569;strokeWidth=1.8;fontFamily=Arial;fontSize=15;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=0.583205882352941;exitY=1.0;exitPerimeter=0;entryX=0.4259215686274497;entryY=0.005555555555558924;entryPerimeter=0;" edge="1" parent="1" source="DANH_GIA" target="DANH_GIA_SoLuotBamHuuIch">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="DANH_GIA_TEP_DANH_GIA" value="Hình ảnh / video" style="html=0;whiteSpace=wrap;shape=ellipse;rounded=0;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.6;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;align=center;verticalAlign=middle;double=1;" vertex="1" parent="1" kind="attribute" multivalued="1">
+        <mxCell id="DANH_GIA_TEP_DANH_GIA" value="TepDanhGia" style="html=0;whiteSpace=wrap;shape=ellipse;rounded=0;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.6;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;align=center;verticalAlign=middle;double=1;" vertex="1" parent="1" kind="attribute" multivalued="1">
           <mxGeometry x="4502.5" y="1913" width="255" height="54" as="geometry" />
         </mxCell>
         <mxCell id="DANH_GIA_TEP_DANH_GIA_inner" value="" vertex="1" parent="DANH_GIA_TEP_DANH_GIA" style="shape=ellipse;fillColor=none;strokeColor=#334155;strokeWidth=1.6;connectable=0;">
@@ -1133,7 +1133,7 @@
         <mxCell id="diem-danh_b_card" value="N" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="495.0" y="3189.0" width="70" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="chot-cs-don" value="Chốt&#10;chính sách" style="html=0;whiteSpace=wrap;shape=rhombus;rounded=0;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.6;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1" kind="relationship">
+        <mxCell id="chot-cs-don" value="Đơn chốt&#10;chính sách" style="html=0;whiteSpace=wrap;shape=rhombus;rounded=0;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.6;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1" kind="relationship">
           <mxGeometry x="1775" y="2858" width="170" height="104" as="geometry" />
         </mxCell>
         <mxCell id="chot-cs-don_lefta" value="" style="edgeStyle=none;html=0;rounded=0;endArrow=none;endFill=1;startArrow=none;strokeColor=#475569;strokeWidth=1.8;fontFamily=Arial;fontSize=15;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=0.5656176470588233;exitY=0.9835000000000008;exitPerimeter=0;entryX=0.5176470588235295;entryY=0.0;entryPerimeter=0;" edge="1" parent="1" source="DON_HANG" target="chot-cs-don">
@@ -1164,7 +1164,7 @@
         <mxCell id="chot-cs-don_b_card" value="1" style="html=0;whiteSpace=wrap;shape=text;rounded=0;fillColor=none;strokeColor=none;strokeWidth=1.6;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="1805.0" y="2979.0" width="70" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="chot-cs-diem-danh" value="Chốt&#10;chính sách" style="html=0;whiteSpace=wrap;shape=rhombus;rounded=0;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.6;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1" kind="relationship">
+        <mxCell id="chot-cs-diem-danh" value="Thưởng theo&#10;chính sách" style="html=0;whiteSpace=wrap;shape=rhombus;rounded=0;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.6;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1" kind="relationship">
           <mxGeometry x="935" y="3398" width="170" height="104" as="geometry" />
         </mxCell>
         <mxCell id="chot-cs-diem-danh_lefta" value="" style="edgeStyle=none;html=0;rounded=0;endArrow=none;endFill=1;startArrow=none;strokeColor=#475569;strokeWidth=1.8;fontFamily=Arial;fontSize=15;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.4625;exitPerimeter=0;entryX=0.0;entryY=0.47115384615384615;entryPerimeter=0;" edge="1" parent="1" source="DIEM_DANH_DANG_NHAP" target="chot-cs-diem-danh">

@@ -19,13 +19,17 @@ GO
 /* ---------------------------------------------------------------------
    T24 — trg_DanhGia_KiemTraQuyen
    Ràng buộc (RB1): chỉ được đánh giá một dòng CHI_TIET_DON_HANG khi đơn chứa dòng đó
-   đang ở DA_GIAO, và ThoiGianDanhGia phải SAU thời điểm nhật ký ghi nhận đơn
+   đang ở DA_GIAO, và ThoiGianDanhGia KHÔNG được TRƯỚC thời điểm nhật ký ghi nhận đơn
    chuyển sang DA_GIAO; không được ghi thời gian đánh giá ở tương lai.
+   Thời điểm lưu DATETIME2(0) (tới giây): đánh giá cùng giây với mốc giao không phân biệt được
+   trước/sau nên được chấp nhận (khách bấm "Đã nhận hàng" rồi đánh giá ngay).
    Các thao tác DML có thể vi phạm:
      - INSERT DANH_GIA                         → trigger này
      - UPDATE DANH_GIA (MaDonHang, SoThuTuDong, ThoiGianDanhGia) → trigger này
      - UPDATE DON_HANG.TrangThaiDon rời DA_GIAO → chặn bởi trg_DonHang_KiemTra
      - UPDATE/DELETE NHAT_KY_XU_LY_DON (đổi/xóa mốc giao) → chặn bởi trg_NhatKy_ChiThem
+     - INSERT NHAT_KY_XU_LY_DON thêm mốc DA_GIAO thứ hai → chặn bởi chỉ mục UX_NHAT_KY_MotMocGiao (file 26)
+     - UPDATE/DELETE CHI_TIET_DON_HANG (dòng đã đánh giá) → khóa ngoại từ DANH_GIA và trigger 50260 (file 26)
    --------------------------------------------------------------------- */
 CREATE OR ALTER TRIGGER dbo.trg_DanhGia_KiemTraQuyen
 ON dbo.DANH_GIA
@@ -52,20 +56,21 @@ BEGIN
         THROW 50160, @Loi, 1;
     END;
 
-    -- (2) Thời gian đánh giá phải sau mốc giao hàng trong nhật ký
+    -- (2) Thời gian đánh giá không được trước mốc giao hàng trong nhật ký
+    --     (mỗi đơn chỉ có một dòng DA_GIAO: chỉ mục UX_NHAT_KY_MotMocGiao ở file 26)
     SELECT TOP (1) @Loi =
         CASE WHEN g.ThoiDiemGiao IS NULL
              THEN CONCAT(N'Không thể đánh giá đơn ', i.MaDonHang,
                          N': không tìm thấy nhật ký ghi nhận đơn chuyển sang DA_GIAO.')
              ELSE CONCAT(N'Thời gian đánh giá (', CONVERT(VARCHAR(19), i.ThoiGianDanhGia, 120),
-                         N') phải sau thời điểm giao hàng thành công của đơn ', i.MaDonHang,
+                         N') không được trước thời điểm giao hàng thành công của đơn ', i.MaDonHang,
                          N' (', CONVERT(VARCHAR(19), g.ThoiDiemGiao, 120), N').')
         END
     FROM inserted i
     OUTER APPLY (SELECT MAX(nk.ThoiDiem) AS ThoiDiemGiao
                  FROM dbo.NHAT_KY_XU_LY_DON nk
                  WHERE nk.MaDonHang = i.MaDonHang AND nk.TrangThaiSau = 'DA_GIAO') g
-    WHERE g.ThoiDiemGiao IS NULL OR i.ThoiGianDanhGia <= g.ThoiDiemGiao;
+    WHERE g.ThoiDiemGiao IS NULL OR i.ThoiGianDanhGia < g.ThoiDiemGiao;
     IF @Loi IS NOT NULL
     BEGIN
         SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
@@ -90,8 +95,8 @@ GO
    RB5: tổng tiền hàng của đơn >= GiaTriDonToiThieu của voucher
    RB8: NgayDatHang của đơn nằm trong [NgayBatDau, NgayKetThuc] của voucher
    RB6: TienGiamChot <= GiaTriGiamGia; Σ TienGiamChot của đơn <= tổng tiền hàng
-   DML vi phạm: INSERT/UPDATE AP_DUNG_KHUYEN_MAI. (Sửa/xóa CHI_TIET_DON_HANG sau khi đặt
-   không được ứng dụng cho phép — mọi thay đổi đơn đi qua sp_TaoDonHang/sp_CapNhatTrangThaiDon.)
+   DML vi phạm: INSERT/UPDATE AP_DUNG_KHUYEN_MAI. Sửa/xóa CHI_TIET_DON_HANG, AP_DUNG_KHUYEN_MAI
+   sau khi đặt bị chặn bởi trigger ở 26_khoa_du_lieu_don_hang.sql (50260, 50261).
    --------------------------------------------------------------------- */
 CREATE OR ALTER TRIGGER dbo.trg_ApDungKhuyenMai_KiemTra
 ON dbo.AP_DUNG_KHUYEN_MAI
@@ -118,8 +123,8 @@ BEGIN
     END;
 
     -- RB6a: tiền giảm từng voucher không vượt giá trị voucher
-    SELECT TOP (1) @Loi = CONCAT(N'Đơn ', i.MaDonHang, N': tiền giảm ', FORMAT(i.TienGiamChot, 'N0'),
-                                 N'đ vượt giá trị tối đa ', FORMAT(km.GiaTriGiamGia, 'N0'),
+    SELECT TOP (1) @Loi = CONCAT(N'Đơn ', i.MaDonHang, N': tiền giảm ', FORMAT(i.TienGiamChot, 'N0', 'vi-VN'),
+                                 N'đ vượt giá trị tối đa ', FORMAT(km.GiaTriGiamGia, 'N0', 'vi-VN'),
                                  N'đ của voucher "', i.MaVoucher, N'".')
     FROM inserted i
     JOIN dbo.KHUYEN_MAI km ON km.MaVoucher = i.MaVoucher
@@ -131,8 +136,8 @@ BEGIN
     END;
 
     -- RB6b: tổng tiền giảm của đơn không vượt tổng tiền hàng
-    SELECT TOP (1) @Loi = CONCAT(N'Đơn ', x.MaDonHang, N': tổng tiền giảm voucher ', FORMAT(v.TongGiam, 'N0'),
-                                 N'đ vượt tổng tiền hàng ', FORMAT(h.TongTienHang, 'N0'), N'đ.')
+    SELECT TOP (1) @Loi = CONCAT(N'Đơn ', x.MaDonHang, N': tổng tiền giảm voucher ', FORMAT(v.TongGiam, 'N0', 'vi-VN'),
+                                 N'đ vượt tổng tiền hàng ', FORMAT(h.TongTienHang, 'N0', 'vi-VN'), N'đ.')
     FROM (SELECT DISTINCT MaDonHang FROM inserted) x
     CROSS APPLY (SELECT SUM(a.TienGiamChot) AS TongGiam
                  FROM dbo.AP_DUNG_KHUYEN_MAI a WHERE a.MaDonHang = x.MaDonHang) v

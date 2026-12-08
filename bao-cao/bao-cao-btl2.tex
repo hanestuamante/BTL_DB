@@ -27,13 +27,15 @@
 \graphicspath{ {figures/} }
 \usepackage{titlesec}
 \usepackage{tikz}
+\usepackage{textcomp}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 \titleformat{\section}[block]
   {\centering\normalfont\fontsize{14pt}{16.8pt}\bfseries\MakeUppercase}{\thesection}{0.5em}{}
 \titleformat{\subsection}[hang]{\normalfont\normalsize\bfseries}{\thesubsection}{0.5em}{}
 \titleformat{\subsubsection}[hang]{\normalfont\normalsize\bfseries\itshape}{\thesubsubsection}{0.5em}{}
 
-\captionsetup[table]{position=top, labelfont=bf, textfont=it, font=small, skip=5pt}
+\captionsetup[table]{position=top, labelfont=bf, textfont=it, font=small, skip=6pt}
 \captionsetup[figure]{position=bottom, labelfont=bf, textfont=it, font=small, skip=5pt}
 \captionsetup[lstlisting]{labelfont=bf, textfont=it, font=small}
 \hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue, pdftitle={BTL2 - He CSDL - Nhom 07}}
@@ -58,22 +60,27 @@
 \definecolor{codegreen}{rgb}{0,0.5,0}
 \lstdefinestyle{sql}{
   language=SQL, backgroundcolor=\color{codebg},
-  basicstyle=\ttfamily\footnotesize, keywordstyle=\color{blue}\bfseries,
+  basicstyle=\ttfamily\fontsize{9}{11}\selectfont, keywordstyle=\color{blue}\bfseries,
   commentstyle=\color{codegreen}\itshape, stringstyle=\color{red!60!black},
   numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt,
-  breaklines=true, frame=single, showstringspaces=false, tabsize=2,
+  breaklines=true, breakatwhitespace=true, frame=single, showstringspaces=false, tabsize=2,
   morekeywords={PROCEDURE,TRIGGER,FUNCTION,RETURNS,RETURN,DECLARE,CURSOR,FETCH,
     OPEN,CLOSE,DEALLOCATE,BEGIN,END,IF,ELSE,WHILE,THROW,EXEC,NVARCHAR,
     AFTER,OUTPUT,TRY,CATCH,TRANSACTION,COMMIT,ROLLBACK,WITH,OUTER,APPLY,MERGE}
 }
-\lstset{style=sql, columns=fullflexible, keepspaces=true}
+\lstset{style=sql, columns=fullflexible, keepspaces=true, upquote=true, extendedchars=true,
+  literate={×}{{$\times$}}1{à}{{\`a}}1{á}{{\'a}}1{ã}{{\~a}}1{é}{{\'e}}1{ê}{{\^e}}1{ì}{{\`\i}}1{í}{{\'\i}}1{ò}{{\`o}}1{ó}{{\'o}}1{ô}{{\^o}}1{ù}{{\`u}}1{ú}{{\'u}}1{ý}{{\'y}}1{ă}{{\u a}}1{Đ}{{\DJ}}1{đ}{{\dj}}1{ĩ}{{\~\i}}1{ơ}{{\ohorn}}1{ư}{{\uhorn}}1{ạ}{{\d a}}1{ả}{{\h a}}1{ấ}{{\'\acircumflex}}1{ầ}{{\`\acircumflex}}1{ẩ}{{\h\acircumflex}}1{ẫ}{{\~\acircumflex}}1{ậ}{{\d\acircumflex}}1{ắ}{{\'\abreve}}1{ằ}{{\`\abreve}}1{ặ}{{\d\abreve}}1{ế}{{\'\ecircumflex}}1{ể}{{\h\ecircumflex}}1{ệ}{{\d\ecircumflex}}1{ỉ}{{\h i}}1{ị}{{\d i}}1{ọ}{{\d o}}1{ỏ}{{\h o}}1{ố}{{\'\ocircumflex}}1{ồ}{{\`\ocircumflex}}1{ổ}{{\h\ocircumflex}}1{ỗ}{{\~\ocircumflex}}1{ộ}{{\d\ocircumflex}}1{ớ}{{\'\ohorn}}1{ờ}{{\`\ohorn}}1{ở}{{\h\ohorn}}1{ợ}{{\d\ohorn}}1{ụ}{{\d u}}1{ủ}{{\h u}}1{ừ}{{\`\uhorn}}1{ữ}{{\~\uhorn}}1{ự}{{\d\uhorn}}1{–}{{\textendash{}}}1{→}{{$\to$}}1}
 \renewcommand{\lstlistingname}{Đoạn mã}
+% Đoạn mã không bị tách qua hai trang: đặt cả khối trong một minipage
+\lstnewenvironment{khoima}[1][]
+  {\endgraf\medskip\noindent\minipage{\linewidth}\lstset{#1}}
+  {\endminipage\endgraf\medskip}
 
-% Tên bảng / cột / thủ tục: in nguyên văn, không cần thoát dấu gạch dưới
-% (ngắt dòng được sau dấu gạch dưới để tên dài không tràn lề)
+% Tên bảng / cột / thủ tục và đoạn mã ngắn trong dòng chữ: in nguyên văn, không cần thoát dấu
+% gạch dưới; giữ khoảng trắng và dấu nháy thẳng; ngắt dòng được sau "_", "(", "," và khoảng trắng.
 \usepackage{url}
-\DeclareUrlCommand\ma{\urlstyle{tt}}
-\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\(\do\,}\makeatother
+\DeclareUrlCommand\ma{\urlstyle{tt}\def\UrlSpecials{\do\ {\ }\do\'{\mbox{\textquotesingle}}}}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\(\do\,\do\ }\makeatother
 \DeclareRobustCommand{\mt}[1]{\texttt{\detokenize{#1}}}  % dùng trong tiêu đề mục
 
 % Khung giữ chỗ cho ảnh chụp chưa có
@@ -124,6 +131,7 @@
 \centerline{\bf Thành phố Hồ Chí Minh, tháng 12 năm 2026}
 \vspace{1cm}
 \end{titlepage}
+\pagenumbering{roman}
 
 % =============================================================================
 % LỜI CẢM ƠN
@@ -134,7 +142,7 @@
     \textbf{LỜI CẢM ƠN}
 \end{center}
 
-\textit{Nhóm xin gửi lời cảm ơn chân thành và sự tri ân sâu sắc đến thầy Dương Huỳnh Anh Đức, giảng viên Khoa Khoa học Máy tính, Trường Đại học Bách khoa - Đại học Quốc gia Thành phố Hồ Chí Minh, đã tận tình hướng dẫn, góp ý cho thiết kế ở Bài tập lớn 1 và tạo điều kiện để nhóm hoàn thành Bài tập lớn 2 môn Hệ cơ sở dữ liệu.}
+\textit{Nhóm xin gửi lời cảm ơn chân thành và sự tri ân sâu sắc đến thầy Dương Huỳnh Anh Đức, giảng viên Khoa Khoa học và Kỹ thuật Máy tính, Trường Đại học Bách khoa - Đại học Quốc gia Thành phố Hồ Chí Minh, đã tận tình hướng dẫn, góp ý cho thiết kế ở Bài tập lớn 1 và tạo điều kiện để nhóm hoàn thành Bài tập lớn 2 môn Hệ cơ sở dữ liệu.}
 
 \textit{Trong quá trình thực hiện đề tài, do hạn chế về kiến thức và kinh nghiệm thực tiễn, báo cáo chắc chắn không thể tránh khỏi những sai sót. Nhóm rất mong nhận được sự thông cảm và những ý kiến đóng góp quý báu từ giảng viên để nhóm có thể rút kinh nghiệm và hoàn thiện hơn.}
 
@@ -158,15 +166,17 @@
 % CHƯƠNG 1
 % =============================================================================
 \newpage
+\pagenumbering{arabic}
 \section{TẠO BẢNG VÀ DỮ LIỆU MẪU}
 
 \subsection{Hệ quản trị và môi trường}
 Nhóm hiện thực cơ sở dữ liệu trên \textbf{Microsoft SQL Server 2022} (tối thiểu 2019, mức tương thích $\geq$ 130), chạy trong Docker để mọi máy trong nhóm có cùng phiên bản và cấu hình. Cơ sở dữ liệu \ma{BTL2} được tạo với collation \ma{SQL_Latin1_General_CP1_CI_AS}: so sánh chuỗi không phân biệt hoa thường nhưng phân biệt dấu tiếng Việt. Mọi thời điểm được lưu theo giờ Việt Nam qua hàm \ma{fn_ThoiDiemVN()}.
 
-Mã nguồn chia thành các tệp đánh số theo thứ tự chạy (Phụ lục A). Nhóm chạy toàn bộ từ cơ sở dữ liệu rỗng sau mỗi thay đổi; lần chạy gần nhất (01/12/2026) thực hiện 235 ca kiểm thử tự động, tất cả đạt.
+Mã nguồn chia thành các tệp đánh số theo thứ tự chạy (Phụ lục A). Nhóm chạy toàn bộ từ cơ sở dữ liệu rỗng sau mỗi thay đổi; lần chạy gần nhất (07/12/2026) thực hiện 255 ca kiểm thử tự động, tất cả đạt (Phụ lục B).
+Mã nguồn và hướng dẫn chạy: \url{https://github.com/hanestuamante/BTL_DB}.
 
 \subsection{Lược đồ cơ sở dữ liệu và điều chỉnh so với BTL1}
-Hình \ref{fig:eerd} là EERD sau điều chỉnh, Hình \ref{fig:luocdo} là lược đồ quan hệ 22 bảng với 26 khóa ngoại được ánh xạ từ EERD. Các điều chỉnh dưới đây thực hiện theo góp ý của giảng viên cho BTL1 và được đồng bộ ở cả EERD, lược đồ, câu lệnh tạo bảng, dữ liệu mẫu, thủ tục và giao diện.
+Hình \ref{fig:eerd} là EERD sau điều chỉnh, Hình \ref{fig:luocdo} là lược đồ quan hệ 22 bảng với 26 khóa ngoại được ánh xạ từ EERD. Các điều chỉnh dưới đây thực hiện theo góp ý của giảng viên cho BTL1 và được đồng bộ ở cả EERD, lược đồ, câu lệnh tạo bảng, dữ liệu mẫu, thủ tục và giao diện. Hai hình có độ phân giải cao, phóng to tệp PDF để xem chi tiết; tệp gốc (draw.io, SVG) nằm trong thư mục \ma{docs/hinh/} của mã nguồn.
 
 \begin{figure}[H]
 \centering
@@ -181,42 +191,68 @@ Hình \ref{fig:eerd} là EERD sau điều chỉnh, Hình \ref{fig:luocdo} là l�
 \end{figure}
 
 \subsubsection{Biến thể sản phẩm là thực thể yếu}
-Ở BTL1, \ma{BIEN_THE_SAN_PHAM} là thực thể thường với khóa đơn \ma{MaBienThe}. Trên thực tế người bán đặt mã biến thể theo màu và cỡ (ví dụ \ma{DEN-M}), nên mã chỉ có nghĩa bên trong một sản phẩm, và biến thể không tồn tại nếu không có sản phẩm. Vì vậy biến thể được chuyển thành \textbf{thực thể yếu} của \ma{SAN_PHAM}: khóa riêng phần là \ma{MaBienTheNoiBo}, liên kết ``Có biến thể'' là liên kết định danh, khóa chính là cặp (\ma{MaSanPham}, \ma{MaBienTheNoiBo}). Hai bảng tham chiếu biến thể là \ma{GIO_HANG} và \ma{CHI_TIET_DON_HANG} dùng khóa ngoại ghép, nhờ đó CSDL tự chặn cặp không khớp như sản phẩm 2 đi với mã \ma{DEN-M} của sản phẩm 1.
+Ở BTL1, \ma{BIEN_THE_SAN_PHAM} là thực thể thường với khóa đơn \ma{MaBienThe}. Trên thực tế người bán đặt mã biến thể theo màu và cỡ (ví dụ \ma{DEN-M}), nên mã chỉ có nghĩa bên trong một sản phẩm, và biến thể không tồn tại nếu không có sản phẩm. Vì vậy biến thể được chuyển thành \textbf{thực thể yếu} của \ma{SAN_PHAM}: khóa riêng phần là \ma{MaBienTheNoiBo}, liên kết ``Có biến thể'' là liên kết định danh, khóa chính là cặp (\ma{MaSanPham}, \ma{MaBienTheNoiBo}). Hai bảng tham chiếu biến thể là \ma{GIO_HANG} và \ma{CHI_TIET_DON_HANG} dùng khóa ngoại ghép, nhờ đó CSDL tự chặn cặp không khớp như sản phẩm 2 đi với mã \ma{DEN-M} của sản phẩm 1. Khóa ngoại từ biến thể tới \ma{SAN_PHAM} cố ý \textbf{không} dùng \ma{ON DELETE CASCADE}: biến thể đã được đơn hàng tham chiếu, nếu xóa sản phẩm kéo theo xóa biến thể thì mất lịch sử đơn và đánh giá; vì vậy sản phẩm còn biến thể thì không xóa được.
 
-\subsubsection{Điểm tích lũy là thuộc tính dẫn xuất}
+\subsubsection{Điểm tích lũy là thuộc tính dẫn xuất}\label{sec:diem}
 Cột \ma{KHACH_HANG.DiemTichLuy} bị bỏ. Điểm khả dụng được tính lại từ lịch sử:
 \[
 \text{DiemKhaDung}(k) = \sum_{\text{đơn đã giao}} E \;+\; \sum_{\text{lần điểm danh}} L \;-\; \sum_{\text{đơn chưa hủy}} U
 \]
-Bổ sung hai bảng \ma{CHINH_SACH_DIEM} (các phiên bản chính sách với tham số $r$, $v$, $c$, $L$) và \ma{DIEM_DANH_DANG_NHAP} (khóa chính (\ma{MaKhachHang}, \ma{NgayTinhThuongVN}), mỗi khách thưởng tối đa một lần mỗi ngày). Cột mơ hồ \ma{TyLeQuyDoiDiemChot} của \ma{DON_HANG} được thay bằng khóa ngoại \ma{MaChinhSachDiemChot}: chính sách được chốt lúc đặt, đổi chính sách về sau không làm thay đổi đơn cũ.
+Bổ sung hai bảng \ma{CHINH_SACH_DIEM} (các phiên bản chính sách với tham số $r$, $v$, $c$, $L$) và \ma{DIEM_DANH_DANG_NHAP}. \ma{DIEM_DANH_DANG_NHAP} là \textbf{thực thể yếu} của \ma{KHACH_HANG} (khung đôi trên EERD): khóa chính (\ma{MaKhachHang}, \ma{NgayTinhThuongVN}), mỗi khách thưởng tối đa một lần mỗi ngày. Cột mơ hồ \ma{TyLeQuyDoiDiemChot} của \ma{DON_HANG} được thay bằng khóa ngoại \ma{MaChinhSachDiemChot}: chính sách được chốt lúc đặt, đổi chính sách về sau không làm thay đổi đơn cũ.
 
 \begin{table}[H]
 \centering\small
 \renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{|c|X|c|}
+\caption{Tham số chính sách điểm (con số là đề xuất của nhóm để minh họa)}\label{tab:thamso}
+\begin{tabularx}{\textwidth}{|c|l|Y|}
 \hline
-\textbf{Ký hiệu} & \textbf{Ý nghĩa} & \textbf{Giá trị minh họa} \\ \hline
-$r$ & Tỷ lệ tiền hàng thực trả được quy thành điểm & 1\% \\ \hline
-$v$ & Giá trị tiền của một điểm & 100đ/điểm \\ \hline
-$c$ & Tỷ lệ tối đa của tiền hàng sau voucher được trả bằng điểm & 30\% \\ \hline
-$L$ & Điểm thưởng cho lần đăng nhập đầu tiên trong ngày & 5 điểm \\ \hline
+\textbf{Ký hiệu} & \textbf{Cột trong \ma{CHINH_SACH_DIEM}} & \textbf{Ý nghĩa} \\ \hline
+$r$ & \ma{TyLeTichDiem} & Tỷ lệ tiền hàng thực trả được quy thành điểm \\ \hline
+$v$ & \ma{GiaTriMotDiem} & Giá trị tiền của một điểm \\ \hline
+$c$ & \ma{TyLeGiamToiDa} & Tỷ lệ tối đa của tiền hàng sau voucher được trả bằng điểm \\ \hline
+$L$ & \ma{DiemThuongDangNhap} & Điểm thưởng cho lần đăng nhập đầu tiên trong ngày \\ \hline
 \end{tabularx}
-\caption{Tham số chính sách điểm (con số là đề xuất của nhóm để minh họa)}
 \end{table}
 
-Với $H$ là tổng tiền hàng, $V$ là tổng giảm của voucher, $U$ là số điểm dùng, $F$ là phí vận chuyển: tiền hàng thực trả $A = H - V - U\cdot v$, tổng thanh toán $T = A + F$, điểm nhận khi giao $E = \lfloor A\cdot r / v \rfloor$, và $0 \leq U \leq \min(\text{DiemKhaDung}, \lfloor c\,(H-V)/v \rfloor)$. Ví dụ đơn mẫu số 4: $H$ = 500.000đ, $V$ = 50.000đ, $U$ = 1.000 điểm, $F$ = 20.000đ cho $T$ = 370.000đ và $E$ = 35 điểm.
+Tên cột \ma{TyLeGiamToiDa} (tham số $c$) là tỷ lệ tối đa được \textbf{trả bằng điểm}, không liên quan đến mức giảm của voucher; nhóm giữ tên này cho thống nhất giữa EERD, lược đồ, mã nguồn và ứng dụng. Dữ liệu mẫu có 5 phiên bản chính sách liên tiếp (Bảng \ref{tab:chinhsach}); mỗi đơn và mỗi lần điểm danh chốt phiên bản hiệu lực tại thời điểm đó.
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Năm phiên bản chính sách điểm trong dữ liệu mẫu}\label{tab:chinhsach}
+\begin{tabular}{|c|>{\raggedright\arraybackslash}p{4.2cm}|c|c|c|c|>{\raggedright\arraybackslash}p{3.6cm}|}
+\hline
+\textbf{Mã} & \textbf{Tên, hiệu lực} & $r$ & $v$ & $c$ & $L$ & \textbf{Được chốt bởi} \\ \hline
+1 & Khai trương, 01/01--07/01/2025 & 1\% & 100đ & 30\% & 500 & 4 lần điểm danh của khách 1 \\ \hline
+2 & Chuẩn nửa đầu 2025 & 1\% & 100đ & 30\% & 5 & chưa có \\ \hline
+3 & Tích điểm x2 nửa cuối 2025 & 2\% & 100đ & 30\% & 5 & chưa có \\ \hline
+4 & Chuẩn nửa đầu 2026 & 1\% & 100đ & 25\% & 10 & đơn 1--3; 3 lần điểm danh của khách 4 \\ \hline
+5 & Hiện hành, từ 01/07/2026 & 1\% & 100đ & 30\% & 5 & đơn 4--9; 3 lần điểm danh của khách 2, 3 \\ \hline
+\end{tabular}
+\end{table}
+
+Với $H$ là tổng tiền hàng, $V$ là tổng giảm của voucher, $U$ là số điểm dùng, $F$ là phí vận chuyển: tiền hàng thực trả $A = H - V - U\cdot v$, tổng thanh toán $T = A + F$, điểm nhận khi giao $E = \lfloor A\cdot r / v \rfloor$, và $0 \leq U \leq \min(\text{DiemKhaDung}, \lfloor c\,(H-V)/v \rfloor)$. Ví dụ đơn mẫu số 4 (chính sách 5): $H$ = 500.000đ, $V$ = 50.000đ, $U$ = 1.000 điểm, $F$ = 20.000đ cho $T$ = 370.000đ và $E$ = 35 điểm.
+
+Điểm của khách 1 được tính lại như sau: đơn 1 (chính sách 4) cho $E$ = 38, đơn 4 cho $E$ = 35, bốn lần điểm danh trong tuần khai trương (chính sách 1, $L$ = 500) cho 2.000 điểm, trừ 1.000 điểm đã dùng ở đơn 4: $38 + 35 + 2.000 - 1.000 = 1.073$ điểm. Khi đặt đơn 4, khách 1 có $38 + 2.000 = 2.038$ điểm nên dùng 1.000 điểm là hợp lệ (trần $\lfloor 0{,}3 \cdot 450.000 / 100 \rfloor = 1.350$ điểm).
+
+Điểm không lưu kèm giá trị tiền: khi tiêu, mỗi điểm được tính theo $v$ của chính sách chốt trên đơn mới. Cả 5 phiên bản đều giữ $v$ = 100đ; nếu sau này đổi $v$ thì giá trị của toàn bộ điểm cũ đổi theo. Nhóm chấp nhận điều này và ghi ở mục \ref{sec:hanche}.
 
 \subsubsection{Chuyên biệt hóa người dùng (total, overlapping)}
 Giữ ánh xạ ba bảng: \ma{NGUOI_DUNG} là lớp cha; \ma{KHACH_HANG}, \ma{NHAN_VIEN} dùng \ma{MaNguoiDung} làm khóa chính đồng thời là khóa ngoại. \textit{Overlapping} không cần thêm gì vì cùng một mã có thể nằm ở cả hai bảng con. \textit{Total} không bảo đảm được bằng khóa, nên nhóm dùng: thủ tục \ma{sp_TaoNguoiDung} tạo người dùng và ít nhất một vai trò trong cùng giao dịch; trigger chặn chèn thẳng vào \ma{NGUOI_DUNG} (lỗi 50223); trigger chặn xóa vai trò cuối cùng (50224) và chặn chuyển vai trò sang người khác (50226).
 
+Để trigger trên \ma{NGUOI_DUNG} phân biệt được lần chèn do thủ tục và lần chèn thẳng, \ma{sp_TaoNguoiDung} mở giao dịch rồi đặt một \textbf{cờ phiên} bằng \ma{sp_set_session_context}, giá trị là mã giao dịch hiện tại (\ma{CURRENT_TRANSACTION_ID()}); trigger chỉ cho chèn khi cờ bằng đúng mã giao dịch đang chạy, và thủ tục xóa cờ cả khi thành công lẫn khi lỗi. Xóa hẳn một người dùng thì các dòng \ma{KHACH_HANG}, \ma{NHAN_VIEN}, \ma{SDT_LIEN_LAC} bị xóa theo (\ma{ON DELETE CASCADE} ở cả hai lớp con); trigger 50224 chỉ chặn khi người dùng \textbf{còn tồn tại} mà mất vai trò cuối, nên xóa hẳn người dùng chưa có giao dịch vẫn được, còn khách đã có giỏ hàng hoặc đơn hàng thì khóa ngoại từ \ma{GIO_HANG}, \ma{DON_HANG} chặn.
+
+Trên EERD, \ma{MaNhanVien} của \ma{NHAN_VIEN} được gạch chân vì là \textbf{khóa dự tuyển} (mã nhân viên do công ty cấp, \ma{UNIQUE}); khóa chính của bảng \ma{NHAN_VIEN} là \ma{MaNguoiDung} kế thừa từ lớp cha.
+
 \subsubsection{Ràng buộc NULL}
-Mọi cột được khai báo rõ \ma{NULL} hoặc \ma{NOT NULL} kèm lý do (Phụ lục C). Khóa chính, các thành phần khóa ngoại ghép, thông tin định danh đơn hàng và chính sách chốt đều \ma{NOT NULL}; số lượng mua \ma{INT NOT NULL CHECK (> 0)}, tồn kho \ma{NOT NULL CHECK (>= 0)}; \ma{MaDanhMucCha} được NULL cho danh mục gốc; ảnh, lời nhắn, ghi chú được NULL.
+Mọi cột được khai báo rõ \ma{NULL} hoặc \ma{NOT NULL} kèm lý do (Phụ lục C). Khóa chính, các thành phần khóa ngoại ghép, thông tin định danh đơn hàng và chính sách chốt đều \ma{NOT NULL}; số lượng mua \ma{INT NOT NULL CHECK (> 0)}, tồn kho \ma{NOT NULL CHECK (>= 0)}; \ma{MaDanhMucCha} được NULL cho danh mục gốc; ảnh, lời nhắn, ghi chú được NULL. Các cột số điện thoại khai báo \ma{VARCHAR(15)} nhưng \ma{CHECK} đúng 10 chữ số bắt đầu bằng 0 theo định dạng hiện tại; độ dài cột để dành cho định dạng quốc tế nếu mở rộng, khi đó chỉ cần sửa \ma{CHECK}. Hai cột \ma{DIA_CHI.LaDiaChiLayHang}, \ma{LaDiaChiTraHang} giữ từ BTL1 (theo khảo sát sổ địa chỉ của sàn): đánh dấu địa chỉ người giao hàng đến lấy hàng đổi trả và địa chỉ nhận hàng hoàn; BTL2 chưa hiện thực nghiệp vụ đổi trả nên hai cột chỉ được lưu, mặc định 0.
 
 \subsubsection{Thuộc tính dẫn xuất được lưu và các thay đổi khác}
 \begin{table}[H]
 \centering\small
 \renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|X|X|}
+\caption{Các thay đổi lược đồ so với BTL1}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|Y|Y|}
 \hline
 \textbf{Nội dung} & \textbf{BTL1} & \textbf{BTL2} \\ \hline
 Số bảng & 20 bảng & 22 bảng (thêm \ma{CHINH_SACH_DIEM}, \ma{DIEM_DANH_DANG_NHAP}) \\ \hline
@@ -224,23 +260,23 @@ Số bảng & 20 bảng & 22 bảng (thêm \ma{CHINH_SACH_DIEM}, \ma{DIEM_DANH_D
 \ma{NHAT_KY_XU_LY_DON} & \ma{MaNhanVien} bắt buộc & thêm \ma{NguonThaoTac}; \ma{MaNhanVien} được NULL khi khách hoặc hệ thống thao tác \\ \hline
 \ma{PHUONG_THUC_THANH_TOAN} & -- & thêm \ma{LaThanhToanKhiNhan} để xác định trạng thái đầu của đơn \\ \hline
 \ma{DANH_MUC} & -- & thêm \ma{UNIQUE (MaDanhMucCha, TenDanhMuc)} \\ \hline
-Số thành viên & ghi sai & 4 thành viên \\ \hline
+\ma{NHAT_KY_XU_LY_DON} & -- & chỉ mục lọc duy nhất \ma{UX_NHAT_KY_MotMocGiao}: mỗi đơn có tối đa một dòng chuyển sang \ma{DA_GIAO} (mục \ref{sec:rb1}) \\ \hline
 \end{tabularx}
-\caption{Các thay đổi lược đồ so với BTL1}
 \end{table}
 
 \subsubsection{Các ràng buộc ngữ nghĩa được viết lại}
 \begin{itemize}[leftmargin=*]
-  \item \textbf{RB11 (điểm sử dụng):} \ma{DiemSuDung} của đơn không vượt điểm khả dụng của khách tại thời điểm đặt và không vượt $\lfloor c\,(H-V)/v \rfloor$ theo chính sách chốt của đơn. Điểm của đơn bị hủy tự động không còn bị trừ, không có thao tác cộng hoàn nên không thể hoàn hai lần.
-  \item \textbf{RB15 (chuyển trạng thái):} giữ thứ tự trạng thái của BTL1, nhưng bước \textit{Đang giao $\rightarrow$ Đã giao} do \textbf{nhân viên} (giao thành công) \textbf{hoặc chính khách hàng} (bấm ``Đã nhận hàng'') thực hiện; bước \textit{Chờ thanh toán $\rightarrow$ Chờ xác nhận} do hệ thống thực hiện; các bước còn lại do nhân viên. Mọi lần chuyển, kể cả do khách hoặc hệ thống, đều ghi nhật ký với \ma{NguonThaoTac} tương ứng.
+  \item \textbf{RB11 (điểm sử dụng):} \ma{DiemSuDung} của đơn không vượt điểm khả dụng của khách tại thời điểm đặt và không vượt $\lfloor c\,(H-V)/v \rfloor$ theo chính sách chốt của đơn. Khi đơn bị hủy, điểm đã dùng tự động không còn bị trừ (công thức chỉ trừ $U$ của đơn chưa hủy); không có thao tác cộng hoàn nên không thể hoàn hai lần.
+  \item \textbf{RB15 (chuyển trạng thái):} giữ thứ tự trạng thái của BTL1, nhưng bước \textit{Đang giao $\rightarrow$ Đã giao} do \textbf{nhân viên} (giao thành công) \textbf{hoặc chính khách hàng} (bấm ``Đã nhận hàng'') thực hiện; bước \textit{Chờ thanh toán $\rightarrow$ Chờ xác nhận} do hệ thống thực hiện; các bước còn lại do nhân viên. \textbf{Hủy đơn} (sang \ma{DA_HUY}) chỉ được khi đơn đang ở Chờ thanh toán, Chờ xác nhận hoặc Chờ lấy hàng, do khách hàng, nhân viên hoặc hệ thống thực hiện; từ Đang giao trở đi không hủy được. Đã giao và Đã hủy là trạng thái cuối. Mọi lần chuyển, kể cả do khách hoặc hệ thống, đều ghi nhật ký với \ma{NguonThaoTac} tương ứng.
   \item \textbf{RB17 (tổng thanh toán không âm):} $G = U\cdot v \leq c\,(H-V) \leq H - V$ nên $A \geq 0$ và $T = A + F \geq 0$.
+  \item \textbf{Nhiều voucher trên một đơn:} liên kết đơn hàng -- voucher là N--M; một đơn được áp nhiều voucher \textbf{khác nhau}, mỗi voucher tối đa một lần (khóa chính (\ma{MaDonHang}, \ma{MaVoucher}), lỗi 50109), mỗi voucher phải đạt giá trị tối thiểu và còn hiệu lực (RB5, RB8), tổng tiền giảm không vượt tiền hàng (RB6).
 \end{itemize}
 
 \subsection{Câu lệnh tạo bảng}
-Bảng \ref{tab:bang} tóm tắt 22 bảng và ràng buộc khai báo ngay trong câu lệnh tạo bảng. Theo yêu cầu của đề, ràng buộc nào kiểm tra được bằng khóa, \ma{CHECK}, \ma{UNIQUE}, \ma{DEFAULT} thì khai báo trong bảng, không dùng trigger. Toàn bộ CSDL có 22 khóa chính, 26 khóa ngoại, 11 ràng buộc \ma{UNIQUE}, 43 ràng buộc \ma{CHECK}, 12 giá trị \ma{DEFAULT} và 1 chỉ mục lọc.
+Bảng \ref{tab:bang} tóm tắt 22 bảng và ràng buộc khai báo ngay trong câu lệnh tạo bảng. Theo yêu cầu của đề, ràng buộc nào kiểm tra được bằng khóa, \ma{CHECK}, \ma{UNIQUE}, \ma{DEFAULT} thì khai báo trong bảng, không dùng trigger. Toàn bộ CSDL có 22 khóa chính, 26 khóa ngoại, 11 ràng buộc \ma{UNIQUE}, 44 ràng buộc \ma{CHECK}, 12 giá trị \ma{DEFAULT} và 2 chỉ mục lọc duy nhất (\ma{UX_DIA_CHI_MotMacDinh}, \ma{UX_NHAT_KY_MotMocGiao}); các con số này đếm trực tiếp từ \ma{sys.key_constraints}, \ma{sys.check_constraints}, \ma{sys.default_constraints} và \ma{sys.indexes}.
 
 {\small\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{|c|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{8.2cm}|}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{8.15cm}|}
 \caption{Danh sách bảng và ràng buộc khai báo khi tạo bảng}\label{tab:bang}\\
 \hline
 \textbf{STT} & \textbf{Bảng} & \textbf{Ràng buộc chính} \\ \hline
@@ -265,61 +301,74 @@ Bảng \ref{tab:bang} tóm tắt 22 bảng và ràng buộc khai báo ngay trong
 15 & \ma{DIEM_DANH_DANG_NHAP} & PK (khách, ngày); FK $\rightarrow$ khách, chính sách; CHECK ngày khớp thời điểm \\ \hline
 16 & \ma{KHUYEN_MAI} & PK; CHECK giảm $>$ 0, ngày kết thúc $>$ ngày bắt đầu \\ \hline
 17 & \ma{DON_HANG} & 5 FK, trong đó FK ghép (MaDiaChi, MaKhachHang); CHECK trạng thái, ngày giao, điểm, phí, số điện thoại \\ \hline
-18 & \ma{CHI_TIET_DON_HANG} & PK ghép (thực thể yếu); FK ghép $\rightarrow$ biến thể; CHECK số lượng $>$ 0 \\ \hline
+18 & \ma{CHI_TIET_DON_HANG} & PK ghép (thực thể yếu); FK ghép $\rightarrow$ biến thể; UNIQUE (đơn, sản phẩm, mã biến thể): mỗi biến thể một dòng trong một đơn; CHECK số lượng $>$ 0 \\ \hline
 19 & \ma{AP_DUNG_KHUYEN_MAI} & PK ghép; CHECK tiền giảm $>$ 0 \\ \hline
 20 & \ma{DANH_GIA} & FK ghép $\rightarrow$ dòng chi tiết + UNIQUE; CHECK số sao 1--5 \\ \hline
 21 & \ma{TEP_DANH_GIA} & PK ghép; FK $\rightarrow$ DANH\_GIA (CASCADE); CHECK loại tệp \\ \hline
-22 & \ma{NHAT_KY_XU_LY_DON} & FK $\rightarrow$ đơn, nhân viên; CHECK trạng thái, nguồn thao tác \\ \hline
+22 & \ma{NHAT_KY_XU_LY_DON} & FK $\rightarrow$ đơn, nhân viên; CHECK trạng thái, nguồn thao tác; CHECK nguồn \ma{NhanVien} thì có \ma{MaNhanVien}, nguồn khác thì \ma{MaNhanVien} NULL; chỉ mục lọc một mốc giao mỗi đơn \\ \hline
 \end{longtable}}
 
-\begin{lstlisting}[caption={Bảng thực thể yếu BIEN\_THE\_SAN\_PHAM (12\_ddl\_san\_pham.sql)}]
+\begin{khoima}[caption={Bảng thực thể yếu BIEN\_THE\_SAN\_PHAM (12\_ddl\_san\_pham.sql)}]
 CREATE TABLE dbo.BIEN_THE_SAN_PHAM (
     MaSanPham        INT            NOT NULL,
     MaBienTheNoiBo   VARCHAR(20)    NOT NULL,
     MauSac           NVARCHAR(50)   NOT NULL,
     KichCo           NVARCHAR(20)   NOT NULL,
-    TonKhoRieng      INT            NOT NULL CONSTRAINT DF_BIEN_THE_TonKho DEFAULT (0),
+    TonKhoRieng      INT            NOT NULL
+                     CONSTRAINT DF_BIEN_THE_TonKho DEFAULT (0),
     GiaBanRieng      DECIMAL(14,2)  NOT NULL,
     CONSTRAINT PK_BIEN_THE_SAN_PHAM PRIMARY KEY (MaSanPham, MaBienTheNoiBo),
-    CONSTRAINT FK_BIEN_THE_SAN_PHAM FOREIGN KEY (MaSanPham) REFERENCES dbo.SAN_PHAM (MaSanPham),
+    CONSTRAINT FK_BIEN_THE_SAN_PHAM FOREIGN KEY (MaSanPham)
+        REFERENCES dbo.SAN_PHAM (MaSanPham),
+    -- collation CI_AS: 'đen' trùng 'Đen', 'Den' khác 'Đen'
     CONSTRAINT UQ_BIEN_THE_PhanLoai UNIQUE (MaSanPham, MauSac, KichCo),
-    CONSTRAINT CK_BIEN_THE_TonKho CHECK (TonKhoRieng >= 0),                 -- RB3
+    CONSTRAINT CK_BIEN_THE_TonKho CHECK (TonKhoRieng >= 0),      -- RB3
     CONSTRAINT CK_BIEN_THE_Gia CHECK (GiaBanRieng > 0),
+    -- cùng quy tắc với lỗi 50004 của sp_ThemBienThe: chỉ A–Z, 0–9, '-'
     CONSTRAINT CK_BIEN_THE_MaDinhDang CHECK (MaBienTheNoiBo <> ''
         AND MaBienTheNoiBo COLLATE Latin1_General_BIN NOT LIKE '%[^A-Z0-9-]%')
 );
-\end{lstlisting}
+\end{khoima}
 
-\begin{lstlisting}[caption={Bảng DON\_HANG với khóa ngoại ghép bảo đảm RB14 (13\_ddl\_don\_hang\_diem.sql, trích)}]
+Giá trị mặc định của \ma{DON_HANG.NgayDatHang} là giờ Việt Nam (UTC+7), cùng biểu thức với hàm \ma{fn_ThoiDiemVN()}; DDL viết thẳng biểu thức vì hàm được tạo ở tệp \ma{20_...}, sau tệp tạo bảng.
+
+\begin{khoima}[caption={Bảng DON\_HANG với khóa ngoại ghép bảo đảm RB14 (trích)}]
 CREATE TABLE dbo.DON_HANG (
     MaDonHang            INT           IDENTITY(1,1) NOT NULL,
-    NgayDatHang          DATETIME2(0)  NOT NULL DEFAULT (...gio Viet Nam...),
+    NgayDatHang          DATETIME2(0)  NOT NULL
+        CONSTRAINT DF_DON_HANG_NgayDat
+        DEFAULT (CAST(DATEADD(HOUR, 7, SYSUTCDATETIME()) AS DATETIME2(0))),
     TrangThaiDon         VARCHAR(20)   NOT NULL,
     NgayGiaoDuKien       DATE          NOT NULL,
-    DiemSuDung           INT           NOT NULL DEFAULT (0),
+    DiemSuDung           INT           NOT NULL
+        CONSTRAINT DF_DON_HANG_DiemSuDung DEFAULT (0),
     ...
     MaKhachHang          INT           NOT NULL,
     MaDiaChi             INT           NOT NULL,
     MaChinhSachDiemChot  INT           NOT NULL,
     CONSTRAINT PK_DON_HANG PRIMARY KEY (MaDonHang),
-    -- RB14: dia chi giao phai thuoc chinh khach dat don
+    -- RB14: địa chỉ giao phải thuộc chính khách đặt đơn
+    --       → FK ghép tới UNIQUE (MaDiaChi, MaKhachHang)
     CONSTRAINT FK_DON_HANG_DIA_CHI FOREIGN KEY (MaDiaChi, MaKhachHang)
         REFERENCES dbo.DIA_CHI (MaDiaChi, MaKhachHang),
     CONSTRAINT FK_DON_HANG_CHINH_SACH FOREIGN KEY (MaChinhSachDiemChot)
         REFERENCES dbo.CHINH_SACH_DIEM (MaChinhSach),
-    CONSTRAINT CK_DON_HANG_TrangThai CHECK (TrangThaiDon IN ('CHO_THANH_TOAN',
-        'CHO_XAC_NHAN','CHO_LAY_HANG','DANG_GIAO','DA_GIAO','DA_HUY')),
-    CONSTRAINT CK_DON_HANG_NgayGiao CHECK (NgayGiaoDuKien >= CAST(NgayDatHang AS DATE)), -- RB2
+    CONSTRAINT CK_DON_HANG_TrangThai CHECK (TrangThaiDon IN
+        ('CHO_THANH_TOAN','CHO_XAC_NHAN','CHO_LAY_HANG',
+         'DANG_GIAO','DA_GIAO','DA_HUY')),
+    CONSTRAINT CK_DON_HANG_NgayGiao
+        CHECK (NgayGiaoDuKien >= CAST(NgayDatHang AS DATE)),      -- RB2
     CONSTRAINT CK_DON_HANG_DiemSuDung CHECK (DiemSuDung >= 0),
-    CONSTRAINT CK_DON_HANG_Sdt CHECK (SdtNguoiNhan LIKE '0[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
+    CONSTRAINT CK_DON_HANG_Sdt CHECK (SdtNguoiNhan
+        LIKE '0[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
 );
-\end{lstlisting}
+\end{khoima}
 
 \subsection{Hiện thực các ràng buộc ngữ nghĩa của BTL1}
-Bảng \ref{tab:rb} cho biết cách hiện thực 17 ràng buộc ngữ nghĩa của BTL1 cùng các ràng buộc bổ sung. Trigger chỉ được dùng khi điều kiện nằm ở bảng khác hoặc phụ thuộc thời điểm thao tác.
+Bảng \ref{tab:rb} cho biết cách hiện thực 17 ràng buộc ngữ nghĩa của BTL1 cùng các ràng buộc bổ sung. Trigger chỉ được dùng khi điều kiện không viết được bằng khóa, \ma{CHECK}, \ma{UNIQUE} hay \ma{DEFAULT}: điều kiện liên quan nhiều dòng (ví dụ cây danh mục không có vòng lặp), liên quan bảng khác, phụ thuộc thời điểm thao tác, hoặc cần chặn sửa dữ liệu lịch sử, dữ liệu đã chốt và thuộc tính dẫn xuất.
 
 {\small\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{|c|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}p{7.2cm}|}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{5.3cm}|>{\raggedright\arraybackslash}p{6.6cm}|}
 \caption{Cách hiện thực các ràng buộc ngữ nghĩa}\label{tab:rb}\\
 \hline
 \textbf{RB} & \textbf{Ràng buộc} & \textbf{Hiện thực bằng} \\ \hline
@@ -327,35 +376,41 @@ Bảng \ref{tab:rb} cho biết cách hiện thực 17 ràng buộc ngữ nghĩa 
 \hline
 \textbf{RB} & \textbf{Ràng buộc} & \textbf{Hiện thực bằng} \\ \hline
 \endhead
-1 & Chỉ đánh giá dòng của đơn đã giao, sau mốc giao & Trigger \ma{trg_DanhGia_KiemTraQuyen} (mục 2.2.1), cùng \ma{trg_DonHang_KiemTra}, \ma{trg_NhatKy_ChiThem} \\ \hline
+1 & Chỉ đánh giá dòng của đơn đã giao, không trước mốc giao & Trigger \ma{trg_DanhGia_KiemTraQuyen} (mục \ref{sec:rb1}), cùng \ma{trg_DonHang_KiemTra}, \ma{trg_NhatKy_ChiThem}, chỉ mục \ma{UX_NHAT_KY_MotMocGiao} \\ \hline
 2 & Ngày giao dự kiến $\geq$ ngày đặt & CHECK \ma{CK_DON_HANG_NgayGiao} \\ \hline
-3 & Số lượng mua $\leq$ tồn kho; trừ khi đặt, cộng khi hủy & \ma{sp_TaoDonHang}, \ma{sp_CapNhatTrangThaiDon}; CHECK tồn kho $\geq$ 0 \\ \hline
-4 & Khách hàng đủ 13 tuổi & \ma{sp_TaoNguoiDung}, trigger trên \ma{KHACH_HANG} và \ma{NGUOI_DUNG} \\ \hline
-5 & Đơn đạt giá trị tối thiểu của voucher & \ma{fn_KiemTraVoucher} + \ma{trg_ApDungKhuyenMai_KiemTra} \\ \hline
-6 & Tiền giảm $\leq$ giá trị voucher; tổng giảm $\leq$ tiền hàng & CHECK tiền giảm $>$ 0 + \ma{trg_ApDungKhuyenMai_KiemTra} \\ \hline
+3 & Số lượng mua $\leq$ tồn kho; trừ khi đặt, cộng khi hủy & \ma{sp_TaoDonHang}, \ma{sp_CapNhatTrangThaiDon}; CHECK tồn kho $\geq$ 0; \ma{trg_ChiTietDonHang_KhongSuaXoa} chặn sửa số lượng sau khi đặt \\ \hline
+4 & Khách hàng đủ 13 tuổi & \ma{sp_TaoNguoiDung}, trigger trên \ma{KHACH_HANG} và \ma{NGUOI_DUNG}; khách không có ngày sinh cũng bị chặn (50220) \\ \hline
+5 & Đơn đạt giá trị tối thiểu của voucher & \ma{fn_KiemTraVoucher} + \ma{trg_ApDungKhuyenMai_KiemTra}; chi tiết đơn và voucher đã áp không sửa được (50260, 50261) \\ \hline
+6 & Tiền giảm $\leq$ giá trị voucher; tổng giảm $\leq$ tiền hàng & CHECK tiền giảm $>$ 0 + \ma{trg_ApDungKhuyenMai_KiemTra}; như RB5, không sửa được sau khi đặt \\ \hline
 7 & Ngày kết thúc voucher sau ngày bắt đầu & CHECK trong \ma{KHUYEN_MAI} \\ \hline
 8 & Voucher còn hiệu lực khi áp dụng & \ma{fn_KiemTraVoucher} + trigger \\ \hline
 9 & Danh mục không có vòng lặp & CHECK không tự trỏ + \ma{trg_DanhMuc_KhongVongLap} \\ \hline
 10 & Lương $>$ 0, ngày vào làm hợp lệ & CHECK trong \ma{NHAN_VIEN} \\ \hline
-11 & Điểm sử dụng hợp lệ (viết lại) & \ma{sp_TaoDonHang} (khóa dòng khách), \ma{vw_DiemKhaDung}, \ma{fn_TinhDiemKhaDung} \\ \hline
+11 & Điểm sử dụng hợp lệ (viết lại) & \ma{sp_TaoDonHang} (khóa dòng khách), \ma{vw_DiemKhaDung}, \ma{fn_TinhDiemKhaDung}; \ma{trg_DonHang_KhongSuaDuLieuChot} chặn sửa điểm, khách, chính sách của đơn (50262) \\ \hline
 12 & Số sao từ 1 đến 5 & CHECK \ma{CK_DANH_GIA_SoSao} \\ \hline
 13 & Tối đa một địa chỉ mặc định & Chỉ mục lọc \ma{UX_DIA_CHI_MotMacDinh} \\ \hline
 14 & Địa chỉ giao thuộc khách đặt & Khóa ngoại ghép (\ma{MaDiaChi}, \ma{MaKhachHang}) \\ \hline
 15 & Chuyển trạng thái đơn hợp lệ (viết lại) & \ma{sp_CapNhatTrangThaiDon}, CHECK trạng thái, \ma{trg_DonHang_KiemTra} \\ \hline
 16 & Nhân viên không xử lý đơn của chính mình & \ma{sp_CapNhatTrangThaiDon} + \ma{trg_NhatKy_KiemTraNhanVien} \\ \hline
-17 & Tổng thanh toán $\geq$ 0 (viết lại) & \ma{sp_TaoDonHang} giới hạn $G \leq c\,(H-V)$ \\ \hline
+17 & Tổng thanh toán $\geq$ 0 (viết lại) & \ma{sp_TaoDonHang} giới hạn $G \leq c\,(H-V)$; $H$, $V$, $U$ không sửa được sau khi đặt (50260--50262) \\ \hline
 bổ sung & Mỗi người dùng thuộc ít nhất một lớp con & \ma{sp_TaoNguoiDung} + 3 trigger (mục 1.2.3) \\ \hline
 bổ sung & Thưởng đăng nhập tối đa một lần mỗi ngày & PK (\ma{MaKhachHang}, \ma{NgayTinhThuongVN}) \\ \hline
 bổ sung & Chính sách điểm không chồng lấn, không sửa khi đã chốt & \ma{trg_ChinhSachDiem_KiemTra} \\ \hline
-bổ sung & \ma{TongSoLuongDaBan} đúng định nghĩa & 3 trigger ở \ma{25_trigger_dan_xuat.sql} (mục 2.2.2) \\ \hline
+bổ sung & \ma{TongSoLuongDaBan} đúng định nghĩa & 3 trigger ở \ma{25_trigger_dan_xuat.sql} (mục \ref{sec:danxuat}) \\ \hline
+bổ sung & Dữ liệu chốt lúc đặt đơn không bị sửa về sau & 3 trigger ở \ma{26_khoa_du_lieu_don_hang.sql}: chặn sửa, xóa chi tiết đơn (50260) và voucher đã áp (50261); chặn sửa \ma{DiemSuDung}, \ma{MaKhachHang}, \ma{MaChinhSachDiemChot}, \ma{NgayDatHang} (50262) \\ \hline
 \end{longtable}}
 
+\textbf{Phạm vi bảo đảm.} RB3, RB11 và RB17 được kiểm \textbf{lúc tạo đơn} trong \ma{sp_TaoDonHang}, vì cần đọc tồn kho, điểm khả dụng và chính sách tại đúng thời điểm đó. Sau khi đơn được tạo, ba trigger ở \ma{26_khoa_du_lieu_don_hang.sql} chặn mọi thao tác sửa làm các ràng buộc này sai đi (trước khi có tệp này, nhóm đã chạy thử: sửa đơn giá chi tiết đơn 3 làm điểm của khách 3 thành $-115$, sửa \ma{DiemSuDung} của đơn 7 làm điểm của khách 6 thành $-5.000$). Riêng câu \ma{INSERT} thẳng vào \ma{DON_HANG} không bị chặn, vì dữ liệu mẫu cũng nạp bằng \ma{INSERT}; khi triển khai, tài khoản của ứng dụng chỉ được cấp quyền \ma{EXECUTE} trên các thủ tục, nên đơn mới luôn đi qua \ma{sp_TaoDonHang}. Các ràng buộc còn lại được bảo đảm với mọi câu lệnh DML.
+
+\textbf{Kiểm thử hai phiên đồng thời.} RB11 và RB3 phụ thuộc dữ liệu mà hai giao dịch có thể cùng đọc, nên ngoài kiểm thử tự động nhóm chạy hai cặp tệp ở hai phiên song song. Cặp \ma{91}/\ma{92}: hai phiên cùng đặt đơn dùng 1.000 điểm của khách 1 (đang có 1.073 điểm); phiên B phải chờ phiên A ở câu khóa \ma{KHACH_HANG} (\ma{UPDLOCK, HOLDLOCK}), khi A xác nhận thì B tính lại được 73 điểm và bị từ chối với lỗi 50119, khách 1 không bao giờ bị âm điểm. Cặp \ma{93}/\ma{94}: một phiên hủy đơn 8 trong lúc phiên khác đặt mua cùng biến thể; phiên đặt chờ rồi đặt được, không phiên nào bị lỗi deadlock 1205.
+
 \subsection{Dữ liệu mẫu}
-Dữ liệu mẫu chạy \textbf{sau} các trigger để chính nó cũng được trigger kiểm tra. Người dùng được tạo qua \ma{sp_TaoNguoiDung}. Dữ liệu có chủ đích phục vụ demo: có đơn ở mọi trạng thái (đã giao, đang giao, chờ xác nhận, chờ lấy hàng, đã hủy), có người vừa là khách vừa là nhân viên (người dùng 4 và \ma{NV01}), có biến thể hết hàng (\ma{(8, HONG-S)}), có biến thể nằm trong giỏ, và đơn số 4 khớp ví dụ tính tay ở mục 1.2.2.
+Dữ liệu mẫu chạy \textbf{sau} các trigger để chính nó cũng được trigger kiểm tra. Người dùng được tạo qua \ma{sp_TaoNguoiDung}. Dữ liệu có chủ đích phục vụ demo: có đơn ở đủ 6 trạng thái (đơn 1--4 đã giao, đơn 5 đang giao, đơn 6 đã hủy, đơn 7 chờ xác nhận, đơn 8 chờ lấy hàng, đơn 9 chờ thanh toán vì trả trước bằng mã QR, tức phương thức có \ma{LaThanhToanKhiNhan} = 0), có người vừa là khách vừa là nhân viên (người dùng 4 và \ma{NV01}), có biến thể hết hàng (8, \ma{HONG-S}), có biến thể nằm trong giỏ, và đơn số 4 khớp ví dụ tính tay ở mục \ref{sec:diem}.
 
 \begin{table}[H]
 \centering\small
 \renewcommand{\arraystretch}{1.1}
+\caption{Số dòng dữ liệu mẫu của 22 bảng (cơ sở dữ liệu sạch)}
 \begin{tabular}{|l|c||l|c|}
 \hline
 \textbf{Bảng} & \textbf{Số dòng} & \textbf{Bảng} & \textbf{Số dòng} \\ \hline
@@ -365,13 +420,12 @@ KHACH\_HANG & 5 & PHUONG\_THUC\_THANH\_TOAN & 5 \\ \hline
 NHAN\_VIEN & 5 & CHINH\_SACH\_DIEM & 5 \\ \hline
 DIA\_CHI & 6 & DIEM\_DANH\_DANG\_NHAP & 10 \\ \hline
 DANH\_MUC & 8 & KHUYEN\_MAI & 6 \\ \hline
-THUONG\_HIEU & 8 & DON\_HANG & 8 \\ \hline
-SAN\_PHAM & 12 & CHI\_TIET\_DON\_HANG & 11 \\ \hline
+THUONG\_HIEU & 8 & DON\_HANG & 9 \\ \hline
+SAN\_PHAM & 12 & CHI\_TIET\_DON\_HANG & 12 \\ \hline
 HINH\_ANH\_SAN\_PHAM & 12 & AP\_DUNG\_KHUYEN\_MAI & 6 \\ \hline
 BIEN\_THE\_SAN\_PHAM & 22 & DANH\_GIA & 6 \\ \hline
-NHAT\_KY\_XU\_LY\_DON & 27 & TEP\_DANH\_GIA & 6 \\ \hline
+NHAT\_KY\_XU\_LY\_DON & 28 & TEP\_DANH\_GIA & 6 \\ \hline
 \end{tabular}
-\caption{Số dòng dữ liệu mẫu của 22 bảng (cơ sở dữ liệu sạch)}
 \end{table}
 
 % =============================================================================
@@ -380,7 +434,7 @@ NHAT\_KY\_XU\_LY\_DON & 27 & TEP\_DANH\_GIA & 6 \\ \hline
 \newpage
 \section{TRIGGER, THỦ TỤC VÀ HÀM}
 
-Mọi lỗi nghiệp vụ được báo bằng \ma{THROW} với mã riêng và thông báo tiếng Việt cụ thể. Mỗi thành viên dùng một dải mã: Đại 50001--50199, Hưng 50200--50399, Bằng 50400--50599, Khanh 50600--50799. Kết quả minh họa trong chương này lấy từ lần chạy \ma{sql/95_demo.sql} trên cơ sở dữ liệu sạch; mọi đoạn có thay đổi dữ liệu trong tệp demo đều kết thúc bằng \ma{ROLLBACK} nên chạy lại cho cùng kết quả.
+Mọi lỗi nghiệp vụ trong thủ tục và trigger được báo bằng \ma{THROW} với mã riêng và thông báo tiếng Việt cụ thể (riêng hàm không dùng được \ma{THROW} nên trả về mã âm, xem mục \ref{sec:ham}). Các đoạn mã trong chương được chép từ mã nguồn, giữ nguyên chú thích và thông báo tiếng Việt; chỗ lược bớt ghi bằng dấu ``\ma{...}''. Mỗi thành viên dùng một dải mã: Đại 50001--50199, Hưng 50200--50399, Bằng 50400--50599, Khanh 50600--50799. Kết quả minh họa trong chương này lấy từ lần chạy \ma{sql/95_demo.sql} trên cơ sở dữ liệu sạch; mọi đoạn có thay đổi dữ liệu trong tệp demo đều kết thúc bằng \ma{ROLLBACK} nên chạy lại cho cùng kết quả.
 
 \subsection{Thủ tục thêm, sửa, xóa dữ liệu}
 Bảng được chọn: \textbf{\ma{BIEN_THE_SAN_PHAM}} (người viết: Võ Quốc Đại). Bảng này cũng là nguồn của thủ tục Q1 ở mục 2.3 và giao diện ở mục 3.2, 3.3. Vì biến thể là thực thể yếu, cả ba thủ tục đều nhận đủ cặp khóa (\ma{MaSanPham}, \ma{MaBienTheNoiBo}). Phần kiểm tra thuộc tính dùng chung được đặt trong thủ tục phụ \ma{sp_BienThe_KiemTraDuLieu}.
@@ -395,24 +449,30 @@ Kiểm tra lần lượt, mỗi lỗi một thông báo cụ thể:
   \item \textbf{quy tắc nghiệp vụ:} giá biến thể nằm trong 50\%--200\% giá niêm yết của sản phẩm (50011);
   \item không trùng khóa (50012) và không trùng phân loại màu -- cỡ trong cùng sản phẩm (50013).
 \end{itemize}
+Quy tắc 50\%--200\% được kiểm mỗi khi thêm hoặc sửa biến thể. Sửa \ma{SAN_PHAM.GiaNiemYet} về sau không kiểm lại các biến thể đã có (giá biến thể đã bán được chốt trong đơn); phạm vi này được ghi ở mục \ref{sec:hanche}.
 
-\begin{lstlisting}[caption={Kiểm tra giá theo giá niêm yết trong sp\_BienThe\_KiemTraDuLieu (trích)}]
+\begin{khoima}[caption={Kiểm tra giá theo giá niêm yết trong sp\_BienThe\_KiemTraDuLieu (trích)}]
 SELECT @GiaNiemYet = GiaNiemYet FROM dbo.SAN_PHAM WHERE MaSanPham = @MaSanPham;
 IF @GiaNiemYet IS NULL
 BEGIN
-    SET @Loi = CONCAT(N'San pham co ma ', @MaSanPham, N' khong ton tai.');
-    SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % la ky tu dinh dang
+    SET @Loi = CONCAT(N'Sản phẩm có mã ', @MaSanPham, N' không tồn tại.');
+    SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
     THROW 50002, @Loi, 1;
 END;
 ...
--- Gia bien the dao dong trong 50%-200% gia niem yet cua san pham
+-- Quy tắc nghiệp vụ: giá biến thể dao động trong 50%–200% giá niêm yết
 IF @GiaBanRieng < @GiaNiemYet * 0.5 OR @GiaBanRieng > @GiaNiemYet * 2
 BEGIN
-    SET @Loi = CONCAT(N'Gia ban bien the ', FORMAT(@GiaBanRieng, 'N0'), N'd phai nam trong khoang ', ...);
-    SET @Loi = REPLACE(@Loi, N'%', N'%%');
+    SET @Loi = CONCAT(N'Giá bán biến thể ', FORMAT(@GiaBanRieng, 'N0', 'vi-VN'),
+                      N'đ phải nằm trong khoảng ',
+                      FORMAT(@GiaNiemYet * 0.5, 'N0', 'vi-VN'), N'đ – ',
+                      FORMAT(@GiaNiemYet * 2, 'N0', 'vi-VN'),
+                      N'đ (50%–200% giá niêm yết ', FORMAT(@GiaNiemYet, 'N0', 'vi-VN'),
+                      N'đ của sản phẩm ', @MaSanPham, N').');
+    SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
     THROW 50011, @Loi, 1;
 END;
-\end{lstlisting}
+\end{khoima}
 
 \subsubsection{Thủ tục sửa \mt{sp_SuaBienThe}}
 Khóa (\ma{MaSanPham}, \ma{MaBienTheNoiBo}) không đổi được vì đang được đơn hàng và giỏ hàng tham chiếu. Thủ tục kiểm tra biến thể tồn tại (50020, 50021), kiểm tra dữ liệu như khi thêm và không cho đổi sang phân loại của biến thể khác (50013). Đơn cũ đã chốt đơn giá, màu, cỡ nên đổi giá, tồn kho không ảnh hưởng lịch sử; nhưng \textbf{không cho đổi màu, cỡ của biến thể đã có trong đơn} (50022), vì khi đó cùng một mã sẽ chỉ hai mặt hàng khác nhau trong lịch sử đơn và đánh giá.
@@ -424,39 +484,46 @@ Khóa (\ma{MaSanPham}, \ma{MaBienTheNoiBo}) không đổi được vì đang đ�
   \item đang nằm trong giỏ của khách (50032);
   \item là biến thể cuối cùng của sản phẩm (50033): mỗi sản phẩm phải có ít nhất một biến thể.
 \end{itemize}
-Thủ tục chạy trong giao dịch và khóa \ma{UPDLOCK, HOLDLOCK} để không có đơn hoặc giỏ mới chen vào giữa lúc kiểm tra và lúc xóa.
+Thủ tục chạy trong một giao dịch. Trước hết khóa dòng biến thể cần xóa bằng \ma{UPDLOCK, HOLDLOCK}. Sau đó đếm các dòng tham chiếu trong \ma{CHI_TIET_DON_HANG} và \ma{GIO_HANG} với \ma{HOLDLOCK}: khóa giữ tới cuối giao dịch và khóa cả khoảng khóa vừa đọc, nên không có đơn hoặc giỏ mới chen vào giữa lúc kiểm tra và lúc xóa. Cuối cùng đếm số biến thể của sản phẩm, cũng với \ma{UPDLOCK, HOLDLOCK}. Thứ tự khóa (biến thể trước, chi tiết đơn sau) trùng với \ma{sp_TaoDonHang}, vốn khóa biến thể bằng \ma{UPDLOCK} rồi mới ghi chi tiết đơn; vì vậy hai thủ tục chạy cùng lúc trên một biến thể chỉ chờ nhau chứ không tạo vòng chờ. Nhóm đã chạy song song hai thủ tục theo cả hai thứ tự bắt đầu, không phiên nào bị lỗi deadlock 1205.
 
-\begin{lstlisting}[caption={Kiểm tra trước khi xóa trong sp\_XoaBienThe (trích)}]
+\begin{khoima}[caption={Kiểm tra trước khi xóa trong sp\_XoaBienThe (trích, lược phần tạo thông báo @Loi)}]
 BEGIN TRY
     BEGIN TRANSACTION;
+    SELECT @TonTai = 1                                -- khóa dòng biến thể cần xóa
+    FROM dbo.BIEN_THE_SAN_PHAM WITH (UPDLOCK, HOLDLOCK)
+    WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @Ma;
+    IF @TonTai IS NULL THROW 50030, @Loi, 1;          -- không tìm thấy biến thể
+
     SELECT @SoDon = COUNT(DISTINCT MaDonHang)
     FROM dbo.CHI_TIET_DON_HANG WITH (HOLDLOCK)
-    WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @MaBienTheNoiBo;
-    IF @SoDon > 0 THROW 50031, @Loi, 1;      -- da co trong don hang
+    WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @Ma;
+    IF @SoDon > 0 THROW 50031, @Loi, 1;               -- đã có trong đơn hàng
 
-    SELECT @SoGio = COUNT(*) FROM dbo.GIO_HANG WITH (HOLDLOCK)
-    WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @MaBienTheNoiBo;
-    IF @SoGio > 0 THROW 50032, @Loi, 1;      -- dang trong gio hang
+    SELECT @SoGio = COUNT(*)
+    FROM dbo.GIO_HANG WITH (HOLDLOCK)
+    WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @Ma;
+    IF @SoGio > 0 THROW 50032, @Loi, 1;               -- đang nằm trong giỏ hàng
 
-    SELECT @SoBienThe = COUNT(*) FROM dbo.BIEN_THE_SAN_PHAM WITH (UPDLOCK, HOLDLOCK)
+    SELECT @SoBienThe = COUNT(*)
+    FROM dbo.BIEN_THE_SAN_PHAM WITH (UPDLOCK, HOLDLOCK)
     WHERE MaSanPham = @MaSanPham;
-    IF @SoBienThe <= 1 THROW 50033, @Loi, 1; -- bien the cuoi cung
+    IF @SoBienThe <= 1 THROW 50033, @Loi, 1;          -- biến thể cuối cùng
 
     DELETE dbo.BIEN_THE_SAN_PHAM
-    WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @MaBienTheNoiBo;
+    WHERE MaSanPham = @MaSanPham AND MaBienTheNoiBo = @Ma;
     COMMIT TRANSACTION;
 END TRY
 BEGIN CATCH
     IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
     THROW;
 END CATCH;
-\end{lstlisting}
+\end{khoima}
 
 \subsubsection{Kiểm thử}
-Tệp \ma{90_kiem_thu_crud_q1.sql} (Khanh) có 27 ca cho ba thủ tục và 23 ca cho Q1, tất cả đạt. Bảng \ref{tab:crud} là các ca tiêu biểu với thông báo thực tế.
+Tệp \ma{90_kiem_thu_crud_q1.sql} (Khanh) có 27 ca cho ba thủ tục và 23 ca cho Q1, tất cả đạt. Bảng \ref{tab:crud} là các ca tiêu biểu với thông báo thực tế. Mỗi ca chạy độc lập trong một giao dịch và \ma{ROLLBACK} sau khi chạy, nên ca 9 và ca 12 cùng xóa được (12, \ma{TRANG-75}).
 
 {\small\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{|c|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{8cm}|}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{4.5cm}|>{\raggedright\arraybackslash}p{7.95cm}|}
 \caption{Các trường hợp kiểm thử thủ tục thêm, sửa, xóa}\label{tab:crud}\\
 \hline
 \textbf{STT} & \textbf{Câu lệnh gọi} & \textbf{Kết quả thực tế} \\ \hline
@@ -467,8 +534,8 @@ Tệp \ma{90_kiem_thu_crud_q1.sql} (Khanh) có 27 ca cho ba thủ tục và 23 c
 1 & Thêm (12, \ma{'den-75'}, Đen, 75 phím, 10, 700.000) & Thêm biến thể thành công, mã được chuẩn hóa thành \ma{DEN-75} \\ \hline
 2 & Thêm (1, \ma{'DEN-M'}, \dots) & 50012: Sản phẩm 1 đã có biến thể mã "DEN-M". \\ \hline
 3 & Thêm (1, \ma{'DEN-M2'}, Đen, M, \dots) & 50013: Sản phẩm 1 đã có biến thể màu "Đen", cỡ "M" (mã DEN-M). \\ \hline
-4 & Thêm (12, \ma{'DEN 75'}, \dots) & 50004: Mã biến thể "DEN 75" không hợp lệ: chỉ gồm chữ in hoa không dấu, chữ số và dấu "-", tối đa 20 ký tự. \\ \hline
-5 & Thêm giá 2.000.000đ cho sản phẩm 12 & 50011: Giá bán biến thể 2,000,000đ phải nằm trong khoảng 345,000đ -- 1,380,000đ (50\%--200\% giá niêm yết 690,000đ của sản phẩm 12). \\ \hline
+4 & Thêm (12, \ma{'DEN 75'}, \dots) & 50004: Mã biến thể "DEN 75" không hợp lệ: chỉ gồm chữ in hoa không dấu, chữ số và dấu "-", tối đa 20 ký tự (ví dụ: DEN-M). \\ \hline
+5 & Thêm giá 2.000.000đ cho sản phẩm 12 & 50011: Giá bán biến thể 2.000.000đ phải nằm trong khoảng 345.000đ -- 1.380.000đ (50\%--200\% giá niêm yết 690.000đ của sản phẩm 12). \\ \hline
 6 & Thêm tồn kho $-1$ & 50009: Tồn kho phải là số nguyên không âm (giá trị nhập: -1). \\ \hline
 7 & Sửa (1, DEN-M) giá 209.000đ, tồn 45 & Cập nhật biến thể thành công. \\ \hline
 8 & Sửa (1, DEN-M) đổi màu sang Đỏ & 50022: Biến thể (1, DEN-M) đã xuất hiện trong 1 đơn hàng nên không được đổi màu/kích cỡ (để bảo toàn lịch sử). Hãy tạo biến thể mới. \\ \hline
@@ -476,82 +543,98 @@ Tệp \ma{90_kiem_thu_crud_q1.sql} (Khanh) có 27 ca cho ba thủ tục và 23 c
 10 & Xóa (1, DEN-M) & 50031: Không thể xóa \dots: đã xuất hiện trong 1 đơn hàng \dots Muốn ngừng bán, hãy sửa tồn kho về 0. \\ \hline
 11 & Xóa (10, KEM-S) & 50032: Không thể xóa \dots: đang nằm trong giỏ hàng của 1 khách hàng. \\ \hline
 12 & Xóa (12, TRANG-75) rồi (12, XAM-75) & 50033: \dots đây là biến thể cuối cùng, mỗi sản phẩm phải có ít nhất một biến thể. \\ \hline
+13 & Xóa (1, \ma{'KHONG-CO'}) không tồn tại & 50030: Không tìm thấy biến thể (1, KHONG-CO) để xóa. \\ \hline
 \end{longtable}}
 
 \subsection{Trigger}
-\subsubsection[Trigger kiểm tra ràng buộc nghiệp vụ]{Trigger kiểm tra ràng buộc nghiệp vụ \mt{trg_DanhGia_KiemTraQuyen}}
-Người viết: Võ Quốc Đại. \textbf{Ràng buộc (RB1):} khách chỉ được đánh giá một dòng chi tiết đơn khi đơn đó \textbf{đã giao} (\ma{DA_GIAO}), thời gian đánh giá phải \textbf{sau} thời điểm nhật ký ghi nhận đơn chuyển sang đã giao, và không được ở tương lai. Không dùng \ma{CHECK} được vì điều kiện nằm ở bảng khác (\ma{DON_HANG}, \ma{NHAT_KY_XU_LY_DON}).
+\subsubsection[Trigger kiểm tra ràng buộc nghiệp vụ]{Trigger kiểm tra ràng buộc nghiệp vụ \mt{trg_DanhGia_KiemTraQuyen}}\label{sec:rb1}
+Người viết: Võ Quốc Đại. \textbf{Ràng buộc (RB1):} khách chỉ được đánh giá một dòng chi tiết đơn khi đơn đó \textbf{đã giao} (\ma{DA_GIAO}), thời gian đánh giá \textbf{không được trước} thời điểm nhật ký ghi nhận đơn chuyển sang đã giao, và không được ở tương lai. Thời điểm lưu tới giây (\ma{DATETIME2(0)}), nên đánh giá ghi cùng giây với mốc giao (khách bấm ``Đã nhận hàng'' rồi đánh giá ngay) được chấp nhận. Không dùng \ma{CHECK} được vì điều kiện nằm ở bảng khác (\ma{DON_HANG}, \ma{NHAT_KY_XU_LY_DON}).
 
 \begin{table}[H]
 \centering\small
 \renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{|l|X|X|}
+\caption{Thao tác DML dẫn đến vi phạm RB1}
+\begin{tabularx}{\textwidth}{|l|Y|Y|}
 \hline
 \textbf{Bảng} & \textbf{Thao tác DML có thể vi phạm} & \textbf{Xử lý} \\ \hline
 \ma{DANH_GIA} & INSERT; UPDATE \ma{MaDonHang}, \ma{SoThuTuDong}, \ma{ThoiGianDanhGia} & \ma{trg_DanhGia_KiemTraQuyen} (AFTER INSERT, UPDATE) \\ \hline
 \ma{DON_HANG} & UPDATE đưa đơn đã giao về trạng thái khác & \ma{trg_DonHang_KiemTra}: đã giao, đã hủy là trạng thái cuối \\ \hline
+\ma{DON_HANG} & DELETE đơn & Khóa ngoại từ \ma{CHI_TIET_DON_HANG}, \ma{AP_DUNG_KHUYEN_MAI}, \ma{NHAT_KY_XU_LY_DON} (không \ma{CASCADE}) chặn \\ \hline
 \ma{NHAT_KY_XU_LY_DON} & UPDATE, DELETE mốc giao hàng & \ma{trg_NhatKy_ChiThem}: nhật ký chỉ được thêm \\ \hline
-\ma{CHI_TIET_DON_HANG} & DELETE dòng đã được đánh giá & Khóa ngoại từ \ma{DANH_GIA} chặn \\ \hline
+\ma{NHAT_KY_XU_LY_DON} & INSERT thêm dòng thứ hai có \ma{TrangThaiSau = 'DA_GIAO'} (đẩy mốc giao về sau) & Chỉ mục lọc duy nhất \ma{UX_NHAT_KY_MotMocGiao}: mỗi đơn tối đa một mốc giao \\ \hline
+\ma{CHI_TIET_DON_HANG} & UPDATE, DELETE dòng đã được đánh giá & Khóa ngoại từ \ma{DANH_GIA} và \ma{trg_ChiTietDonHang_KhongSuaXoa} (50260) chặn \\ \hline
 \end{tabularx}
-\caption{Thao tác DML dẫn đến vi phạm RB1}
 \end{table}
 
-\begin{lstlisting}[caption={Trigger trg\_DanhGia\_KiemTraQuyen (21\_trigger\_don\_hang.sql, trích)}]
+\begin{khoima}[caption={Trigger trg\_DanhGia\_KiemTraQuyen (21\_trigger\_don\_hang.sql, trích)}]
 CREATE OR ALTER TRIGGER dbo.trg_DanhGia_KiemTraQuyen
 ON dbo.DANH_GIA AFTER INSERT, UPDATE
 AS
 BEGIN
     SET NOCOUNT ON;
     IF NOT EXISTS (SELECT 1 FROM inserted) RETURN;
-    IF NOT (UPDATE(MaDonHang) OR UPDATE(SoThuTuDong) OR UPDATE(ThoiGianDanhGia)) RETURN;
+    -- UPDATE chỉ đổi số lượt hữu ích / nội dung thì không cần kiểm tra lại
+    IF NOT (UPDATE(MaDonHang) OR UPDATE(SoThuTuDong) OR UPDATE(ThoiGianDanhGia))
+        RETURN;
     DECLARE @Loi NVARCHAR(400);
-    -- (1) Don phai o trang thai DA_GIAO (xu ly ca tap dong trong inserted)
-    SELECT TOP (1) @Loi = CONCAT(N'Khong the danh gia dong ', i.SoThuTuDong, N' cua don ',
-                                 i.MaDonHang, N': don dang o trang thai ', d.TrangThaiDon, ...)
-    FROM inserted i JOIN dbo.DON_HANG d ON d.MaDonHang = i.MaDonHang
+    -- (1) Đơn phải ở trạng thái DA_GIAO (xét cả tập dòng trong inserted)
+    SELECT TOP (1) @Loi = CONCAT(N'Không thể đánh giá dòng ', i.SoThuTuDong,
+                                 N' của đơn ', i.MaDonHang,
+                                 N': đơn đang ở trạng thái ', d.TrangThaiDon,
+                                 N', chỉ đơn đã giao (DA_GIAO) mới được đánh giá.')
+    FROM inserted i
+    JOIN dbo.DON_HANG d ON d.MaDonHang = i.MaDonHang
     WHERE d.TrangThaiDon <> 'DA_GIAO';
-    IF @Loi IS NOT NULL THROW 50160, @Loi, 1;
-    -- (2) Thoi gian danh gia phai sau moc giao hang trong nhat ky
+    IF @Loi IS NOT NULL
+    BEGIN
+        SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
+        THROW 50160, @Loi, 1;
+    END;
+    -- (2) Thời gian đánh giá không được trước mốc giao hàng trong nhật ký
+    --     (mỗi đơn chỉ có một dòng DA_GIAO: chỉ mục UX_NHAT_KY_MotMocGiao)
     SELECT TOP (1) @Loi = ...
     FROM inserted i
-    OUTER APPLY (SELECT MAX(nk.ThoiDiem) AS ThoiDiemGiao FROM dbo.NHAT_KY_XU_LY_DON nk
-                 WHERE nk.MaDonHang = i.MaDonHang AND nk.TrangThaiSau = 'DA_GIAO') g
-    WHERE g.ThoiDiemGiao IS NULL OR i.ThoiGianDanhGia <= g.ThoiDiemGiao;
-    IF @Loi IS NOT NULL THROW 50161, @Loi, 1;
-    -- (3) Khong ghi thoi gian danh gia o tuong lai (cho lech dong ho 5 phut)
+    OUTER APPLY (SELECT MAX(nk.ThoiDiem) AS ThoiDiemGiao
+                 FROM dbo.NHAT_KY_XU_LY_DON nk
+                 WHERE nk.MaDonHang = i.MaDonHang
+                   AND nk.TrangThaiSau = 'DA_GIAO') g
+    WHERE g.ThoiDiemGiao IS NULL OR i.ThoiGianDanhGia < g.ThoiDiemGiao;
+    IF @Loi IS NOT NULL ... THROW 50161, @Loi, 1;
+    -- (3) Không ghi thời gian đánh giá ở tương lai (cho phép lệch đồng hồ 5 phút)
     ...
-    IF @Loi IS NOT NULL THROW 50162, @Loi, 1;
+    IF @Loi IS NOT NULL ... THROW 50162, @Loi, 1;
 END;
-\end{lstlisting}
+\end{khoima}
 
-\textbf{Kiểm thử.} Đơn 5 đang ở \ma{DANG_GIAO}: chèn đánh giá bị từ chối với lỗi \textit{50160: Không thể đánh giá dòng 1 của đơn 5: đơn đang ở trạng thái DANG\_GIAO, chỉ đơn đã giao (DA\_GIAO) mới được đánh giá.} Sau khi nhân viên \ma{NV01} chuyển đơn 5 sang \ma{DA_GIAO} bằng \ma{sp_CapNhatTrangThaiDon}, cùng câu lệnh chèn thành công. Tệp kiểm thử của Đại còn có ca chèn nhiều đánh giá một lúc, ca đánh giá trước mốc giao (50161) và ca thời gian ở tương lai (50162).
+\textbf{Kiểm thử.} Đơn 5 đang ở \ma{DANG_GIAO}: chèn đánh giá bị từ chối với lỗi \textit{50160: Không thể đánh giá dòng 1 của đơn 5: đơn đang ở trạng thái DANG\_GIAO, chỉ đơn đã giao (DA\_GIAO) mới được đánh giá.} Sau khi nhân viên \ma{NV01} chuyển đơn 5 sang \ma{DA_GIAO} bằng \ma{sp_CapNhatTrangThaiDon}, cùng câu lệnh chèn thành công. Tệp kiểm thử của Đại còn có ca chèn nhiều đánh giá một lúc, ca đánh giá trước mốc giao (50161) và ca thời gian ở tương lai (50162). Các ca biên trong tệp kiểm thử của Hưng: đánh giá đơn 1 ghi đúng giây giao hàng (2026-02-08 16:00:00) được chấp nhận; sớm hơn một giây bị chặn với lỗi \textit{50161: Thời gian đánh giá (2026-02-08 15:59:59) không được trước thời điểm giao hàng thành công của đơn 1 (2026-02-08 16:00:00).}; thêm dòng nhật ký \ma{DA_GIAO} thứ hai cho đơn 1 bị chỉ mục \ma{UX_NHAT_KY_MotMocGiao} chặn (lỗi 2601, trùng khóa).
 
-\subsubsection[Trigger tính thuộc tính dẫn xuất \mt{TongSoLuongDaBan}]{Trigger tính thuộc tính dẫn xuất \mt{SAN_PHAM.TongSoLuongDaBan}}
+\subsubsection[Trigger tính thuộc tính dẫn xuất \mt{TongSoLuongDaBan}]{Trigger tính thuộc tính dẫn xuất \mt{SAN_PHAM.TongSoLuongDaBan}}\label{sec:danxuat}
 Người viết: Khưu Huỳnh Gia Hưng. \textbf{Định nghĩa:} với mỗi sản phẩm $p$, \ma{TongSoLuongDaBan}($p$) bằng tổng \ma{SoLuongMua} của các dòng chi tiết thuộc $p$ nằm trong đơn có trạng thái \ma{DA_GIAO}. Thuộc tính này phụ thuộc trực tiếp vào dữ liệu gốc (số lượng mua và trạng thái đơn), không dựa trên thuộc tính dẫn xuất nào khác, nên trigger tính thẳng từ bảng gốc.
 
 \begin{table}[H]
 \centering\small
 \renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{|l|X|l|}
+\caption{Thao tác DML làm thay đổi TongSoLuongDaBan}
+\begin{tabularx}{\textwidth}{|l|Y|>{\raggedright\arraybackslash}p{5.2cm}|}
 \hline
 \textbf{Bảng} & \textbf{Thao tác DML làm thay đổi giá trị} & \textbf{Trigger} \\ \hline
-\ma{CHI_TIET_DON_HANG} & INSERT, DELETE; UPDATE \ma{SoLuongMua}, \ma{MaSanPham}, \ma{MaDonHang} (chỉ dòng thuộc đơn đã giao) & \ma{trg_ChiTietDonHang_TongDaBan} \\ \hline
+\ma{CHI_TIET_DON_HANG} & INSERT; UPDATE \ma{SoLuongMua}, \ma{MaSanPham}, \ma{MaDonHang}; DELETE (chỉ dòng thuộc đơn đã giao) & \ma{trg_ChiTietDonHang_TongDaBan}. Hiện UPDATE, DELETE còn bị \ma{trg_ChiTietDonHang_KhongSuaXoa} chặn (50260) \\ \hline
 \ma{DON_HANG} & UPDATE \ma{TrangThaiDon} vào hoặc ra khỏi \ma{DA_GIAO} & \ma{trg_DonHang_TongDaBan} \\ \hline
+\ma{DON_HANG} & DELETE đơn đã giao & Khóa ngoại từ chi tiết đơn, nhật ký chặn (Bảng 2.2) \\ \hline
 \ma{SAN_PHAM} & INSERT, UPDATE ghi tay giá trị sai & \ma{trg_SanPham_KiemTraDaBan} (chặn, 50250) \\ \hline
 \end{tabularx}
-\caption{Thao tác DML làm thay đổi TongSoLuongDaBan}
 \end{table}
 
-Thay vì cộng trừ chênh lệch, trigger lấy \textbf{tập sản phẩm bị ảnh hưởng} rồi tính lại tổng cho đúng các sản phẩm đó. Cách này đúng cả khi một câu lệnh sửa nhiều dòng, đổi sản phẩm của một dòng, hoặc vừa đổi số lượng vừa đổi đơn. Dòng thuộc đơn chưa giao bị bỏ qua, nên các phiên đặt đơn đồng thời không phải chờ nhau vì trigger.
+Thay vì cộng trừ chênh lệch, trigger lấy \textbf{tập sản phẩm bị ảnh hưởng} rồi tính lại tổng cho đúng các sản phẩm đó. Cách này đúng cả khi một câu lệnh sửa nhiều dòng, đổi sản phẩm của một dòng, hoặc vừa đổi số lượng vừa đổi đơn. Dòng thuộc đơn chưa giao bị bỏ qua, nên các phiên đặt đơn đồng thời không phải chờ nhau vì trigger. Từ khi có \ma{26_khoa_du_lieu_don_hang.sql}, chi tiết đơn không sửa, xóa được nữa (mục 1.4); \ma{trg_ChiTietDonHang_TongDaBan} vẫn xử lý \ma{UPDATE}, \ma{DELETE} để giá trị đúng nếu sau này bỏ lớp chặn, và các ca kiểm thử những thao tác đó tạm tắt trigger chặn trong một giao dịch rồi \ma{ROLLBACK}.
 
-\begin{lstlisting}[caption={Trigger trg\_DonHang\_TongDaBan (25\_trigger\_dan\_xuat.sql)}]
+\begin{khoima}[caption={Trigger trg\_DonHang\_TongDaBan (25\_trigger\_dan\_xuat.sql)}]
 CREATE OR ALTER TRIGGER dbo.trg_DonHang_TongDaBan
 ON dbo.DON_HANG AFTER UPDATE
 AS
 BEGIN
     SET NOCOUNT ON;
     IF NOT UPDATE(TrangThaiDon) RETURN;
-    WITH DonDoiTrangThaiGiao AS (          -- don vua vao hoac vua ra khoi DA_GIAO
+    WITH DonDoiTrangThaiGiao AS (          -- đơn vừa vào hoặc vừa ra khỏi DA_GIAO
         SELECT i.MaDonHang
         FROM inserted i JOIN deleted d ON d.MaDonHang = i.MaDonHang
         WHERE CASE WHEN i.TrangThaiDon = 'DA_GIAO' THEN 1 ELSE 0 END
@@ -569,20 +652,21 @@ BEGIN
     OUTER APPLY (SELECT SUM(c.SoLuongMua) AS SoLuong
                  FROM dbo.CHI_TIET_DON_HANG c
                  JOIN dbo.DON_HANG d ON d.MaDonHang = c.MaDonHang
-                 WHERE c.MaSanPham = sp.MaSanPham AND d.TrangThaiDon = 'DA_GIAO') x;
+                 WHERE c.MaSanPham = sp.MaSanPham
+                   AND d.TrangThaiDon = 'DA_GIAO') x;
 END;
-\end{lstlisting}
+\end{khoima}
 
-\textbf{Kiểm thử.} Đơn 5 gồm một áo khoác gió (sản phẩm 4). Trước khi giao, \ma{TongSoLuongDaBan} của sản phẩm 4 là 0; sau khi \ma{sp_CapNhatTrangThaiDon} chuyển đơn 5 sang \ma{DA_GIAO}, giá trị tự tăng lên 1. Truy vấn đối chiếu giá trị lưu với giá trị tính lại từ các đơn đã giao cho kết quả khớp ở cả 12 sản phẩm. Câu lệnh \ma{UPDATE SAN_PHAM SET TongSoLuongDaBan = 999 WHERE MaSanPham = 1} bị từ chối: \textit{50250: TongSoLuongDaBan của sản phẩm 1 là thuộc tính dẫn xuất, phải bằng 4 (tổng số lượng trong các đơn đã giao), không ghi tay giá trị 999.}
+\textbf{Kiểm thử.} Đơn 5 gồm một áo khoác gió (sản phẩm 4). Trước khi giao, \ma{TongSoLuongDaBan} của sản phẩm 4 là 0; sau khi \ma{sp_CapNhatTrangThaiDon} chuyển đơn 5 sang \ma{DA_GIAO}, giá trị tự tăng lên 1. Truy vấn đối chiếu giá trị lưu với giá trị tính lại từ các đơn đã giao cho kết quả khớp ở cả 12 sản phẩm. Tệp \ma{90_kiem_thu_dan_xuat_nghiep_vu.sql} (Hưng, 28 ca) kiểm thử thêm, sửa, xóa một dòng và nhiều dòng. Câu lệnh \ma{UPDATE SAN_PHAM SET TongSoLuongDaBan = 999 WHERE MaSanPham = 1} bị từ chối: \textit{50250: TongSoLuongDaBan của sản phẩm 1 là thuộc tính dẫn xuất, phải bằng 4 (tổng số lượng trong các đơn đã giao), không ghi tay giá trị 999.}
 
 \subsection{Thủ tục truy vấn dữ liệu}
-Hai thủ tục chỉ chứa câu truy vấn hiển thị dữ liệu; tham số là giá trị trong \ma{WHERE} và \ma{HAVING}, do người dùng nhập trên giao diện. Tham số để NULL nghĩa là không lọc theo tham số đó.
+Ngoài phần kiểm tra tham số ở đầu thủ tục, hai thủ tục chỉ chứa câu truy vấn hiển thị dữ liệu; tham số là giá trị trong \ma{WHERE} và \ma{HAVING}, do người dùng nhập trên giao diện. Tham số để NULL nghĩa là không lọc theo tham số đó.
 
 \subsubsection{Thủ tục 1: \mt{sp_TimBienThe} (Q1)}
-Người viết: Hoàng Đình Vĩnh Khanh. Tìm biến thể cho màn hình danh sách (mục 3.3), lấy dữ liệu từ bảng \ma{BIEN_THE_SAN_PHAM} của mục 2.1 nối với \ma{SAN_PHAM}, \ma{DANH_MUC}, \ma{THUONG_HIEU}. Lọc theo từ khóa (tên sản phẩm hoặc mã biến thể), danh mục (gồm cả danh mục con, dùng CTE đệ quy trên cây danh mục), thương hiệu, khoảng giá, còn hàng; sắp xếp theo tên, giá hoặc tồn kho. Tham số được kiểm tra trước khi truy vấn: giá âm (50601), giá tối thiểu lớn hơn giá tối đa (50602), kiểu sắp xếp lạ (50603), danh mục hoặc thương hiệu không tồn tại (50604, 50605), từ khóa quá 100 ký tự (50606). Từ khóa được so bằng \ma{CHARINDEX} thay cho \ma{LIKE} để ký tự \% hoặc \_ người dùng nhập được tìm đúng nghĩa đen.
+Người viết: Hoàng Đình Vĩnh Khanh. Tìm biến thể cho màn hình danh sách (mục 3.3), lấy dữ liệu từ bảng \ma{BIEN_THE_SAN_PHAM} của mục 2.1 nối với \ma{SAN_PHAM}, \ma{DANH_MUC}, \ma{THUONG_HIEU}. Lọc theo từ khóa (tên sản phẩm hoặc mã biến thể), danh mục (gồm cả danh mục con, dùng CTE đệ quy trên cây danh mục), thương hiệu, khoảng giá, còn hàng; sắp xếp theo tên, giá hoặc tồn kho. Tham số được kiểm tra trước khi truy vấn: giá âm (50601), giá tối thiểu lớn hơn giá tối đa (50602), kiểu sắp xếp lạ (50603), danh mục hoặc thương hiệu không tồn tại (50604, 50605), từ khóa quá 100 ký tự (50606). Từ khóa rỗng hoặc chỉ gồm khoảng trắng được coi như NULL (\ma{NULLIF(LTRIM(RTRIM(@TuKhoa)), N'')}), tức không lọc. Từ khóa được so bằng \ma{CHARINDEX} thay cho \ma{LIKE} để ký tự \% hoặc \_ người dùng nhập được tìm đúng nghĩa đen.
 
-\begin{lstlisting}[caption={Thủ tục sp\_TimBienThe (28\_sp\_tim\_bien\_the.sql, phần truy vấn)}]
-WITH DanhMucLoc AS (                    -- danh muc duoc chon va moi danh muc con
+\begin{khoima}[caption={Thủ tục sp\_TimBienThe (28\_sp\_tim\_bien\_the.sql, phần truy vấn)}]
+WITH DanhMucLoc AS (                    -- danh mục được chọn và mọi danh mục con
     SELECT MaDanhMuc FROM dbo.DANH_MUC WHERE MaDanhMuc = @MaDanhMuc
     UNION ALL
     SELECT con.MaDanhMuc
@@ -595,6 +679,7 @@ FROM dbo.BIEN_THE_SAN_PHAM AS bt
 JOIN dbo.SAN_PHAM    AS sp ON sp.MaSanPham = bt.MaSanPham
 JOIN dbo.DANH_MUC    AS dm ON dm.MaDanhMuc = sp.MaDanhMuc
 JOIN dbo.THUONG_HIEU AS th ON th.MaThuongHieu = sp.MaThuongHieu
+-- CHARINDEX thay cho LIKE để ký tự % hoặc _ trong từ khóa được tìm đúng nghĩa đen
 WHERE (@TuKhoa IS NULL OR CHARINDEX(@TuKhoa, sp.TenSanPham) > 0
                        OR CHARINDEX(@TuKhoa, bt.MaBienTheNoiBo) > 0)
   AND (@MaDanhMuc IS NULL OR sp.MaDanhMuc IN (SELECT MaDanhMuc FROM DanhMucLoc))
@@ -606,14 +691,15 @@ ORDER BY
     CASE @SapXep WHEN 'GIA_TANG'     THEN bt.GiaBanRieng END ASC,
     CASE @SapXep WHEN 'GIA_GIAM'     THEN bt.GiaBanRieng END DESC,
     CASE @SapXep WHEN 'TON_KHO_TANG' THEN bt.TonKhoRieng END ASC,
-    CASE @SapXep WHEN 'TON_KHO'      THEN bt.TonKhoRieng END DESC,
+    CASE @SapXep WHEN 'TON_KHO_GIAM' THEN bt.TonKhoRieng END DESC,
     sp.TenSanPham, bt.MaSanPham, bt.MaBienTheNoiBo
 OPTION (MAXRECURSION 0);
-\end{lstlisting}
+\end{khoima}
 
 \begin{table}[H]
 \centering\small
 \renewcommand{\arraystretch}{1.15}
+\caption{Kết quả \texttt{EXEC sp\_TimBienThe @TuKhoa = N\textquotesingle{}áo\textquotesingle{}, @SapXep = \textquotesingle{}GIA\_GIAM\textquotesingle{}}}
 \begin{tabular}{|c|c|l|l|r|r|}
 \hline
 \textbf{SP} & \textbf{Mã biến thể} & \textbf{Sản phẩm} & \textbf{Màu, cỡ} & \textbf{Giá bán} & \textbf{Tồn} \\ \hline
@@ -622,15 +708,21 @@ OPTION (MAXRECURSION 0);
 1 & DEN-M & Áo thun cotton nam & Đen, M & 199.000 & 50 \\ \hline
 1 & TRANG-M & Áo thun cotton nam & Trắng, M & 189.000 & 30 \\ \hline
 \end{tabular}
-\caption{Kết quả \texttt{EXEC sp\_TimBienThe @TuKhoa = N'áo', @SapXep = 'GIA\_GIAM'}}
 \end{table}
 
 Các lời gọi khác: lọc danh mục ``Thời trang'' và chỉ còn hàng trả về 10 biến thể thuộc các danh mục con Áo, Giày dép, Phụ kiện thời trang; lọc thương hiệu Baseus giá 100.000--200.000đ trả về 2 biến thể cáp sạc (ốp lưng 80.000đ bị loại); \ma{@GiaMin = 500000, @GiaMax = 100000} báo lỗi 50602.
 
 \subsubsection{Thủ tục 2: \mt{sp_ThongKeBanTheoSanPham} (Q2)}
-Người viết: Lê Viễn Bằng. Thống kê bán hàng theo sản phẩm trong các đơn đã giao: số biến thể đã bán, số đơn, tổng số lượng, doanh thu gộp (số lượng $\times$ đơn giá lúc đặt, trước giảm giá) và giá bán trung bình. Nối 6 bảng, dùng \ma{COUNT}, \ma{SUM}, \ma{GROUP BY}; \ma{WHERE} lọc danh mục (gồm danh mục con), thương hiệu, khoảng ngày; \ma{HAVING} lọc số lượng bán và doanh thu tối thiểu; \ma{ORDER BY} doanh thu giảm dần.
+Người viết: Lê Viễn Bằng. Thống kê bán hàng theo sản phẩm trong các đơn đã giao: số biến thể đã bán, số đơn, tổng số lượng, doanh thu gộp (số lượng $\times$ đơn giá lúc đặt, trước giảm giá) và giá bán trung bình. Nối 6 bảng, dùng \ma{COUNT}, \ma{SUM}, \ma{GROUP BY}; \ma{WHERE} lọc danh mục (gồm danh mục con), thương hiệu, khoảng \textbf{ngày đặt hàng} (\ma{NgayDatHang}, ngày kết thúc tính trọn ngày); \ma{HAVING} lọc số lượng bán và doanh thu tối thiểu; \ma{ORDER BY} doanh thu giảm dần. Tham số được kiểm tra trước khi truy vấn: từ ngày sau đến ngày (50401), ngưỡng số lượng hoặc doanh thu âm (50402), danh mục hoặc thương hiệu không tồn tại (50403, 50404).
 
-\begin{lstlisting}[caption={Thủ tục sp\_ThongKeBanTheoSanPham (30\_sp\_thong\_ke\_ban.sql, phần truy vấn chính)}]
+\begin{khoima}[caption={Thủ tục sp\_ThongKeBanTheoSanPham (30\_sp\_thong\_ke\_ban.sql, phần truy vấn)}]
+WITH DanhMucLoc AS (                    -- danh mục được chọn và mọi danh mục con
+    SELECT MaDanhMuc FROM dbo.DANH_MUC WHERE MaDanhMuc = @MaDanhMuc
+    UNION ALL
+    SELECT dm.MaDanhMuc
+    FROM dbo.DANH_MUC AS dm
+    JOIN DanhMucLoc AS cha ON cha.MaDanhMuc = dm.MaDanhMucCha
+)
 SELECT sp.MaSanPham, sp.TenSanPham, dm.TenDanhMuc, th.TenThuongHieu,
        COUNT(DISTINCT bt.MaBienTheNoiBo) AS SoBienTheDaBan,
        COUNT(DISTINCT d.MaDonHang) AS SoDonHang,
@@ -649,16 +741,22 @@ WHERE d.TrangThaiDon = 'DA_GIAO'
   AND (@MaDanhMuc IS NULL OR dm.MaDanhMuc IN (SELECT MaDanhMuc FROM DanhMucLoc))
   AND (@MaThuongHieu IS NULL OR th.MaThuongHieu = @MaThuongHieu)
   AND (@TuNgay IS NULL OR d.NgayDatHang >= @TuNgay)
-  AND (@DenNgay IS NULL OR d.NgayDatHang < DATEADD(DAY, 1, @DenNgay))
+  AND (@DenNgay IS NULL OR @DenNgay = '99991231'
+       OR d.NgayDatHang < DATEADD(DAY, 1, NULLIF(@DenNgay, '99991231')))
 GROUP BY sp.MaSanPham, sp.TenSanPham, dm.TenDanhMuc, th.TenThuongHieu
-HAVING (@SoLuongToiThieu IS NULL OR SUM(CONVERT(BIGINT, ct.SoLuongMua)) >= @SoLuongToiThieu)
-   AND (@DoanhThuToiThieu IS NULL OR SUM(ct.SoLuongMua * ct.DonGiaLucDat) >= @DoanhThuToiThieu)
-ORDER BY DoanhThu DESC, sp.MaSanPham;
-\end{lstlisting}
+HAVING (@SoLuongToiThieu IS NULL
+        OR SUM(CONVERT(BIGINT, ct.SoLuongMua)) >= @SoLuongToiThieu)
+   AND (@DoanhThuToiThieu IS NULL
+        OR SUM(ct.SoLuongMua * ct.DonGiaLucDat) >= @DoanhThuToiThieu)
+ORDER BY DoanhThu DESC, sp.MaSanPham
+OPTION (MAXRECURSION 0);
+\end{khoima}
+Điều kiện \ma{@DenNgay = '99991231'} tránh tràn kiểu \ma{DATE} khi cộng một ngày vào ngày lớn nhất.
 
 \begin{table}[H]
 \centering\small
 \renewcommand{\arraystretch}{1.15}
+\caption{Kết quả Q2 cho các đơn đã giao đặt từ 01/01/2026 đến 18/11/2026}
 \begin{tabular}{|c|l|l|c|c|c|r|}
 \hline
 \textbf{SP} & \textbf{Sản phẩm} & \textbf{Thương hiệu} & \textbf{Biến thể} & \textbf{Đơn} & \textbf{SL} & \textbf{Doanh thu} \\ \hline
@@ -668,12 +766,11 @@ ORDER BY DoanhThu DESC, sp.MaSanPham;
 5 & Cáp sạc USB-C & Baseus & 1 & 1 & 1 & 150.000 \\ \hline
 \multicolumn{6}{|r|}{\textbf{Tổng}} & \textbf{3.094.000} \\ \hline
 \end{tabular}
-\caption{Kết quả Q2 từ 01/01/2026 đến 18/11/2026}
 \end{table}
 
-Thêm điều kiện \ma{@MaDanhMuc = 1, @SoLuongToiThieu = 2} thì \ma{HAVING} chỉ giữ hai sản phẩm thời trang có số lượng bán từ 2 trở lên: giày Hunter và áo thun.
+Gọi với \ma{@SoLuongToiThieu = 2} (không lọc danh mục, không lọc ngày) thì \ma{HAVING} loại củ sạc nhanh và cáp sạc (mỗi sản phẩm bán 1), chỉ giữ giày Hunter (bán 2) và áo thun (bán 4). Gọi với \ma{@TuNgay = '2026-12-31', @DenNgay = '2026-01-01'} báo lỗi \textit{50401: Từ ngày (31/12/2026) không được sau đến ngày (01/01/2026).}
 
-\subsection{Hàm}
+\subsection{Hàm}\label{sec:ham}
 Hàm trong SQL Server không được dùng \ma{THROW}, nên hai hàm trả về mã âm khi tham số không hợp lệ.
 
 \subsubsection{Hàm 1: \mt{fn_TinhDiemKhaDung}}
@@ -684,51 +781,62 @@ Người viết: Võ Quốc Đại. Tính điểm khả dụng của một khác
   \item \textbf{IF, LOOP:} vòng \ma{WHILE @@FETCH_STATUS = 0}; đơn đã giao thì cộng $E$, đơn chưa hủy thì trừ $U$.
   \item \textbf{Truy vấn để tính:} mỗi đơn đã giao truy vấn $H$ từ \ma{CHI_TIET_DON_HANG}, $V$ từ \ma{AP_DUNG_KHUYEN_MAI}; cộng điểm đăng nhập từ \ma{DIEM_DANH_DANG_NHAP} nối \ma{CHINH_SACH_DIEM}.
 \end{itemize}
+Hàm không kẹp riêng $V \leq H$: RB6 (\ma{trg_ApDungKhuyenMai_KiemTra}) đã bảo đảm tổng giảm không vượt tiền hàng và voucher đã áp không sửa được (50261); ngoài ra hàm chỉ cộng $E$ khi $A > 0$.
 
-\begin{lstlisting}[caption={Hàm fn\_TinhDiemKhaDung (20\_function\_view\_diem.sql, trích)}]
+\begin{khoima}[caption={Hàm fn\_TinhDiemKhaDung (20\_function\_view\_diem.sql, trích)}]
 IF @MaKhachHang IS NULL OR @MaKhachHang <= 0 RETURN -1;
-IF NOT EXISTS (SELECT 1 FROM dbo.KHACH_HANG WHERE MaNguoiDung = @MaKhachHang) RETURN -2;
+IF NOT EXISTS (SELECT 1 FROM dbo.KHACH_HANG WHERE MaNguoiDung = @MaKhachHang)
+    RETURN -2;
 
 DECLARE cur_DonHang CURSOR LOCAL FAST_FORWARD FOR
-    SELECT d.MaDonHang, d.TrangThaiDon, d.DiemSuDung, cs.TyLeTichDiem, cs.GiaTriMotDiem
+    SELECT d.MaDonHang, d.TrangThaiDon, d.DiemSuDung,
+           cs.TyLeTichDiem, cs.GiaTriMotDiem
     FROM dbo.DON_HANG d
     JOIN dbo.CHINH_SACH_DIEM cs ON cs.MaChinhSach = d.MaChinhSachDiemChot
-    WHERE d.MaKhachHang = @MaKhachHang ORDER BY d.MaDonHang;
+    WHERE d.MaKhachHang = @MaKhachHang
+    ORDER BY d.MaDonHang;
 OPEN cur_DonHang;
 FETCH NEXT FROM cur_DonHang INTO @MaDon, @TrangThai, @U, @r, @GiaTriDiem;
 WHILE @@FETCH_STATUS = 0
 BEGIN
-    IF @TrangThai = 'DA_GIAO'             -- cong diem mua hang E = FLOOR(A * r / v)
+    -- Đơn đã giao: cộng điểm mua hàng E = FLOOR(A × r / v)
+    IF @TrangThai = 'DA_GIAO'
     BEGIN
         SELECT @H = ISNULL(SUM(SoLuongMua * DonGiaLucDat), 0)
         FROM dbo.CHI_TIET_DON_HANG WHERE MaDonHang = @MaDon;
         SELECT @TongGiam = ISNULL(SUM(TienGiamChot), 0)
         FROM dbo.AP_DUNG_KHUYEN_MAI WHERE MaDonHang = @MaDon;
         SET @A = @H - @TongGiam - @U * @GiaTriDiem;
-        IF @A > 0 SET @Tong = @Tong + CAST(FLOOR(@A * @r / @GiaTriDiem) AS INT);
+        IF @A > 0
+            SET @Tong = @Tong + CAST(FLOOR(@A * @r / @GiaTriDiem) AS INT);
     END;
-    IF @TrangThai <> 'DA_HUY' SET @Tong = @Tong - @U;   -- don chua huy van bi tru diem
+    -- Đơn chưa bị hủy: điểm đã dùng vẫn bị trừ
+    IF @TrangThai <> 'DA_HUY'
+        SET @Tong = @Tong - @U;
     FETCH NEXT FROM cur_DonHang INTO @MaDon, @TrangThai, @U, @r, @GiaTriDiem;
 END;
-CLOSE cur_DonHang; DEALLOCATE cur_DonHang;
+CLOSE cur_DonHang;
+DEALLOCATE cur_DonHang;
+-- Điểm thưởng đăng nhập theo chính sách chốt của từng lần điểm danh
 SELECT @DiemDangNhap = ISNULL(SUM(cs.DiemThuongDangNhap), 0)
 FROM dbo.DIEM_DANH_DANG_NHAP dd
 JOIN dbo.CHINH_SACH_DIEM cs ON cs.MaChinhSach = dd.MaChinhSachDiemChot
 WHERE dd.MaKhachHang = @MaKhachHang;
 RETURN @Tong + @DiemDangNhap;
-\end{lstlisting}
+\end{khoima}
 
-\textbf{Kết quả:} khách 1, 2, 3, 4, 6 có lần lượt 1.073, 49, 134, 30, 0 điểm, khớp từng dòng với view \ma{vw_DiemKhaDung}. \ma{fn_TinhDiemKhaDung(NULL)} trả về $-1$, \ma{fn_TinhDiemKhaDung(5)} trả về $-2$ (người dùng 5 chỉ là nhân viên). Khi đơn 5 của khách 3 được giao, điểm của khách 3 tăng từ 134 lên 188.
+\textbf{Kết quả:} khách 1, 2, 3, 4, 6 có lần lượt 1.073, 49, 134, 30, 0 điểm (cách tính điểm của khách 1 ở mục \ref{sec:diem}), khớp từng dòng với view \ma{vw_DiemKhaDung}. \ma{fn_TinhDiemKhaDung(NULL)} trả về $-1$, \ma{fn_TinhDiemKhaDung(5)} trả về $-2$ (người dùng 5 chỉ là nhân viên). Khi đơn 5 của khách 3 được giao, điểm của khách 3 tăng từ 134 lên 188.
 
 \subsubsection{Hàm 2: \mt{fn_TinhTongThanhToan}}
 Người viết: Lê Viễn Bằng. Tính tổng thanh toán $T = H - V - U\cdot v + F$ của một đơn, với $v$ lấy từ chính sách \textbf{chốt} trên đơn (không phải chính sách hiện hành).
 \begin{itemize}[leftmargin=*,itemsep=0pt]
   \item \textbf{Kiểm tra tham số:} mã đơn NULL hoặc $\leq 0$ trả về $-1$; đơn không tồn tại trả về $-2$; đơn chưa có dòng chi tiết trả về $-3$.
   \item \textbf{Con trỏ, LOOP:} \ma{cur_ChiTiet} cộng dồn $H$ từ các dòng chi tiết; \ma{cur_Voucher} cộng dồn $V$ từ các voucher áp dụng.
-  \item \textbf{IF:} chặn $V$ không vượt $H$; báo $-3$ nếu không có dòng chi tiết nào.
+  \item \textbf{IF:} chặn $V$ không vượt $H$ (phòng thủ, vì RB6 đã bảo đảm); báo $-3$ nếu không có dòng chi tiết nào.
 \end{itemize}
+Mã $-3$ cũng là trường hợp phòng thủ: \ma{sp_TaoDonHang} luôn ghi ít nhất một dòng chi tiết (lỗi 50106 nếu danh sách rỗng) và chi tiết đơn không xóa được (50260), nên $-3$ chỉ xảy ra với đơn được ghi thẳng, không qua thủ tục. Ca F11 trong tệp kiểm thử của Bằng tạo một đơn như vậy trong giao dịch rồi \ma{ROLLBACK}, hàm trả đúng $-3$.
 
-\begin{lstlisting}[caption={Hàm fn\_TinhTongThanhToan (29\_fn\_tinh\_tong\_thanh\_toan.sql, trích)}]
+\begin{khoima}[caption={Hàm fn\_TinhTongThanhToan (29\_fn\_tinh\_tong\_thanh\_toan.sql, trích)}]
 IF @MaDonHang IS NULL OR @MaDonHang <= 0 RETURN -1;
 SELECT @DiemSuDung = d.DiemSuDung, @GiaTriMotDiem = cs.GiaTriMotDiem,
        @PhiVanChuyen = d.PhiVanChuyenChot
@@ -738,7 +846,8 @@ WHERE d.MaDonHang = @MaDonHang;
 IF @DiemSuDung IS NULL RETURN -2;
 
 DECLARE cur_ChiTiet CURSOR LOCAL FAST_FORWARD FOR
-    SELECT SoLuongMua, DonGiaLucDat FROM dbo.CHI_TIET_DON_HANG WHERE MaDonHang = @MaDonHang;
+    SELECT SoLuongMua, DonGiaLucDat FROM dbo.CHI_TIET_DON_HANG
+    WHERE MaDonHang = @MaDonHang;
 OPEN cur_ChiTiet;
 FETCH NEXT FROM cur_ChiTiet INTO @SoLuong, @DonGia;
 WHILE @@FETCH_STATUS = 0
@@ -749,21 +858,21 @@ BEGIN
 END;
 CLOSE cur_ChiTiet; DEALLOCATE cur_ChiTiet;
 IF @CoChiTiet = 0 RETURN -3;
--- cur_Voucher cong don TienGiamChot vao @V theo cung cach
+-- cur_Voucher cộng dồn TienGiamChot vào @V theo cùng cách
 ...
 IF @V > @H SET @V = @H;
 RETURN @H - @V - @DiemSuDung * @GiaTriMotDiem + @PhiVanChuyen;
-\end{lstlisting}
+\end{khoima}
 
 \begin{table}[H]
 \centering\small
 \renewcommand{\arraystretch}{1.15}
+\caption{Tổng thanh toán các đơn mẫu 1--5 (khớp cột TongThanhToan của vw\_TienDonHang)}
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
 \textbf{Đơn} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
 \ma{fn_TinhTongThanhToan} & 403.000 & 914.000 & 1.312.000 & 370.000 & 585.000 \\ \hline
 \end{tabular}
-\caption{Tổng thanh toán các đơn mẫu (khớp cột TongThanhToan của vw\_TienDonHang)}
 \end{table}
 Đơn 4 cho 370.000đ, đúng với ví dụ tính tay ở mục 1.2.2. Tham số NULL trả về $-1$, đơn 9999 không tồn tại trả về $-2$.
 
@@ -774,7 +883,7 @@ RETURN @H - @V - @DiemSuDung * @GiaTriMotDiem + @PhiVanChuyen;
 \section{HIỆN THỰC ỨNG DỤNG}
 
 \subsection{Công nghệ và kết nối cơ sở dữ liệu}
-Ứng dụng dạng web (người viết: Lê Viễn Bằng). Backend viết bằng Python 3 với FastAPI, kết nối trực tiếp tới cơ sở dữ liệu SQL Server \ma{BTL2} ở chương 1 qua thư viện \ma{pymssql}; giao diện là HTML, CSS, JavaScript thuần gọi API của backend. Mọi thao tác thêm, sửa, xóa biến thể gọi đúng ba thủ tục ở mục 2.1, màn hình danh sách gọi Q1, màn hình thống kê gọi Q2. Tên thủ tục và tham số lấy từ hằng số trong mã, giá trị người dùng nhập luôn được truyền dưới dạng tham số riêng nên không bị SQL injection. Lỗi do thủ tục \ma{THROW} (mã 50000--50999) được hiển thị nguyên văn cho người dùng.
+Ứng dụng dạng web (người viết: Lê Viễn Bằng). Backend viết bằng Python 3 với FastAPI, kết nối trực tiếp tới cơ sở dữ liệu SQL Server \ma{BTL2} ở chương 1 qua thư viện \ma{pymssql}; giao diện là HTML, CSS, JavaScript thuần gọi API của backend. Mọi thao tác thêm, sửa, xóa biến thể gọi đúng ba thủ tục ở mục 2.1, màn hình danh sách gọi Q1, màn hình thống kê gọi Q2. Tên thủ tục và tên tham số là hằng số trong mã; giá trị người dùng nhập không được ghép tay vào câu lệnh mà đi qua chỗ giữ \ma{%s} của \ma{pymssql}. Thư viện này thoát (escape) từng giá trị rồi chèn vào câu \ma{EXEC} ở phía máy khách trước khi gửi, tức không phải tham số hóa phía máy chủ; vì giá trị đã được thoát và phần còn lại của câu lệnh cố định, người dùng không chèn thêm được câu SQL khác. Lỗi do thủ tục \ma{THROW} (mã 50000--50999) được hiển thị nguyên văn cho người dùng.
 
 \begin{lstlisting}[language={},caption={Gọi thủ tục và kết nối cơ sở dữ liệu (app/backend/procedures.py, db.py, trích)}]
 PROCEDURES = {
@@ -801,7 +910,7 @@ def query(statement, params=(), *, procedure=None):
 \end{lstlisting}
 
 \subsection{Màn hình thêm, sửa, xóa}
-Nút ``Thêm biến thể'' mở hộp thoại nhập sản phẩm (chọn từ danh sách), mã biến thể, màu, cỡ, giá, tồn kho; nút ``Sửa'' trên một dòng mở cùng hộp thoại với hai ô khóa bị khóa lại. Giao diện kiểm tra trước các ô bắt buộc và giá trị số theo đúng ràng buộc của CSDL; mọi kiểm tra nghiệp vụ còn lại do thủ tục thực hiện và thông báo lỗi của thủ tục được hiển thị ngay trong hộp thoại. Nút ``Xóa'' hỏi xác nhận rồi gọi \ma{sp_XoaBienThe}.
+Nút ``Thêm biến thể'' mở hộp thoại nhập sản phẩm (chọn từ danh sách), mã biến thể, màu, cỡ, giá, tồn kho; nút ``Sửa'' trên một dòng mở cùng hộp thoại với hai ô khóa chính bị vô hiệu hóa (Hình \ref{fig:sua}). Giao diện kiểm tra trước các ô bắt buộc và giá trị số theo đúng ràng buộc của CSDL; mọi kiểm tra nghiệp vụ còn lại do thủ tục thực hiện và thông báo lỗi của thủ tục được hiển thị ngay trong hộp thoại. Nút ``Xóa'' hỏi xác nhận rồi gọi \ma{sp_XoaBienThe}.
 
 \begin{figure}[H]
 \centering
@@ -823,6 +932,26 @@ Dữ liệu được kiểm tra ở hai lớp. Lớp giao diện chặn ngay cá
 \caption{Thông báo lỗi trùng khóa từ thủ tục sp\_ThemBienThe (mã 50012)}\label{fig:loi}
 \end{figure}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{app-sua.png}
+\caption{Hộp thoại sửa biến thể (1, DEN-M): hai ô khóa chính bị vô hiệu hóa}\label{fig:sua}
+\end{figure}
+
+Nút ``Xóa'' mở hộp xác nhận (Hình \ref{fig:xoa}); nếu thủ tục \ma{sp_XoaBienThe} từ chối, thông báo của thủ tục hiện ngay trên màn hình (Hình \ref{fig:xoaloi}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{app-xoa.png}
+\caption{Hộp xác nhận trước khi xóa biến thể}\label{fig:xoa}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{app-xoa-loi.png}
+\caption{Thủ tục sp\_XoaBienThe từ chối xóa biến thể đã có trong đơn hàng (mã 50031)}\label{fig:xoaloi}
+\end{figure}
+
 \subsection{Màn hình danh sách}
 Trang ``Biến thể sản phẩm'' gọi Q1 \ma{sp_TimBienThe} với tham số người dùng nhập: ô từ khóa, hộp chọn danh mục và thương hiệu, hai ô giá, ô ``Chỉ còn hàng'' và hộp chọn kiểu sắp xếp. Mỗi dòng có nút sửa, xóa và nút $+/-$ để chỉnh nhanh tồn kho (gọi \ma{sp_SuaBienThe}). Khi xóa biến thể đã có trong đơn hoặc đang trong giỏ, giao diện hiện đúng thông báo của thủ tục, ví dụ ``Không thể xóa biến thể (1, DEN-M): đã xuất hiện trong 1 đơn hàng \dots''.
 
@@ -833,12 +962,24 @@ Trang ``Biến thể sản phẩm'' gọi Q1 \ma{sp_TimBienThe} với tham số 
 \end{figure}
 
 \subsection{Màn hình minh họa thủ tục hoặc hàm khác}
-Trang ``Thống kê bán hàng'' gọi Q2 \ma{sp_ThongKeBanTheoSanPham}: người dùng chọn danh mục, thương hiệu, khoảng ngày bằng ô chọn ngày, nhập số lượng và doanh thu tối thiểu (tham số của \ma{HAVING}); bấm tiêu đề cột để đổi thứ tự. Ngoài ra, trang ``Điểm khả dụng'' gọi hàm \ma{fn_TinhDiemKhaDung} và trang chi tiết đơn hàng hiển thị tổng thanh toán tính bằng \ma{fn_TinhTongThanhToan}.
+Trang ``Thống kê bán hàng'' gọi Q2 \ma{sp_ThongKeBanTheoSanPham}: người dùng chọn danh mục, thương hiệu, khoảng ngày bằng ô chọn ngày, nhập số lượng và doanh thu tối thiểu (tham số của \ma{HAVING}); bấm tiêu đề cột để đổi thứ tự. Ngoài ra, trang ``Điểm khả dụng'' gọi hàm \ma{fn_TinhDiemKhaDung} (Hình \ref{fig:diem}) và hộp chi tiết đơn hàng hiển thị tổng thanh toán tính bằng \ma{fn_TinhTongThanhToan} (Hình \ref{fig:chitiet}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{app-thong-ke.png}
 \caption{Màn hình thống kê bán hàng gọi thủ tục Q2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{app-diem.png}
+\caption{Trang điểm khả dụng gọi hàm fn\_TinhDiemKhaDung}\label{fig:diem}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{app-chi-tiet-don.png}
+\caption{Chi tiết đơn hàng 4 với tổng thanh toán từ hàm fn\_TinhTongThanhToan}\label{fig:chitiet}
 \end{figure}
 
 % =============================================================================
@@ -848,19 +989,24 @@ Trang ``Thống kê bán hàng'' gọi Q2 \ma{sp_ThongKeBanTheoSanPham}: ngườ
 \section{KẾT LUẬN}
 \subsection{Kết quả đạt được}
 \begin{itemize}[leftmargin=*]
-  \item Hiện thực đủ 22 bảng của lược đồ sau điều chỉnh với 22 khóa chính, 26 khóa ngoại, 11 ràng buộc \ma{UNIQUE}, 43 ràng buộc \ma{CHECK} và 12 giá trị mặc định; 17 ràng buộc ngữ nghĩa của BTL1 cùng 4 ràng buộc bổ sung đều được bảo đảm ở mức CSDL.
-  \item Dữ liệu mẫu có nghĩa, mỗi bảng từ 5 dòng trở lên, được chính các trigger kiểm tra khi nạp.
-  \item 14 trigger, 10 thủ tục, 5 hàm và 2 view; trong đó các đối tượng theo yêu cầu đề là 3 thủ tục thêm / sửa / xóa, 2 trigger (ràng buộc nghiệp vụ và thuộc tính dẫn xuất), 2 thủ tục truy vấn và 2 hàm có con trỏ.
-  \item 235 ca kiểm thử tự động chạy từ cơ sở dữ liệu rỗng, tất cả đạt; kiểm thử hai phiên đặt và hủy đơn đồng thời đạt.
+  \item Hiện thực đủ 22 bảng của lược đồ sau điều chỉnh với 22 khóa chính, 26 khóa ngoại, 11 ràng buộc \ma{UNIQUE}, 44 ràng buộc \ma{CHECK}, 12 giá trị mặc định và 2 chỉ mục lọc duy nhất. 17 ràng buộc ngữ nghĩa của BTL1 cùng 5 ràng buộc bổ sung được hiện thực trong CSDL: phần lớn đúng với mọi câu lệnh DML; riêng RB3, RB11, RB17 được kiểm lúc tạo đơn trong \ma{sp_TaoDonHang} và được giữ đúng về sau nhờ các trigger khóa dữ liệu chốt (mục 1.4).
+  \item Dữ liệu mẫu có nghĩa, mỗi bảng từ 5 dòng trở lên, đơn hàng ở đủ 6 trạng thái, được chính các trigger kiểm tra khi nạp.
+  \item 17 trigger, 10 thủ tục, 5 hàm và 2 view (Phụ lục D); trong đó các đối tượng theo yêu cầu đề là 3 thủ tục thêm / sửa / xóa, 2 trigger (ràng buộc nghiệp vụ và thuộc tính dẫn xuất), 2 thủ tục truy vấn và 2 hàm có con trỏ.
+  \item 255 ca kiểm thử tự động chạy từ cơ sở dữ liệu rỗng, tất cả đạt; hai cặp kiểm thử hai phiên đồng thời (cùng tiêu điểm; hủy và đặt cùng biến thể) đạt.
   \item Ứng dụng web kết nối trực tiếp tới cơ sở dữ liệu, gọi đúng các thủ tục và hàm, hiển thị thông báo lỗi cụ thể của CSDL.
 \end{itemize}
 
-\subsection{Hạn chế và hướng phát triển}
+\subsection{Hạn chế và hướng phát triển}\label{sec:hanche}
 \begin{itemize}[leftmargin=*]
-  \item Các tham số chính sách điểm (1\%, 100đ/điểm, 30\%, 5 điểm/ngày) là đề xuất của nhóm để minh họa, cần xác nhận lại theo quy định thực tế.
-  \item Ứng dụng chưa có đăng nhập và phân quyền: trang đặt hàng đóng vai một khách hàng mẫu, trang quản lý đơn chọn nhân viên từ danh sách.
-  \item Cờ phiên dùng để bảo đảm total specialization có thể bị giả nếu người dùng có quyền gọi trực tiếp \ma{sp_set_session_context}; khi triển khai thật cần thu hồi quyền ghi trực tiếp của tài khoản ứng dụng.
-  \item Có thể mở rộng: thanh toán trực tuyến, gợi ý sản phẩm theo lịch sử mua, báo cáo doanh thu theo thời gian.
+  \item Các tham số của chính sách hiện hành (1\%, 100đ/điểm, 30\%, 5 điểm/ngày) và bốn phiên bản trước đó là đề xuất của nhóm để minh họa, cần xác nhận lại theo quy định thực tế.
+  \item Điểm không lưu kèm giá trị tiền: mỗi điểm được tiêu theo $v$ của chính sách chốt trên đơn mới. Các phiên bản hiện có đều giữ $v$ = 100đ; nếu đổi $v$ thì giá trị của toàn bộ điểm cũ đổi theo. Muốn tránh, cần lưu điểm theo từng đợt tích kèm $v$ lúc tích.
+  \item Ứng dụng chưa có đăng nhập và phân quyền: trang đặt hàng đóng vai một khách hàng mẫu, trang quản lý đơn chọn nhân viên từ danh sách. Vì vậy thưởng đăng nhập $L$ chưa phát sinh từ ứng dụng; thủ tục \ma{sp_DiemDanhDangNhap} mới được gọi trong dữ liệu mẫu và kiểm thử.
+  \item Câu \ma{INSERT} thẳng vào \ma{DON_HANG} không bị chặn (mục 1.4); RB3, RB11, RB17 chỉ được bảo đảm khi đơn được tạo qua \ma{sp_TaoDonHang}. Khi triển khai, tài khoản ứng dụng chỉ được cấp quyền \ma{EXECUTE} trên các thủ tục, không được ghi trực tiếp vào bảng.
+  \item Cờ phiên dùng để bảo đảm total specialization có thể bị giả nếu người dùng có quyền gọi trực tiếp \ma{sp_set_session_context}; lý do và cách khắc phục giống mục trên.
+  \item Quy tắc giá biến thể 50\%--200\% giá niêm yết chỉ được kiểm khi thêm, sửa biến thể; sửa \ma{SAN_PHAM.GiaNiemYet} về sau không kiểm lại các biến thể đã có.
+  \item Nút $+/-$ tồn kho trên giao diện tính số tồn mới từ giá trị đã tải về rồi gửi cả số đó qua \ma{sp_SuaBienThe}; hai người bấm cùng lúc có thể ghi đè nhau (mất cập nhật). Hướng sửa: thêm thủ tục cộng, trừ tồn kho ngay trong CSDL (\ma{TonKhoRieng = TonKhoRieng + @ChenhLech}).
+  \item Collation \ma{SQL_Latin1_General_CP1_CI_AS} phân biệt dấu, nên gõ ``ao'' không tìm ra ``Áo''. Muốn tìm không dấu cần so theo collation \ma{_AI} hoặc lưu thêm cột tên không dấu.
+  \item Có thể mở rộng: thanh toán trực tuyến, đổi trả hàng (dùng hai cột địa chỉ lấy hàng, trả hàng), gợi ý sản phẩm theo lịch sử mua, báo cáo doanh thu theo thời gian.
 \end{itemize}
 
 % =============================================================================
@@ -880,26 +1026,100 @@ Trang ``Thống kê bán hàng'' gọi Q2 \ma{sp_ThongKeBanTheoSanPham}: ngườ
 Hướng dẫn chi tiết cho Windows và macOS nằm trong \ma{README.md} và \ma{app/README.md}.
 
 \subsection*{B. Mã nguồn và kiểm thử}
-Toàn bộ mã nguồn: \url{https://github.com/hanestuamante/BTL_DB}. Thư mục \ma{sql/} chứa script tạo bảng, ràng buộc, thủ tục, trigger, hàm, dữ liệu mẫu và kiểm thử; \ma{app/} chứa ứng dụng; \ma{docs/} chứa đặc tả nghiệp vụ, mô tả CSDL, hình EERD và lược đồ.
+Toàn bộ mã nguồn: \url{https://github.com/hanestuamante/BTL_DB}. Mỗi tệp kiểm thử in bảng tổng hợp; tệp nào có ca không đạt thì báo lỗi và dừng. Thư mục \ma{sql/} chứa script tạo bảng, ràng buộc, thủ tục, trigger, hàm, dữ liệu mẫu và kiểm thử; \ma{app/} chứa ứng dụng; \ma{docs/} chứa đặc tả nghiệp vụ, mô tả CSDL, hình EERD và lược đồ.
 
 \begin{table}[H]
 \centering\small
 \renewcommand{\arraystretch}{1.15}
+\caption{Kết quả kiểm thử tự động (07/12/2026)}
 \begin{tabular}{|l|c|l|}
 \hline
 \textbf{Tệp kiểm thử} & \textbf{Số ca đạt} & \textbf{Người viết} \\ \hline
-\ma{90_kiem_thu_cau_truc_rang_buoc.sql} & 50/50 & Hưng \\ \hline
+\ma{90_kiem_thu_cau_truc_rang_buoc.sql} & 55/55 & Hưng \\ \hline
 \ma{90_kiem_thu_crud_q1.sql} & 50/50 & Khanh \\ \hline
-\ma{90_kiem_thu_dan_xuat_nghiep_vu.sql} & 18/18 & Hưng \\ \hline
+\ma{90_kiem_thu_dan_xuat_nghiep_vu.sql} & 28/28 & Hưng \\ \hline
 \ma{90_kiem_thu_don_hang_diem.sql} & 75/75 & Đại \\ \hline
-\ma{90_kiem_thu_thong_ke_thanh_toan.sql} & 42/42 & Bằng \\ \hline
+\ma{90_kiem_thu_thong_ke_thanh_toan.sql} & 47/47 & Bằng \\ \hline
+\textbf{Tổng} & \textbf{255/255} & \\ \hline
 \ma{91_...} -- \ma{94_...} (hai phiên đồng thời) & đạt & Đại \\ \hline
 \end{tabular}
-\caption{Kết quả kiểm thử tự động (01/12/2026)}
 \end{table}
 
 \subsection*{C. Từ điển dữ liệu}
 Ký hiệu: PK khóa chính, FK khóa ngoại, NN = NOT NULL, N = cho phép NULL.
 \input{tu-dien-du-lieu}
+
+\subsection*{D. Danh sách trigger, thủ tục, hàm và view}
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.0cm}|>{\raggedright\arraybackslash}p{5.6cm}|>{\raggedright\arraybackslash}p{2.5cm}|}
+\caption{17 trigger, 10 thủ tục, 5 hàm và 2 view của CSDL BTL2}\label{tab:doituong}\\
+\hline
+\textbf{Đối tượng} & \textbf{Vai trò} & \textbf{Tệp, người viết} \\ \hline
+\endfirsthead
+\hline
+\textbf{Đối tượng} & \textbf{Vai trò} & \textbf{Tệp, người viết} \\ \hline
+\endhead
+\multicolumn{3}{|l|}{\textbf{Trigger (17)}} \\ \hline
+\ma{trg_NguoiDung_KiemTra} & chỉ tạo người dùng qua \ma{sp_TaoNguoiDung}; khách có ngày sinh, đủ 13 tuổi (RB4) & 15, Hưng \\ \hline
+\ma{trg_KhachHang_KiemTraVaiTro} & RB4 khi thêm vai trò khách; không mất vai trò cuối; không chuyển vai trò & 15, Hưng \\ \hline
+\ma{trg_NhanVien_KiemTraVaiTro} & không mất vai trò cuối; không chuyển mã nhân viên & 15, Hưng \\ \hline
+\ma{trg_DanhMuc_KhongVongLap} & RB9: cây danh mục không có vòng lặp & 15, Hưng \\ \hline
+\ma{trg_DanhGia_KiemTraQuyen} & RB1 (trigger nghiệp vụ theo yêu cầu đề) & 21, Đại \\ \hline
+\ma{trg_ApDungKhuyenMai_KiemTra} & RB5, RB6, RB8 & 21, Đại \\ \hline
+\ma{trg_DonHang_KiemTra} & chính sách chốt hợp lệ; đã giao, đã hủy là trạng thái cuối & 21, Đại \\ \hline
+\ma{trg_NhatKy_ChiThem} & nhật ký chỉ được thêm & 21, Đại \\ \hline
+\ma{trg_NhatKy_KiemTraNhanVien} & RB16 & 21, Đại \\ \hline
+\ma{trg_ChinhSachDiem_KiemTra} & phiên bản chính sách không chồng lấn, không sửa khi đã chốt & 21, Đại \\ \hline
+\ma{trg_DiemDanh_KiemTraChinhSach} & chính sách chốt của lần điểm danh phải hiệu lực & 21, Đại \\ \hline
+\ma{trg_ChiTietDonHang_TongDaBan} & duy trì \ma{TongSoLuongDaBan} khi chi tiết đơn đổi (thuộc tính dẫn xuất theo yêu cầu đề) & 25, Hưng \\ \hline
+\ma{trg_DonHang_TongDaBan} & duy trì \ma{TongSoLuongDaBan} khi đơn vào, ra \ma{DA_GIAO} & 25, Hưng \\ \hline
+\ma{trg_SanPham_KiemTraDaBan} & chặn ghi tay \ma{TongSoLuongDaBan} sai & 25, Hưng \\ \hline
+\ma{trg_ChiTietDonHang_KhongSuaXoa} & chặn sửa, xóa chi tiết đơn (50260) & 26, Hưng \\ \hline
+\ma{trg_ApDungKhuyenMai_KhongSuaXoa} & chặn sửa, xóa voucher đã áp (50261) & 26, Hưng \\ \hline
+\ma{trg_DonHang_KhongSuaDuLieuChot} & chặn sửa điểm, khách, chính sách, ngày đặt của đơn (50262) & 26, Hưng \\ \hline
+\multicolumn{3}{|l|}{\textbf{Thủ tục (10)}} \\ \hline
+\ma{sp_TaoNguoiDung} & tạo người dùng cùng ít nhất một vai trò & 15, Hưng \\ \hline
+\ma{sp_BienThe_KiemTraDuLieu} & kiểm tra dữ liệu dùng chung cho thêm, sửa biến thể & 22, Đại \\ \hline
+\ma{sp_ThemBienThe}, \ma{sp_SuaBienThe}, \ma{sp_XoaBienThe} & thêm, sửa, xóa biến thể (mục 2.1) & 22, Đại \\ \hline
+\ma{sp_DiemDanhDangNhap} & thưởng đăng nhập tối đa một lần mỗi ngày & 23, Đại \\ \hline
+\ma{sp_TaoDonHang} & tạo đơn trong một giao dịch: RB3, RB11, RB17, voucher, chốt chính sách & 23, Đại \\ \hline
+\ma{sp_CapNhatTrangThaiDon} & chuyển trạng thái, hủy đơn (RB15, RB16), ghi nhật ký & 23, Đại \\ \hline
+\ma{sp_TimBienThe} & Q1 (mục 2.3.1) & 28, Khanh \\ \hline
+\ma{sp_ThongKeBanTheoSanPham} & Q2 (mục 2.3.2) & 30, Bằng \\ \hline
+\multicolumn{3}{|l|}{\textbf{Hàm (5) và view (2)}} \\ \hline
+\ma{fn_ThoiDiemVN} & thời điểm hiện tại theo giờ Việt Nam & 20, Đại \\ \hline
+\ma{fn_ChinhSachHieuLuc} & mã chính sách điểm hiệu lực tại một thời điểm & 20, Đại \\ \hline
+\ma{fn_KiemTraVoucher} & voucher đạt ngưỡng và còn hiệu lực (RB5, RB8) & 20, Đại \\ \hline
+\ma{fn_TinhDiemKhaDung} & điểm khả dụng của khách (mục 2.4.1) & 20, Đại \\ \hline
+\ma{fn_TinhTongThanhToan} & tổng thanh toán của đơn (mục 2.4.2) & 29, Bằng \\ \hline
+\ma{vw_TienDonHang} & $H$, $V$, $U$, $F$, $T$, $E$ của từng đơn & 20, Đại \\ \hline
+\ma{vw_DiemKhaDung} & điểm khả dụng của mọi khách, đối chiếu với hàm & 20, Đại \\ \hline
+\end{longtable}}
+
+\subsection*{E. Phân công công việc}
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{10.3cm}|}
+\caption{Phân công công việc trong nhóm}\label{tab:phancong}\\
+\hline
+\textbf{Thành viên} & \textbf{Phần việc chính} \\ \hline
+\endfirsthead
+\hline
+\textbf{Thành viên} & \textbf{Phần việc chính} \\ \hline
+\endhead
+Khưu Huỳnh Gia Hưng (2452422) & Điều chỉnh thiết kế theo góp ý BTL1 (thực thể yếu, chuyên biệt hóa, từ điển dữ liệu); EERD và lược đồ quan hệ; chốt hệ quản trị, quy ước và thứ tự chạy; câu lệnh tạo bảng miền người dùng, sản phẩm; ràng buộc liên bảng (tệp 15); trigger thuộc tính dẫn xuất (tệp 25); khóa dữ liệu chốt của đơn (tệp 26); dữ liệu mẫu người dùng; kiểm thử cấu trúc, ràng buộc, dẫn xuất; rà soát giao dịch tạo đơn \\ \hline
+Võ Quốc Đại (2410649) & Đặc tả nghiệp vụ điểm; câu lệnh tạo bảng miền đơn hàng, điểm; hàm, view điểm (tệp 20); trigger đơn hàng, đánh giá (tệp 21); ba thủ tục thêm, sửa, xóa biến thể (tệp 22); điểm danh, tạo đơn, chuyển trạng thái (tệp 23); dữ liệu mẫu đơn hàng; kiểm thử đơn hàng, điểm và hai phiên đồng thời \\ \hline
+Lê Viễn Bằng (2410323) & Hàm \ma{fn_TinhTongThanhToan} (tệp 29); thủ tục Q2 (tệp 30); dữ liệu mẫu sản phẩm và hợp nhất dữ liệu mẫu; ứng dụng web (backend FastAPI, giao diện); kiểm thử thống kê, thanh toán và kiểm thử qua giao diện \\ \hline
+Hoàng Đình Vĩnh Khanh (2411492) & Thủ tục Q1 (tệp 28); kiểm thử độc lập ba thủ tục thêm, sửa, xóa và Q1; chạy lại toàn bộ từ cơ sở dữ liệu rỗng; báo cáo, đọc lại và kiểm thử tổng hợp \\ \hline
+\end{longtable}}
+
+\section*{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{section}{TÀI LIỆU THAM KHẢO}
+\begin{enumerate}[label={[\arabic*]}, leftmargin=*]
+  \item R. Elmasri, S. B. Navathe, \textit{Fundamentals of Database Systems}, 7th ed., Pearson, 2016.
+  \item Microsoft, \textit{Transact-SQL reference (Database Engine)}: CREATE TABLE, CREATE TRIGGER, CREATE PROCEDURE, CREATE FUNCTION, THROW, table hints (UPDLOCK, HOLDLOCK), sp\_set\_session\_context. \url{https://learn.microsoft.com/sql/t-sql/}
+  \item Microsoft, \textit{Transaction locking and row versioning guide}. \url{https://learn.microsoft.com/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide}
+  \item FastAPI documentation. \url{https://fastapi.tiangolo.com/}
+  \item pymssql documentation. \url{https://pymssql.readthedocs.io/}
+\end{enumerate}
 
 \end{document}

@@ -40,16 +40,16 @@ BEGIN
 
     IF @GiaMin > @GiaMax
     BEGIN
-        SET @Loi = CONCAT(N'Giá tối thiểu (', FORMAT(@GiaMin, 'N0'), N'đ) không được lớn hơn giá tối đa (',
-                          FORMAT(@GiaMax, 'N0'), N'đ).');
+        SET @Loi = CONCAT(N'Giá tối thiểu (', FORMAT(@GiaMin, 'N0', 'vi-VN'), N'đ) không được lớn hơn giá tối đa (',
+                          FORMAT(@GiaMax, 'N0', 'vi-VN'), N'đ).');
         SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50602, @Loi, 1;
     END;
 
-    IF @SapXep NOT IN ('TEN', 'GIA_TANG', 'GIA_GIAM', 'TON_KHO', 'TON_KHO_TANG')
+    IF @SapXep NOT IN ('TEN', 'GIA_TANG', 'GIA_GIAM', 'TON_KHO_GIAM', 'TON_KHO_TANG')
     BEGIN
         SET @Loi = CONCAT(N'Kiểu sắp xếp "', @SapXep,
-                          N'" không hợp lệ. Chỉ nhận: TEN, GIA_TANG, GIA_GIAM, TON_KHO, TON_KHO_TANG.');
+                          N'" không hợp lệ. Chỉ nhận: TEN, GIA_TANG, GIA_GIAM, TON_KHO_TANG, TON_KHO_GIAM.');
         SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50603, @Loi, 1;
     END;
@@ -93,7 +93,7 @@ BEGIN
         CASE @SapXep WHEN 'GIA_TANG' THEN bt.GiaBanRieng END ASC,
         CASE @SapXep WHEN 'GIA_GIAM' THEN bt.GiaBanRieng END DESC,
         CASE @SapXep WHEN 'TON_KHO_TANG' THEN bt.TonKhoRieng END ASC,
-        CASE @SapXep WHEN 'TON_KHO' THEN bt.TonKhoRieng END DESC,
+        CASE @SapXep WHEN 'TON_KHO_GIAM' THEN bt.TonKhoRieng END DESC,
         sp.TenSanPham, bt.MaSanPham, bt.MaBienTheNoiBo
     OPTION (MAXRECURSION 0);
 END;

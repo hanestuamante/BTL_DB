@@ -154,7 +154,7 @@ GO
    ===================================================================== */
 -- Q1 sp_TimBienThe (Khanh): ≥ 2 bảng, WHERE + ORDER BY, lấy từ bảng của câu 2.1
 EXEC dbo.sp_TimBienThe @TuKhoa = N'áo', @SapXep = 'GIA_GIAM';                     -- 4 dòng
-EXEC dbo.sp_TimBienThe @MaDanhMuc = 1, @ChiConHang = 1, @SapXep = 'TON_KHO';       -- Thời trang + danh mục con
+EXEC dbo.sp_TimBienThe @MaDanhMuc = 1, @ChiConHang = 1, @SapXep = 'TON_KHO_GIAM';       -- Thời trang + danh mục con
 EXEC dbo.sp_TimBienThe @MaThuongHieu = 5, @GiaMin = 100000, @GiaMax = 200000;      -- 2 dòng cáp sạc
 GO
 BEGIN TRY EXEC dbo.sp_TimBienThe @GiaMin = 500000, @GiaMax = 100000; END TRY        -- 50602
@@ -162,7 +162,10 @@ BEGIN CATCH SELECT ERROR_NUMBER() AS MaLoi, ERROR_MESSAGE() AS ThongBao; END CAT
 GO
 -- Q2 sp_ThongKeBanTheoSanPham (Bằng): aggregate, GROUP BY, HAVING, WHERE, ORDER BY
 EXEC dbo.sp_ThongKeBanTheoSanPham @TuNgay = '2026-01-01', @DenNgay = '2026-11-18'; -- 4 sản phẩm, 3.094.000đ
-EXEC dbo.sp_ThongKeBanTheoSanPham @MaDanhMuc = 1, @SoLuongToiThieu = 2;            -- HAVING lọc theo số lượng
+EXEC dbo.sp_ThongKeBanTheoSanPham @SoLuongToiThieu = 2;                            -- HAVING bỏ SP3, SP5 (bán 1)
+GO
+BEGIN TRY EXEC dbo.sp_ThongKeBanTheoSanPham @TuNgay = '2026-12-31', @DenNgay = '2026-01-01'; END TRY -- 50401
+BEGIN CATCH SELECT ERROR_NUMBER() AS MaLoi, ERROR_MESSAGE() AS ThongBao; END CATCH;
 GO
 
 /* =====================================================================

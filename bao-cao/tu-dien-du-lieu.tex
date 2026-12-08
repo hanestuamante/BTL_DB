@@ -1,6 +1,6 @@
 \subsubsection*{NGUOI\_\allowbreak{}DUNG}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaNguoiDung & INT & NN & \texttt{PK\_\allowbreak{}NGUOI\_\allowbreak{}DUNG} & định danh; không dùng IDENTITY để dữ liệu mẫu giữ đúng mã mà file 40 tham chiếu \\ \hline
 TenDangNhap & VARCHAR(50) & NN & \texttt{UQ\_\allowbreak{}NGUOI\_\allowbreak{}DUNG\_\allowbreak{}TenDangNhap} & tên đăng nhập không trùng \\ \hline
@@ -15,20 +15,20 @@ AnhDaiDien & VARCHAR(255) & N &  & không bắt buộc \\ \hline
 \end{longtable}}
 \subsubsection*{SDT\_\allowbreak{}LIEN\_\allowbreak{}LAC}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaNguoiDung & INT & NN & \texttt{PK\_\allowbreak{}SDT\_\allowbreak{}LIEN\_\allowbreak{}LAC}; \texttt{FK\_\allowbreak{}SDT\_\allowbreak{}LIEN\_\allowbreak{}LAC\_\allowbreak{}NGUOI\_\allowbreak{}DUNG} $\rightarrow$ \texttt{NGUOI\_\allowbreak{}DUNG}, ON DELETE CASCADE & thuộc tính đa trị của người dùng \\ \hline
 SoDienThoai & VARCHAR(15) & NN & thuộc PK; \texttt{CK\_\allowbreak{}SDT\_\allowbreak{}LIEN\_\allowbreak{}LAC\_\allowbreak{}So}: 10 chữ số &  \\ \hline
 \end{longtable}}
 \subsubsection*{KHACH\_\allowbreak{}HANG}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
-MaNguoiDung & INT & NN & \texttt{PK\_\allowbreak{}KHACH\_\allowbreak{}HANG}; \texttt{FK\_\allowbreak{}KHACH\_\allowbreak{}HANG\_\allowbreak{}NGUOI\_\allowbreak{}DUNG} $\rightarrow$ \texttt{NGUOI\_\allowbreak{}DUNG}, ON DELETE CASCADE & lớp con. Không còn cột \texttt{DiemTichLuy}: điểm khả dụng là thuộc tính dẫn xuất (\texttt{vw\_\allowbreak{}DiemKhaDung}, \texttt{fn\_\allowbreak{}TinhDiemKhaDung} của Đại) \\ \hline
+MaNguoiDung & INT & NN & \texttt{PK\_\allowbreak{}KHACH\_\allowbreak{}HANG}; \texttt{FK\_\allowbreak{}KHACH\_\allowbreak{}HANG\_\allowbreak{}NGUOI\_\allowbreak{}DUNG} $\rightarrow$ \texttt{NGUOI\_\allowbreak{}DUNG}, ON DELETE CASCADE & lớp con. Không còn cột \texttt{DiemTichLuy}: điểm khả dụng là thuộc tính dẫn xuất (\texttt{vw\_\allowbreak{}DiemKhaDung}, \texttt{fn\_\allowbreak{}TinhDiem\allowbreak{}KhaDung} của Đại) \\ \hline
 \end{longtable}}
 \subsubsection*{NHAN\_\allowbreak{}VIEN}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaNguoiDung & INT & NN & \texttt{PK\_\allowbreak{}NHAN\_\allowbreak{}VIEN}; \texttt{FK\_\allowbreak{}NHAN\_\allowbreak{}VIEN\_\allowbreak{}NGUOI\_\allowbreak{}DUNG} $\rightarrow$ \texttt{NGUOI\_\allowbreak{}DUNG}, ON DELETE CASCADE & lớp con \\ \hline
 MaNhanVien & VARCHAR(10) & NN & \texttt{UQ\_\allowbreak{}NHAN\_\allowbreak{}VIEN\_\allowbreak{}MaNhanVien} & mã nội bộ; \texttt{NHAT\_\allowbreak{}KY\_\allowbreak{}XU\_\allowbreak{}LY\_\allowbreak{}DON} tham chiếu cột này \\ \hline
@@ -38,7 +38,7 @@ NgayVaoLam & DATE & NN & \texttt{CK\_\allowbreak{}NHAN\_\allowbreak{}VIEN\_\allo
 \end{longtable}}
 \subsubsection*{DIA\_\allowbreak{}CHI}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaDiaChi & INT & NN & \texttt{PK\_\allowbreak{}DIA\_\allowbreak{}CHI} &  \\ \hline
 MaKhachHang & INT & NN & \texttt{FK\_\allowbreak{}DIA\_\allowbreak{}CHI\_\allowbreak{}KHACH\_\allowbreak{}HANG} $\rightarrow$ \texttt{KHACH\_\allowbreak{}HANG} (không CASCADE); cùng \texttt{MaDiaChi} tạo \texttt{UQ\_\allowbreak{}DIA\_\allowbreak{}CHI\_\allowbreak{}MaDiaChi\_\allowbreak{}MaKhachHang} & liên kết Lưu địa chỉ (1:N). Cặp UNIQUE là đích của khóa ngoại ghép từ \texttt{DON\_\allowbreak{}HANG} (RB14) \\ \hline
@@ -47,14 +47,14 @@ SdtNguoiNhan & VARCHAR(15) & NN & \texttt{CK\_\allowbreak{}DIA\_\allowbreak{}CHI
 SoNha & NVARCHAR(20) & NN &  & thuộc tính tổ hợp Địa chỉ \\ \hline
 TenDuong & NVARCHAR(100) & NN &  &  \\ \hline
 Phuong & NVARCHAR(100) & NN &  &  \\ \hline
-TinhThanhPho & NVARCHAR(100) & NN &  & chuỗi ghép \texttt{SoNha TenDuong, Phuong, TinhThanhPho} dài tối đa 325 ký tự, vừa \texttt{DON\_\allowbreak{}HANG.DiaChiGiaoHang NVARCHAR(400)} \\ \hline
+TinhThanhPho & NVARCHAR(100) & NN &  & chuỗi ghép \texttt{SoNha TenDuong, Phuong, TinhThanhPho} dài tối đa 325 ký tự, vừa \texttt{DON\_\allowbreak{}HANG.\allowbreak{}DiaChiGiaoHang} \texttt{NVARCHAR(400)} \\ \hline
 LaMacDinh & BIT & NN & \texttt{DF\_\allowbreak{}DIA\_\allowbreak{}CHI\_\allowbreak{}LaMacDinh} = 0; index lọc \texttt{UX\_\allowbreak{}DIA\_\allowbreak{}CHI\_\allowbreak{}MotMacDinh} trên \texttt{(MaKhachHang) WHERE LaMacDinh = 1} & RB13: mỗi khách tối đa một địa chỉ mặc định. Ghi vào bảng có index lọc cần \texttt{QUOTED\_\allowbreak{}IDENTIFIER ON} (cờ \texttt{-I} của sqlcmd) \\ \hline
 LaDiaChiLayHang & BIT & NN & \texttt{DF\_\allowbreak{}DIA\_\allowbreak{}CHI\_\allowbreak{}LayHang} = 0 &  \\ \hline
 LaDiaChiTraHang & BIT & NN & \texttt{DF\_\allowbreak{}DIA\_\allowbreak{}CHI\_\allowbreak{}TraHang} = 0 &  \\ \hline
 \end{longtable}}
 \subsubsection*{DANH\_\allowbreak{}MUC}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaDanhMuc & INT & NN & \texttt{PK\_\allowbreak{}DANH\_\allowbreak{}MUC} &  \\ \hline
 TenDanhMuc & NVARCHAR(100) & NN & \texttt{UQ\_\allowbreak{}DANH\_\allowbreak{}MUC\_\allowbreak{}TenTrongCha}: \texttt{UNIQUE (MaDanhMucCha, TenDanhMuc)} & không có hai danh mục cùng tên dưới cùng một cha, kể cả hai danh mục gốc \\ \hline
@@ -62,14 +62,14 @@ MaDanhMucCha & INT & N & \texttt{FK\_\allowbreak{}DANH\_\allowbreak{}MUC\_\allow
 \end{longtable}}
 \subsubsection*{THUONG\_\allowbreak{}HIEU}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaThuongHieu & INT & NN & \texttt{PK\_\allowbreak{}THUONG\_\allowbreak{}HIEU} &  \\ \hline
 TenThuongHieu & NVARCHAR(100) & NN & \texttt{UQ\_\allowbreak{}THUONG\_\allowbreak{}HIEU\_\allowbreak{}Ten} &  \\ \hline
 \end{longtable}}
 \subsubsection*{SAN\_\allowbreak{}PHAM}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaSanPham & INT & NN & \texttt{PK\_\allowbreak{}SAN\_\allowbreak{}PHAM} &  \\ \hline
 TenSanPham & NVARCHAR(200) & NN &  &  \\ \hline
@@ -81,14 +81,14 @@ MaDanhMuc & INT & NN & \texttt{FK\_\allowbreak{}SAN\_\allowbreak{}PHAM\_\allowbr
 \end{longtable}}
 \subsubsection*{HINH\_\allowbreak{}ANH\_\allowbreak{}SAN\_\allowbreak{}PHAM}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaSanPham & INT & NN & \texttt{PK\_\allowbreak{}HINH\_\allowbreak{}ANH\_\allowbreak{}SAN\_\allowbreak{}PHAM}; \texttt{FK\_\allowbreak{}HINH\_\allowbreak{}ANH\_\allowbreak{}SAN\_\allowbreak{}PHAM} $\rightarrow$ \texttt{SAN\_\allowbreak{}PHAM}, ON DELETE CASCADE & thuộc tính đa trị của sản phẩm \\ \hline
 DuongDanHinhAnh & VARCHAR(400) & NN & thuộc PK &  \\ \hline
 \end{longtable}}
 \subsubsection*{BIEN\_\allowbreak{}THE\_\allowbreak{}SAN\_\allowbreak{}PHAM}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaSanPham & INT & NN & \texttt{PK\_\allowbreak{}BIEN\_\allowbreak{}THE\_\allowbreak{}SAN\_\allowbreak{}PHAM}; \texttt{FK\_\allowbreak{}BIEN\_\allowbreak{}THE\_\allowbreak{}SAN\_\allowbreak{}PHAM} $\rightarrow$ \texttt{SAN\_\allowbreak{}PHAM} (không CASCADE) & thực thể yếu, phần khóa của thực thể chủ \\ \hline
 MaBienTheNoiBo & VARCHAR(20) & NN & thuộc PK; \texttt{CK\_\allowbreak{}BIEN\_\allowbreak{}THE\_\allowbreak{}MaDinhDang}: khác rỗng, chỉ gồm \texttt{A--Z}, \texttt{0--9}, \texttt{-} & khóa riêng phần; cùng quy tắc với lỗi 50004 của \texttt{sp\_\allowbreak{}ThemBienThe} \\ \hline
@@ -99,16 +99,16 @@ GiaBanRieng & DECIMAL(14,2) & NN & \texttt{CK\_\allowbreak{}BIEN\_\allowbreak{}T
 \end{longtable}}
 \subsubsection*{PHUONG\_\allowbreak{}THUC\_\allowbreak{}VAN\_\allowbreak{}CHUYEN}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaPhuongThucVC & INT & NN & PK & định danh \\ \hline
 TenPhuongThucVC & NVARCHAR(100) & NN & UNIQUE & hiển thị, không trùng \\ \hline
-PhiVanChuyenThamChieu & DECIMAL(14,2) & NN & CHECK $\geq$ 0 & phí tham chiếu khi chốt đơn \\ \hline
+PhiVanChuyen\allowbreak{}ThamChieu & DECIMAL(14,2) & NN & CHECK $\geq$ 0 & phí tham chiếu khi chốt đơn \\ \hline
 ThoiLuongGiaoDuKien & INT & NN & CHECK > 0 (ngày) & tính ngày giao dự kiến \\ \hline
 \end{longtable}}
 \subsubsection*{PHUONG\_\allowbreak{}THUC\_\allowbreak{}THANH\_\allowbreak{}TOAN}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaPhuongThucTT & INT & NN & PK &  \\ \hline
 TenPhuongThucTT & NVARCHAR(100) & NN & UNIQUE &  \\ \hline
@@ -116,7 +116,7 @@ LaThanhToanKhiNhan & BIT & NN & DEFAULT 0 & xác định trạng thái đầu c�
 \end{longtable}}
 \subsubsection*{CHINH\_\allowbreak{}SACH\_\allowbreak{}DIEM}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaChinhSach & INT & NN & PK & phiên bản \\ \hline
 TenChinhSach & NVARCHAR(100) & NN &  & mô tả \\ \hline
@@ -129,7 +129,7 @@ DiemThuongDangNhap & INT & NN & CHECK $\geq$ 0 & L \\ \hline
 \end{longtable}}
 \subsubsection*{DIEM\_\allowbreak{}DANH\_\allowbreak{}DANG\_\allowbreak{}NHAP}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaKhachHang & INT & NN & PK, FK $\rightarrow$ KHACH\_\allowbreak{}HANG &  \\ \hline
 NgayTinhThuongVN & DATE & NN & PK; CHECK = ngày của ThoiDiemDangNhap & tối đa 1 lần/ngày \\ \hline
@@ -138,7 +138,7 @@ MaChinhSachDiemChot & INT & NN & FK $\rightarrow$ CHINH\_\allowbreak{}SACH\_\all
 \end{longtable}}
 \subsubsection*{KHUYEN\_\allowbreak{}MAI}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaVoucher & VARCHAR(20) & NN & PK &  \\ \hline
 TenChuongTrinh & NVARCHAR(200) & NN &  &  \\ \hline
@@ -149,7 +149,7 @@ NgayKetThuc & DATETIME2(0) & NN & CHECK > NgayBatDau & RB7 \\ \hline
 \end{longtable}}
 \subsubsection*{GIO\_\allowbreak{}HANG}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaKhachHang & INT & NN & PK, FK $\rightarrow$ KHACH\_\allowbreak{}HANG &  \\ \hline
 MaSanPham & INT & NN & PK, FK ghép $\rightarrow$ BIEN\_\allowbreak{}THE\_\allowbreak{}SAN\_\allowbreak{}PHAM & biến thể là thực thể yếu \\ \hline
@@ -158,7 +158,7 @@ SoLuongDuMua & INT & NN & CHECK > 0 &  \\ \hline
 \end{longtable}}
 \subsubsection*{DON\_\allowbreak{}HANG}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaDonHang & INT IDENTITY & NN & PK &  \\ \hline
 NgayDatHang & DATETIME2(0) & NN & DEFAULT giờ VN hiện tại &  \\ \hline
@@ -171,11 +171,11 @@ TenNguoiNhan, DiaChiGiaoHang, SdtNguoiNhan & NVARCHAR / VARCHAR & NN & SĐT: CHE
 MaKhachHang & INT & NN & FK $\rightarrow$ KHACH\_\allowbreak{}HANG &  \\ \hline
 MaDiaChi & INT & NN & FK ghép (MaDiaChi, MaKhachHang) $\rightarrow$ DIA\_\allowbreak{}CHI & RB14 \\ \hline
 MaPhuongThucVC, MaPhuongThucTT & INT & NN & FK &  \\ \hline
-MaChinhSachDiemChot & INT & NN & FK $\rightarrow$ CHINH\_\allowbreak{}SACH\_\allowbreak{}DIEM & thay \texttt{TyLeQuyDoiDiemChot} \\ \hline
+MaChinhSachDiemChot & INT & NN & FK $\rightarrow$ CHINH\_\allowbreak{}SACH\_\allowbreak{}DIEM & thay \texttt{TyLeQuyDoi\allowbreak{}DiemChot} \\ \hline
 \end{longtable}}
 \subsubsection*{CHI\_\allowbreak{}TIET\_\allowbreak{}DON\_\allowbreak{}HANG}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaDonHang & INT & NN & PK, FK $\rightarrow$ DON\_\allowbreak{}HANG & thực thể yếu \\ \hline
 SoThuTuDong & INT & NN & PK (khóa riêng phần), CHECK > 0 &  \\ \hline
@@ -186,7 +186,7 @@ MaSanPham, MaBienTheNoiBo & INT, VARCHAR(20) & NN & FK ghép $\rightarrow$ BIEN\
 \end{longtable}}
 \subsubsection*{AP\_\allowbreak{}DUNG\_\allowbreak{}KHUYEN\_\allowbreak{}MAI}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaDonHang & INT & NN & PK, FK $\rightarrow$ DON\_\allowbreak{}HANG &  \\ \hline
 MaVoucher & VARCHAR(20) & NN & PK, FK $\rightarrow$ KHUYEN\_\allowbreak{}MAI &  \\ \hline
@@ -194,7 +194,7 @@ TienGiamChot & DECIMAL(14,2) & NN & CHECK > 0 & RB6 (phần liên bảng ở tri
 \end{longtable}}
 \subsubsection*{DANH\_\allowbreak{}GIA}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaDanhGia & INT IDENTITY & NN & PK &  \\ \hline
 SoSao & TINYINT & NN & CHECK 1..5 & RB12 \\ \hline
@@ -206,7 +206,7 @@ MaDonHang, SoThuTuDong & INT & NN & FK ghép $\rightarrow$ CHI\_\allowbreak{}TIE
 \end{longtable}}
 \subsubsection*{TEP\_\allowbreak{}DANH\_\allowbreak{}GIA}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaDanhGia & INT & NN & PK, FK $\rightarrow$ DANH\_\allowbreak{}GIA ON DELETE CASCADE & đa trị \\ \hline
 UriTep & VARCHAR(400) & NN & PK &  \\ \hline
@@ -214,7 +214,7 @@ LoaiTep & VARCHAR(10) & NN & CHECK $\in$ (HinhAnh, Video) &  \\ \hline
 \end{longtable}}
 \subsubsection*{NHAT\_\allowbreak{}KY\_\allowbreak{}XU\_\allowbreak{}LY\_\allowbreak{}DON}
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|c|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|c|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.163\textwidth}|}
 \hline \textbf{Cột} & \textbf{Kiểu} & \textbf{NULL} & \textbf{Ràng buộc / mặc định} & \textbf{Lý do} \\ \hline \endhead
 MaNhatKy & INT IDENTITY & NN & PK &  \\ \hline
 ThoiDiem & DATETIME2(0) & NN & DEFAULT giờ VN hiện tại & mốc giao dùng cho RB1 \\ \hline

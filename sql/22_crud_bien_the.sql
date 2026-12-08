@@ -71,7 +71,7 @@ BEGIN
         THROW 50010, N'Giá bán của biến thể không được để trống.', 1;
     IF @GiaBanRieng <= 0
     BEGIN
-        SET @Loi = CONCAT(N'Giá bán phải lớn hơn 0 (giá trị nhập: ', FORMAT(@GiaBanRieng, 'N0'), N'đ).');
+        SET @Loi = CONCAT(N'Giá bán phải lớn hơn 0 (giá trị nhập: ', FORMAT(@GiaBanRieng, 'N0', 'vi-VN'), N'đ).');
         SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50010, @Loi, 1;
     END;
@@ -79,9 +79,9 @@ BEGIN
     -- Quy tắc nghiệp vụ: giá biến thể dao động trong 50%–200% giá niêm yết của sản phẩm
     IF @GiaBanRieng < @GiaNiemYet * 0.5 OR @GiaBanRieng > @GiaNiemYet * 2
     BEGIN
-        SET @Loi = CONCAT(N'Giá bán biến thể ', FORMAT(@GiaBanRieng, 'N0'), N'đ phải nằm trong khoảng ',
-                          FORMAT(@GiaNiemYet * 0.5, 'N0'), N'đ – ', FORMAT(@GiaNiemYet * 2, 'N0'),
-                          N'đ (50%–200% giá niêm yết ', FORMAT(@GiaNiemYet, 'N0'), N'đ của sản phẩm ', @MaSanPham, N').');
+        SET @Loi = CONCAT(N'Giá bán biến thể ', FORMAT(@GiaBanRieng, 'N0', 'vi-VN'), N'đ phải nằm trong khoảng ',
+                          FORMAT(@GiaNiemYet * 0.5, 'N0', 'vi-VN'), N'đ – ', FORMAT(@GiaNiemYet * 2, 'N0', 'vi-VN'),
+                          N'đ (50%–200% giá niêm yết ', FORMAT(@GiaNiemYet, 'N0', 'vi-VN'), N'đ của sản phẩm ', @MaSanPham, N').');
         SET @Loi = REPLACE(@Loi, N'%', N'%%');   -- THROW coi % là ký tự định dạng
         THROW 50011, @Loi, 1;
     END;
